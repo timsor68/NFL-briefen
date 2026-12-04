@@ -43,6 +43,7 @@ LEGACY_RSS = {
 ESPN_CONTRIBUTORS = [('adam-schefter', 'Adam Schefter'), ('ian-rapoport', 'Ian Rapoport')]
 ALL_NAMED_INSIDERS = ['Adam Schefter', 'Ian Rapoport', 'Tom Pelissero', 'Mike Garafolo', 'Judy Battista', 'Jonathan Jones', 'Jay Glazer']
 CBS_NFL_RSS = 'https://www.cbssports.com/rss/headlines/nfl/'
+CBS_COLLEGE_RSS = 'https://www.cbssports.com/rss/headlines/college-football/'
 NFL_NEWS_PAGE = 'https://www.nfl.com/news/'
 INSIDER_SIGNAL_KEYWORDS = ['trade', 'rumor', 'signing', 'signs', 'agrees to terms', 'contract', 'sources',
                            'source:', 'reportedly', 'update', 'deal', 'holds out', 'free agency',
@@ -149,7 +150,7 @@ def editorial_entry(title, link, description, published, source):
     title = re.sub(r'\s+', ' ', strip_html(title))
     if not (title and link and published):
         return None
-    if re.search(r'\b(?:promo code|bonus bets|best bets|betting promos?|picks against the spread|sportsbook)\b', title, re.I):
+    if re.search(r'\b(?:promo code|bonus bets|best bets|betting promos?|picks against the spread|odds|sportsbook)\b', title, re.I):
         return None
     try:
         try:
@@ -213,14 +214,16 @@ def fetch_nfl_news():
         return []
 
 
-def fetch_cbs_news():
+def fetch_cbs_news(sport='nfl'):
     import xml.etree.ElementTree as ET
+    url = CBS_COLLEGE_RSS if sport == 'ncaa' else CBS_NFL_RSS
+    prefix = '/college-football/news/' if sport == 'ncaa' else '/nfl/news/'
     try:
-        root = ET.fromstring(http_get(CBS_NFL_RSS, timeout=8))
+        root = ET.fromstring(http_get(url, timeout=8))
         out = []
         for node in root.findall('.//item'):
             author = (node.findtext('{http://purl.org/dc/elements/1.1/}creator') or '').strip()
-            link = editorial_link(CBS_NFL_RSS, node.findtext('link') or '', '/nfl/news/')
+            link = editorial_link(url, node.findtext('link') or '', prefix)
             item = editorial_entry(node.findtext('title') or '', link, node.findtext('description') or '',
                                    node.findtext('pubDate') or '', f'CBS Sports · {author}' if author else 'CBS Sports')
             if item:
@@ -326,11 +329,12 @@ def build():
     legacy_insider = fetch_legacy_rss(LEGACY_RSS['insider'])
     nfl_official = fetch_nfl_news()
     cbs_nfl = fetch_cbs_news()
+    cbs_ncaa = fetch_cbs_news('ncaa')
     contributor_news = [item for slug, name in ESPN_CONTRIBUTORS
                         for item in fetch_espn_contributor(slug, name)]
 
     nfl_articles = sort_desc(dedupe(espn_nfl + fox_nfl + nfl_official + cbs_nfl + legacy_nfl))
-    ncaa_articles = sort_desc(dedupe(espn_ncaa + fox_ncaa + legacy_ncaa))
+    ncaa_articles = sort_desc(dedupe(espn_ncaa + fox_ncaa + cbs_ncaa + legacy_ncaa))
 
     general_pool = espn_nfl + fox_nfl + nfl_official + cbs_nfl
     named_lower = [n.lower() for n in ALL_NAMED_INSIDERS]

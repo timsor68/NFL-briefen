@@ -1116,7 +1116,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         <p class="trending-note" id="filter-hint" style="margin:0 0 1.25rem 0;">💙 <strong>Mina lag</strong> visar nyheter om lag du markerat med ☆ — klicka på stjärnan bredvid ett lag i listorna nedan för att lägga till det som favorit. 🏥 <strong>Skador</strong> öppnar ESPN:s officiella skaderapport.</p>
         <!-- OFFICIELL SKADERAPPORT (visas när "Skador"-pillen är aktiv, oavsett flik) -->
         <div id="injury-report-section" class="news-wrapper-box" style="display:none;">
-            <div class="news-section-title" id="injury-report-title">🏥 Officiell skaderapport (NFL)</div>
+            <div class="news-section-title" id="injury-report-title">🏥 Skador enligt ESPN (NFL)</div>
             <div class="league-toggle" id="injury-league-toggle">
                 <button class="league-pill active" data-league="nfl" onclick="switchInjuryLeague('nfl')">Pro (NFL)</button>
                 <button class="league-pill" data-league="ncaa" onclick="switchInjuryLeague('ncaa')">College (NCAA)</button>
@@ -1145,6 +1145,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 <button class="league-pill active" data-league="nfl" onclick="switchMatchesLeague('nfl')">Pro (NFL)</button>
                 <button class="league-pill" data-league="ncaa" onclick="switchMatchesLeague('ncaa')">College (NCAA)</button>
             </div>
+            <p id="matches-coverage" class="trending-note" hidden>College: matcher i ESPN:s FBS-matchlista, inte en komplett NCAA-kalender.</p>
             <div id="matches-container"><div class="status">Hämtar matcher...</div></div>
             <div class="news-section-title" style="margin-top:2rem;">🌦️ Väder på matchdagen (utomhusmatcher)</div>
             <div id="weather-container" class="weather-grid">
@@ -1745,7 +1746,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             const title = document.getElementById('news-section-title');
             title.innerText = {nfl: '📰 Senaste nyheterna från NFL',
                 insider: '💣 Breaking news & insiderrapporter',
-                ncaa: '🎓 Senaste nytt från College Football'}[tab];
+                ncaa: '🎓 College Football: nyheter från hela FBS'}[tab];
             status.style.display = 'none';
             renderNewsSkeleton();
             function show(snapshot, message, cached = false) {
@@ -1986,7 +1987,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 btn.classList.toggle('active', btn.dataset.league === league);
             });
             const titleEl = document.getElementById('injury-report-title');
-            if (titleEl) titleEl.textContent = league === 'ncaa' ? '🏥 Officiell skaderapport (College — SEC & Big Ten)' : '🏥 Officiell skaderapport (NFL)';
+            if (titleEl) titleEl.textContent = league === 'ncaa' ? '🏥 Skador enligt ESPN (SEC & Big Ten)' : '🏥 Skador enligt ESPN (NFL)';
             if (injuryReportLoaded[league]) {
                 renderInjuryReport(injuryRowsCache[league]);
             } else {
@@ -2000,15 +2001,15 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             const container = document.getElementById('injury-report-container');
             if (container) container.innerHTML = '<div class="status">Hämtar skaderapport...</div>';
             try {
-                const data = await fetchViaProxy(ESPN_INJURIES_ENDPOINTS[league]);
+                const [data, collegeScope] = await Promise.all([
+                    fetchViaProxy(ESPN_INJURIES_ENDPOINTS[league]),
+                    league === 'ncaa' ? getCollegeScope() : null
+                ]);
                 if (!Array.isArray(data?.injuries)) throw new Error('Oväntat skadesvar');
                 const teamEntries = data.injuries;
                 const rows = [];
                 teamEntries.forEach(teamEntry => {
-                    if (league === 'ncaa') {
-                        const isSupported = NCAA_SUPPORTED_TEAMS.some(name => (teamEntry.displayName || '').includes(name));
-                        if (!isSupported) return;
-                    }
+                    if (collegeScope && !collegeInjuryHasMember(collegeScope, teamEntry)) return;
                     (teamEntry.injuries || []).forEach(inj => {
                         const abbr = inj.type?.abbreviation || '';
                         if (!abbr || abbr === 'A') return; // "Active" = ingen skada, hoppa över
@@ -2040,7 +2041,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             const container = document.getElementById('injury-report-container');
             if (!container) return;
             if (rows.length === 0) {
-                container.innerHTML = '<div class="status">Inga aktuella skador rapporterade just nu — bra nyheter för fansen.</div>';
+                container.innerHTML = '<div class="status">ESPN-flödet listar inga skador för urvalet just nu. Det betyder inte att lagen är skadefria.</div>';
                 return;
             }
             let html = '<table><thead><tr>' +
@@ -2288,6 +2289,14 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             loader.innerHTML = html;
             loader.style.display = 'block';
         }
+        function compareNFLDivisionTeams(a, b) {
+            const stat = (entry, name) => entry.stats?.find(s => s.name === name)?.value;
+            const aP = Number(stat(a, 'winPercent')), bP = Number(stat(b, 'winPercent'));
+            if (Number.isFinite(aP) && Number.isFinite(bP) && aP !== bP) return bP - aP;
+            const aSeed = Number(stat(a, 'playoffSeed')), bSeed = Number(stat(b, 'playoffSeed'));
+            const valid = seed => Number.isInteger(seed) && seed >= 1 && seed <= 16;
+            return valid(aSeed) && valid(bSeed) ? aSeed - bSeed : 0;
+        }
         let standingsLastGood = null;
         async function fetchLiveStandings() {
             const container = document.getElementById('standings-tables-container');
@@ -2362,12 +2371,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     let confHtml = `<h3 style="margin-top:1.5rem; color:var(--nfl-blue); border-bottom:2px solid var(--border-color); padding-bottom:0.25rem;">${conference.name} Playoff Race</h3>`;
                     Object.entries(byDivision).forEach(([divName, teamEntries]) => {
                         if (teamEntries.length === 0) return;
-                        // Sortera på vinstprocent eftersom ESPN:s platta lista är sorterad per conference, inte per division
-                        teamEntries.sort((a, b) => {
-                            const wpA = parseFloat(a.stats.find(s => s.name === 'winPercent')?.value ?? 0);
-                            const wpB = parseFloat(b.stats.find(s => s.name === 'winPercent')?.value ?? 0);
-                            return wpB - wpA;
-                        });
+                        teamEntries.sort(compareNFLDivisionTeams);
                         let divHtml = `
                             <div style="margin-bottom: 1.5rem;">
                                 <h4 style="margin: 0.5rem 0; color:var(--text-muted); font-size:0.85rem; text-transform:uppercase;">${divName}</h4>
@@ -2607,6 +2611,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         // College-data först gången den efterfrågas (lat laddning).
         function switchMatchesLeague(league) {
             currentMatchesLeague = league;
+            document.getElementById('matches-coverage').hidden = league !== 'ncaa';
             document.querySelectorAll('#matches-league-toggle .league-pill').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.league === league);
             });
@@ -3227,13 +3232,46 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
            Hämtas lat, bara första gången användaren växlar till College i
            Statistik-fliken — se switchStatsLeague.
         ========================================================= */
-        const NCAA_SUPPORTED_TEAMS = [
-            'Alabama', 'Georgia', 'Texas', 'LSU', 'Tennessee', 'Oklahoma', 'Ole Miss', 'Florida',
-            'Arkansas', 'Auburn', 'Kentucky', 'Mississippi State', 'Missouri', 'South Carolina',
-            'Texas A&M', 'Vanderbilt', 'Ohio State', 'Michigan', 'Penn State', 'Oregon', 'USC',
-            'Washington', 'Iowa', 'Wisconsin', 'Illinois', 'Indiana', 'Maryland', 'Michigan State',
-            'Minnesota', 'Nebraska', 'Northwestern', 'Purdue', 'Rutgers', 'UCLA'
-        ];
+        const NCAA_CONFERENCE_IDS = ['5', '8']; // Big Ten, SEC i ESPN FBS-data
+        let collegeScopeCache = null;
+        let collegeScopeRequest = null;
+        function readCollegeScope(data) {
+            const conferences = data?.children;
+            if (!Array.isArray(conferences)) throw new Error('Oväntat College-svar');
+            const groups = NCAA_CONFERENCE_IDS.map(id => conferences.find(c => String(c.id) === id));
+            if (groups.some(g => !Array.isArray(g?.standings?.entries) || !g.standings.entries.length)) {
+                throw new Error('SEC eller Big Ten saknas i College-svaret');
+            }
+            const byId = new Map(), exactNames = new Set();
+            for (const group of groups) {
+                for (const entry of group.standings.entries) {
+                    const team = entry?.team;
+                    if (!team?.id) continue;
+                    byId.set(String(team.id), entry);
+                    for (const n of [team.displayName, team.shortDisplayName]) {
+                        if (n) exactNames.add(n.trim().toLowerCase());
+                    }
+                }
+            }
+            if (!byId.size) throw new Error('Inga giltiga lag-ID:n');
+            return { entries: Array.from(byId.values()), byId, exactNames };
+        }
+        async function getCollegeScope() {
+            if (collegeScopeCache && Date.now() - collegeScopeCache.ts < 15 * 60 * 1000) return collegeScopeCache.value;
+            if (!collegeScopeRequest) {
+                collegeScopeRequest = fetchViaProxy('https://site.api.espn.com/apis/v2/sports/football/college-football/standings?groups=80')
+                    .then(readCollegeScope).then(value => {
+                        collegeScopeCache = {ts: Date.now(), value};
+                        return value;
+                    }).finally(() => { collegeScopeRequest = null; });
+            }
+            return collegeScopeRequest;
+        }
+        function collegeInjuryHasMember(scope, row) {
+            const id = row?.team?.id ?? row?.id;
+            if (id != null && id !== '') return scope.byId.has(String(id));
+            return scope.exactNames.has(String(row?.displayName || '').trim().toLowerCase());
+        }
         let teamStatsByAbbrNCAA = {};
         async function fetchLiveStandingsNCAA() {
             const container = document.getElementById('teamstats-container');
@@ -3241,21 +3279,10 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 container.innerHTML = '<div class="status">Hämtar College-statistik...</div>';
             }
             try {
-                const data = await fetchViaProxy('https://site.api.espn.com/apis/v2/sports/football/college-football/standings?groups=80');
-                if (!data || !data.children || data.children.length === 0) throw new Error('Oväntat dataformat från ESPN');
+                const scope = await getCollegeScope();
                 teamStatsByAbbrNCAA = {};
-                data.children.forEach(conference => {
-                    const entries = conference.standings?.entries;
-                    if (!entries) return;
-                    entries.forEach(entry => {
+                scope.entries.forEach(entry => {
                         const team = entry.team;
-                        if (!team) return;
-                        const isSupported = NCAA_SUPPORTED_TEAMS.some(name =>
-                            (team.displayName || '').includes(name) ||
-                            (team.name || '').includes(name) ||
-                            (team.shortDisplayName || '').includes(name)
-                        );
-                        if (!isSupported) return;
                         const key = team.abbreviation || String(team.id || '');
                         if (!key) return;
                         const s = entry.stats || [];
@@ -3284,7 +3311,6 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                             playoffSeed: get('playoffSeed')?.value ?? null
                         };
                     });
-                });
                 if (currentStatsLeague === 'ncaa') renderTeamStatsTable('ncaa');
             } catch (error) {
                 console.error('NCAA-statistikfel:', error);
@@ -3302,7 +3328,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             if (btn) btn.textContent = loaded ? 'Uppdatera detaljerad statistik' : 'Hämta detaljerad statistik (yards/game, 3rd down%, red zone%, TO-diff)';
             if (status) {
                 status.textContent = league === 'ncaa'
-                    ? 'Kräver ett separat anrop per lag (SEC + Big Ten, ca 28 lag) — kan ta en liten stund och misslyckas delvis om proxyn är hårt belastad.'
+                    ? 'Kräver ett separat anrop per lag (SEC + Big Ten) — kan ta en liten stund och misslyckas delvis om proxyn är hårt belastad.'
                     : 'Kräver 32 separata anrop mot ESPN — kan ta en liten stund och misslyckas delvis om proxyn är hårt belastad.';
             }
         }
