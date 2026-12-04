@@ -1127,7 +1127,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         <!-- NAMNGIVNA EXPERTER (visas bara på Insider-fliken) -->
         <div id="named-insiders-section" class="news-wrapper-box" style="display:none;">
             <div class="news-section-title">🎙️ Breaking news &amp; namngivna experter</div>
-            <p class="trending-note">Listan byggs av ESPN:s och FOX Sports vanliga NFL-nyhetsflöden (samma två källor som Pro-fliken, nu från två oberoende sajter istället för en), filtrerat på bylines från Schefter, Rapoport, Pelissero, Garafolo och Battista samt bredare trade-/kontrakts-/skadenyckelord, så den alltid har substans. Ett tidigare försök att hämta experternas egna ESPN-"contributor"-flöden direkt gav inte tillräckligt stabila resultat i praktiken och är därför bortplockat. Sommartid (som nu) är den naturliga nyhetsvolymen lägre än under säsong.</p>
+            <p class="trending-note">Insider-flödet samlar rapportering från ESPN, FOX Sports och andra NFL-källor. När de är tillgängliga ingår ESPN:s reporterflöden för Adam Schefter och Ian Rapoport. Filtret visar artiklar av eller om de namngivna experterna.</p>
             <button class="pill-insiders" onclick="toggleNamedInsidersFilter(this)">🎙️ Visa bara artiklar om namngivna experter</button>
         </div>
         <!-- TRENDANDE LAG (visas bara på Insider-fliken) -->
@@ -1833,6 +1833,11 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             reapplyActiveFilter();
             if (currentTab === 'insider') renderTrendingTeams();
         }
+        function newsText(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[ch]);
+        }
         function renderArticles(articles) {
             const newsContainer = document.getElementById('news');
             newsContainer.innerHTML = '';
@@ -1851,14 +1856,14 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     ? `<div class="article-image-box"><img src="${article.thumbnail}" alt="" onerror="this.closest('.article-image-box').remove();"></div>`
                     : '';
                 const html = `
-                    <article data-title="${article.title.toLowerCase()}" data-desc="${article.description.toLowerCase()}" data-source="${(article.source || '').toLowerCase()}">
+                    <article data-title="${newsText(article.title.toLowerCase())}" data-desc="${newsText((article.description || '').toLowerCase())}" data-source="${newsText((article.source || '').toLowerCase())}">
                         <div class="article-content">
                             <div class="meta">
-                                <span>🏈 ${article.source}</span>
+                                <span>🏈 ${newsText(article.source)}</span>
                                 <span>📅 ${dateString} ${timeString}</span>
                             </div>
-                            <h2><a href="${article.link}" target="_blank" rel="noopener noreferrer">${article.title}</a></h2>
-                            <p>${article.description}</p>
+                            <h2><a href="${article.link}" target="_blank" rel="noopener noreferrer">${newsText(article.title)}</a></h2>
+                            <p>${newsText(article.description)}</p>
                         </div>
                         ${imageBoxHtml}
                     </article>
@@ -2089,26 +2094,23 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             html += '</tbody></table>';
             container.innerHTML = html;
         }
-        // Filtrerar den redan hämtade nyhetslistan till artiklar av eller om
-        // någon av de namngivna experterna. Schefter och Rapoport hämtas som
-        // riktiga reporterflöden direkt från ESPN (se CONTRIBUTOR_INSIDERS och
-        // fetchEspnContributorNews); Pelissero/Garafolo/Battista fångas via
-        // bylinjematchning i ESPN:s allmänna NFL-flöde (se ALL_NAMED_INSIDERS)
-        // eftersom de saknar fungerande contributor-flöden — surnames-listan
-        // nedan är samma komplement för artiklar där namnet bara nämns i brödtexten.
+        // Filtret ska inte dölja alla riktiga Insider-nyheter när
+        // dagens hämtning inte innehåller någon av de namngivna experterna.
         function toggleNamedInsidersFilter(button) {
             const wasActive = isNamedInsidersActive;
             resetAllFilterStates();
             if (wasActive) { clearActiveFilters(); return; }
             isNamedInsidersActive = true;
             button.classList.add('active');
-            const surnames = ['schefter', 'rapoport', 'pelissero', 'garafolo', 'battista'];
-            applyArticleFilter(article => {
-                const title = article.getAttribute('data-title');
-                const desc = article.getAttribute('data-desc');
-                const source = article.getAttribute('data-source') || '';
-                return surnames.some(name => title.includes(name) || desc.includes(name) || source.includes(name));
-            });
+            const surnames = /\b(?:schefter|rapoport|pelissero|garafolo|battista)\b/i;
+            const matches = article => ['data-title', 'data-desc', 'data-source'].some(
+                field => surnames.test(article.getAttribute(field) || '')
+            );
+            const hasMatches = Array.from(document.querySelectorAll('#news article')).some(matches);
+            applyArticleFilter(hasMatches ? matches : () => true);
+            if (!hasMatches) {
+                showFilterEmptyState('Inga artiklar av eller om de valda experterna i det senaste flödet. Visar övriga Insider-nyheter.');
+            }
         }
         // Körs efter varje ny nyhetshämtning så att ett redan aktivt filter
         // (lag/fantasy/mina lag/skador) inte tappas bort när listan byggs om.
@@ -2910,79 +2912,79 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
            samma sparsamma mönster som slutspelsbracketen) för att inte lägga
            ännu ett anrop på den redan begränsade gratisproxyn i onödan.
         ========================================================= */
-        // ESPN:s expertpanel lägger inte sina tips i förväg för en hel säsong — provade
-        // livevecka 1 för 2026 i juli och fick tillbaka count:0. Tipsen dyker upp någon
-        // gång under respektive matchvecka, och exakt när verkar variera. Därför får ett
-        // TOMT svar INTE cachas som "klart" för hela veckan — annars fastnar panelen på
-        // "inga tips" även efter att ESPN faktiskt publicerat dem. Ett svar med data i
-        // cachas däremot permanent för veckan (tipsen ändras normalt inte i efterhand).
-        let expertPicksState = { key: null, byEventId: {}, loading: false, fetchedAt: 0, complete: false };
-        const EXPERT_PICKS_RETRY_COOLDOWN_MS = 5 * 60 * 1000; // vänta minst 5 min mellan omförsök när tipsen inte är ute än
-        function expertPicksKeyFor(info) {
-            return info ? `${info.year}-${info.seasonType}-${info.week}` : null;
-        }
-        async function ensureExpertPicksLoaded() {
-            const key = expertPicksKeyFor(latestSeasonInfo);
-            if (!key) return {}; // okänd/ingen aktuell vecka (t.ex. lågsäsong) — inget att hämta
-            const sameWeek = expertPicksState.key === key;
-            const withinCooldown = sameWeek && (Date.now() - expertPicksState.fetchedAt) < EXPERT_PICKS_RETRY_COOLDOWN_MS;
-            if (sameWeek && (expertPicksState.complete || withinCooldown)) return expertPicksState.byEventId;
-            if (expertPicksState.loading) {
-                while (expertPicksState.loading) await new Promise(r => setTimeout(r, 100));
-                return expertPicksState.key === key ? expertPicksState.byEventId : {};
+        // Ett misslyckat eller okänt svar är inte bevis för att tips saknas.
+        const expertPicksByWeek = new Map();
+        const EXPERT_PICKS_RETRY_COOLDOWN_MS = 5 * 60 * 1000;
+        function expertWeekForEvent(event) {
+            const year = Number(event.season?.year);
+            const seasonType = Number(event.season?.type?.type ?? event.season?.type);
+            const week = Number(event.week?.number);
+            if ([year, seasonType, week].every(n => Number.isInteger(n) && n > 0)) {
+                return { year, seasonType, week };
             }
-            expertPicksState.loading = true;
-            try {
-                const url = `https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/${latestSeasonInfo.year}/types/${latestSeasonInfo.seasonType}/weeks/${latestSeasonInfo.week}/talentpicks?limit=200`;
-                const data = await fetchViaProxy(url);
-                const items = data?.items || [];
-                const byEventId = {};
-                items.forEach(item => {
-                    const pick = item?.pick;
-                    const personId = pick?.person?.id;
-                    const compRef = pick?.competition?.$ref;
-                    const competitorRef = pick?.competitor?.$ref;
-                    if (!pick || !personId || !compRef || !competitorRef) return;
-                    // ESPN:s core-API använder $ref-länkar istället för inbäddade objekt.
-                    // Vi extraherar bara ID:na ur URL:en och slår ihop dem mot matchdata
-                    // vi redan har (latestScoreboardEvents) — inga extra nätverksanrop.
-                    const evMatch = compRef.match(/\/events\/(\d+)\//);
-                    const compMatch = competitorRef.match(/\/competitors\/(\d+)/);
-                    if (!evMatch || !compMatch) return;
-                    const eventId = evMatch[1];
-                    const competitorId = compMatch[1];
-                    if (!byEventId[eventId]) byEventId[eventId] = [];
-                    if (byEventId[eventId].some(p => p.personId === personId)) return; // dubblett (t.ex. sidöverlapp)
-                    byEventId[eventId].push({
-                        personId,
-                        name: pick.person.displayName || `${pick.person.firstName || ''} ${pick.person.lastName || ''}`.trim() || 'Okänd expert',
-                        headshot: pick.person.headshot?.href || '',
-                        competitorId
-                    });
-                });
-                const hasData = Object.keys(byEventId).length > 0;
-                expertPicksState = { key, byEventId, loading: false, fetchedAt: Date.now(), complete: hasData };
-                return byEventId;
-            } catch (e) {
-                console.warn('Kunde inte hämta ESPN-experternas tips:', e);
-                expertPicksState.loading = false;
-                return sameWeek ? expertPicksState.byEventId : {};
-            }
+            // Scoreboard-metadata gäller endast när matchen inte har en annan
+            // uttrycklig säsong eller vecka.
+            const current = latestSeasonInfo;
+            return current && (!year || Number(current.year) === year)
+                && (!seasonType || Number(current.seasonType) === seasonType)
+                && (!week || Number(current.week) === week) ? current : null;
         }
-        function buildExpertsSectionHtml(eventId, home, away, byEventId) {
-            const picks = byEventId[eventId];
+        async function ensureExpertPicksLoaded(info) {
+            if (!info) return { status: 'unavailable', byEventId: {} };
+            const { year, seasonType, week } = info;
+            const key = `${year}-${seasonType}-${week}`;
+            const cached = expertPicksByWeek.get(key);
+            if (cached && Date.now() - cached.at < EXPERT_PICKS_RETRY_COOLDOWN_MS) return cached.result;
+            const result = (async () => {
+                try {
+                    const url = `https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/${year}/types/${seasonType}/weeks/${week}/talentpicks?limit=200`;
+                    const data = await fetchViaProxy(url);
+                    if (!Array.isArray(data?.items)) return { status: 'unavailable', byEventId: {} };
+                    const byEventId = {};
+                    let skipped = 0;
+                    for (const item of data.items) {
+                        const pick = item?.pick;
+                        const personId = String(pick?.person?.id ?? '');
+                        const eventId = pick?.competition?.$ref?.match(/\/events\/(\d+)\//)?.[1];
+                        const competitorId = pick?.competitor?.$ref?.match(/\/competitors\/(\d+)/)?.[1];
+                        if (!personId || !eventId || !competitorId) { skipped++; continue; }
+                        const picks = byEventId[eventId] ||= [];
+                        if (picks.some(p => p.personId === personId)) continue;
+                        picks.push({
+                            personId,
+                            name: pick.person.displayName || `${pick.person.firstName || ''} ${pick.person.lastName || ''}`.trim() || 'Okänd expert',
+                            headshot: pick.person.headshot?.href || '',
+                            competitorId
+                        });
+                    }
+                    const partial = skipped > 0 || (Number(data.pageCount) > 1)
+                        || Number(data.count) > data.items.length;
+                    return { status: partial ? 'unavailable' : 'ok', byEventId };
+                } catch (e) {
+                    console.warn('Kunde inte hämta ESPN-experternas tips:', e);
+                    return { status: 'unavailable', byEventId: {} };
+                }
+            })();
+            expertPicksByWeek.set(key, { at: Date.now(), result });
+            return result;
+        }
+        function buildExpertsSectionHtml(eventId, home, away, result) {
+            const picks = result.byEventId[eventId];
             if (!picks || picks.length === 0) {
-                return `<div class="lean-factors-heading">Experterna tycker (ESPN)</div><div class="lean-factor-detail">Inga experttips publicerade än för den här matchveckan — ESPN:s panel lägger sina tips under matchveckan, inte långt i förväg. Öppna gärna igen närmare matchdags.</div>`;
+                const message = result.status === 'ok'
+                    ? 'ESPN-flödet innehåller inga tips för den här matchen just nu.'
+                    : 'Kunde inte verifiera experttips från ESPN just nu. Prova igen senare.';
+                return `<div class="lean-factors-heading">Experterna tycker (ESPN)</div><div class="lean-factor-detail">${message}</div>`;
             }
             let homeCount = 0, awayCount = 0;
             picks.forEach(p => {
-                if (p.competitorId === home.id) homeCount++;
-                else if (p.competitorId === away.id) awayCount++;
+                if (p.competitorId === String(home.id)) homeCount++;
+                else if (p.competitorId === String(away.id)) awayCount++;
             });
             const shown = picks.slice(0, 6);
             const rowsHtml = shown.map(p => {
-                const isHome = p.competitorId === home.id;
-                const isAway = p.competitorId === away.id;
+                const isHome = p.competitorId === String(home.id);
+                const isAway = p.competitorId === String(away.id);
                 const pickedAbbr = isHome ? (home.team?.abbreviation || '?') : (isAway ? (away.team?.abbreviation || '?') : '?');
                 const tagClass = isHome ? 'home' : (isAway ? 'away' : '');
                 return `
@@ -3003,12 +3005,12 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 <div class="lean-disclaimer">Baserat på ESPN:s panel av NFL-analytiker som tippar vinnaren i varje match varje vecka — deras val, inte en skriven personlig motivering.</div>
             `;
         }
-        async function loadExpertPicksIntoModal(requestedIdx, eventId, home, away) {
-            const byEventId = await ensureExpertPicksLoaded();
-            if (currentModalEventIdx !== requestedIdx || currentModalLeague !== 'nfl') return; // användaren har bytt/stängt modalen under tiden
+        async function loadExpertPicksIntoModal(requestedIdx, event, home, away) {
+            const result = await ensureExpertPicksLoaded(expertWeekForEvent(event));
+            if (currentModalEventIdx !== requestedIdx || currentModalLeague !== 'nfl' || latestScoreboardEvents[requestedIdx]?.id !== event.id) return; // användaren har bytt/stängt modalen under tiden
             const section = document.getElementById('expert-picks-section');
             if (!section) return;
-            section.innerHTML = buildExpertsSectionHtml(eventId, home, away, byEventId);
+            section.innerHTML = buildExpertsSectionHtml(event.id, home, away, result);
         }
         let currentModalEventIdx = null;
         let currentModalLeague = 'nfl';
@@ -3084,7 +3086,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             // ESPN:s "talent picks"-experttips finns bara för Pro (NFL) — hoppa
             // över anropet helt för College istället för att slösa ett proxyanrop
             // på en endpoint som inte existerar för den ligan.
-            if (league === 'nfl') loadExpertPicksIntoModal(idx, event.id, home, away);
+            if (league === 'nfl') loadExpertPicksIntoModal(idx, event, home, away);
         }
         function closeMatchModal() {
             document.getElementById('match-modal-overlay').classList.remove('active');

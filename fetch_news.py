@@ -12,7 +12,7 @@ import json
 import re
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 ESPN_NEWS_ENDPOINTS = {
@@ -38,6 +38,7 @@ LEGACY_RSS = {
         ('Bleacher Report Rykten', 'https://bleacherreport.com/articles/feed/nfl'),
     ],
 }
+ESPN_CONTRIBUTORS = [('adam-schefter', 'Adam Schefter'), ('ian-rapoport', 'Ian Rapoport')]
 ALL_NAMED_INSIDERS = ['Adam Schefter', 'Ian Rapoport', 'Tom Pelissero', 'Mike Garafolo', 'Judy Battista']
 INSIDER_SIGNAL_KEYWORDS = ['trade', 'rumor', 'signing', 'signs', 'agrees to terms', 'contract', 'sources',
                            'source:', 'reportedly', 'update', 'deal', 'holds out', 'free agency',
@@ -94,6 +95,42 @@ def fetch_espn_news(sport_key, source_label):
     except Exception as e:
         print(f"ESPN news error ({sport_key}): {e}", file=sys.stderr)
         return []
+
+
+def fetch_espn_contributor(slug, display_name):
+    """Use ESPN's reporter pages as a server-side source, not a browser proxy."""
+    url = f'https://site.web.api.espn.com/apis/v2/flex?contributor={slug}&limit=25&pubkey=contributor-page'
+    page_url = f'https://www.espn.com/contributor/{slug}'
+    cutoff = datetime.now(timezone.utc) - timedelta(days=14)
+    out = []
+    try:
+        data = json.loads(http_get(url, timeout=8))
+        for column in data.get('columns', []):
+            for section in column.get('items') or []:
+                for item in section.get('feed') or []:
+                    desc = item.get('descriptions') or {}
+                    title = strip_html(desc.get('headline') or desc.get('title') or '')
+                    title = re.sub(r'\s+', ' ', title)
+                    raw_date = (item.get('dates') or {}).get('created')
+                    if not title or not raw_date:
+                        continue
+                    try:
+                        date = datetime.fromisoformat(raw_date.replace('Z', '+00:00'))
+                    except (ValueError, AttributeError):
+                        continue
+                    if date.tzinfo is None or date < cutoff:
+                        continue
+                    out.append({
+                        'title': title,
+                        'link': page_url,
+                        'description': '',
+                        'pubDate': date.isoformat(),
+                        'source': f'ESPN · {display_name}s flöde',
+                        'thumbnail': '',
+                    })
+    except (OSError, ValueError, TypeError, AttributeError) as e:
+        print(f"ESPN contributor error ({slug}): {e}", file=sys.stderr)
+    return out
 
 
 def fetch_fox_rss(sport_key):
@@ -189,6 +226,8 @@ def build():
     legacy_nfl = fetch_legacy_rss(LEGACY_RSS['nfl'])
     legacy_ncaa = fetch_legacy_rss(LEGACY_RSS['ncaa'])
     legacy_insider = fetch_legacy_rss(LEGACY_RSS['insider'])
+    contributor_news = [item for slug, name in ESPN_CONTRIBUTORS
+                        for item in fetch_espn_contributor(slug, name)]
 
     nfl_articles = sort_desc(dedupe(espn_nfl + fox_nfl + legacy_nfl))
     ncaa_articles = sort_desc(dedupe(espn_ncaa + fox_ncaa + legacy_ncaa))
@@ -203,7 +242,7 @@ def build():
         return any(k in t or k in d for k in INSIDER_SIGNAL_KEYWORDS)
 
     step2 = [a for a in general_pool if has_signal(a)]
-    insider_articles = sort_desc(dedupe(step1 + step2 + legacy_insider))
+    insider_articles = sort_desc(dedupe(contributor_news + step1 + step2 + legacy_insider))
 
     return {
         'generatedAt': now_iso(),
