@@ -1335,7 +1335,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         <!-- Playoff-bracket (hämtas först när den fälls ut, för att spara nätverksanrop) -->
         <div class="standings-accordion">
             <div class="standings-header" onclick="toggleBracket()">
-                <span>🏆 Slutspelsbracket</span>
+                <span>🏆 Slutspelsarkiv</span>
                 <span id="bracket-arrow">▼</span>
             </div>
             <div class="standings-content" id="bracket-content">
@@ -3418,60 +3418,86 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             if (currentStatsLeague === league) renderTeamStatsTable(league);
         }
         let bracketLoaded = false;
+        let bracketPending = null;
         function toggleBracket() {
             const content = document.getElementById('bracket-content');
             const arrow = document.getElementById('bracket-arrow');
             content.classList.toggle('active');
             arrow.innerText = content.classList.contains('active') ? '▲' : '▼';
-            if (content.classList.contains('active') && !bracketLoaded) {
-                bracketLoaded = true;
-                fetchPlayoffBracket();
-            }
+            if (content.classList.contains('active') && !bracketLoaded) fetchPlayoffBracket();
         }
-        const BRACKET_ROUND_LABELS = { 1: 'Wild Card', 2: 'Divisional', 3: 'Conference Championship', 4: 'Pro Bowl-vecka', 5: 'Super Bowl' };
-        async function fetchPlayoffBracket() {
-            const container = document.getElementById('bracket-container');
-            container.innerHTML = '<div class="status">Hämtar slutspelsdata...</div>';
-            // NFL-säsonger namnges efter startåret (säsongen som spelas fr.o.m.
-            // september 2025 heter "2025" även om slutspelet spelas i jan/feb 2026).
-            // Just nu (sommar/höst) finns ingen slutspelsdata för den kommande
-            // säsongen än, så vi visar alltid det senast avslutade slutspelet.
-            const year = new Date().getFullYear() - 1;
-            let anyEvents = false;
-            let html = `<div style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:1rem;">Visar slutspelet från ${year}-säsongen (senast avslutade).</div>`;
-            for (let week = 1; week <= 5; week++) {
-                try {
-                    const data = await fetchViaProxy(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=3&week=${week}&year=${year}`);
-                    const events = data?.events || [];
-                    if (events.length === 0) continue;
-                    anyEvents = true;
-                    html += `<div class="bracket-round"><h4>${BRACKET_ROUND_LABELS[week] || ('Vecka ' + week)}</h4>`;
-                    events.forEach(event => {
-                        const comp = event.competitions && event.competitions[0];
-                        if (!comp || !comp.competitors) return;
-                        const home = comp.competitors.find(c => c.homeAway === 'home');
-                        const away = comp.competitors.find(c => c.homeAway === 'away');
-                        if (!home || !away) return;
-                        const completed = comp.status?.type?.completed;
-                        html += `
-                            <div class="bracket-matchup">
-                                <div class="teams">
-                                    <div class="team-row"><img src="${away.team?.logo || ''}" onerror="this.style.display='none'"> ${away.team?.shortDisplayName || away.team?.abbreviation || '?'}</div>
-                                    <div class="team-row"><img src="${home.team?.logo || ''}" onerror="this.style.display='none'"> ${home.team?.shortDisplayName || home.team?.abbreviation || '?'}</div>
-                                </div>
-                                <div class="score">${completed ? `${away.score ?? '-'} - ${home.score ?? '-'}` : (comp.status?.type?.shortDetail || 'Ej spelad')}</div>
-                            </div>
-                        `;
-                    });
-                    html += `</div>`;
-                } catch (e) {
-                    console.error('Bracket-fel vecka ' + week, e);
+        const BRACKET_ROUNDS = [
+            [1, 'Wild Card', 6], [2, 'Divisional', 4], [3, 'Conference Championship', 2], [5, 'Super Bowl', 1]
+        ];
+        function readPlayoffArchive(responses, seasonYear) {
+            const rounds = new Map(BRACKET_ROUNDS.map(([week]) => [week, []]));
+            const ids = new Set();
+            for (const data of responses) {
+                for (const e of Array.isArray(data?.events) ? data.events : []) {
+                    const week = Number(e.week?.number);
+                    const comp = e.competitions?.[0], teams = comp?.competitors;
+                    const final = comp?.status?.type;
+                    if (!e.id || ids.has(e.id) || !rounds.has(week) ||
+                        Number(e.season?.year) !== seasonYear || Number(e.season?.type) !== 3 ||
+                        final?.completed !== true || final.state !== 'post' || !Array.isArray(teams)) continue;
+                    if (week === 5 && !(comp.notes || []).some(n => /\bsuper bowl\b/i.test(n.headline || ''))) continue;
+                    const sides = ['away','home'].map(side => teams.find(t => t.homeAway === side));
+                    const date = Date.parse(e.date);
+                    if (!Number.isFinite(date) || new Date(date).getUTCFullYear() !== seasonYear + 1 ||
+                        sides.some(t => !t?.team?.displayName || !/^\d+$/.test(String(t.score ?? '')))) continue;
+                    ids.add(e.id);
+                    rounds.get(week).push({date, sides});
                 }
             }
-            if (!anyEvents) {
-                html += '<div class="status">Kunde inte hämta slutspelsdata just nu. Försök igen senare.</div>';
+            if (rounds.get(5).length !== 1) return null;
+            return { seasonYear, rounds, complete: BRACKET_ROUNDS.every(([w,,n]) => rounds.get(w).length === n) };
+        }
+        async function findPlayoffArchive(fetcher, now = new Date()) {
+            // NFL-säsongen får året den startar. Tidigast i februari kan
+            // föregående säsong ha fått en färdig Super Bowl.
+            const latestYearPlayed = now.getUTCFullYear() - (now.getUTCMonth() === 0 ? 1 : 0);
+            for (const playedYear of [latestYearPlayed, latestYearPlayed - 1]) {
+                const responses = await Promise.allSettled(['01','02'].map(month =>
+                    fetcher(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${playedYear}${month}&limit=100`)));
+                const valid = responses.filter(r => r.status === 'fulfilled').map(r => r.value);
+                const archive = readPlayoffArchive(valid, playedYear - 1);
+                if (archive) return archive;
             }
-            container.innerHTML = html;
+            return null;
+        }
+        function renderPlayoffArchive(archive) {
+            if (!archive) return '<div class="status">Kunde inte verifiera ett avslutat slutspel just nu. <button type="button" onclick="fetchPlayoffBracket()">Försök igen</button></div>';
+            const {seasonYear, rounds, complete} = archive;
+            let html = `<p class="trending-note">${seasonYear}-säsongens slutspel, spelat ${seasonYear+1} · Källa: ESPN</p>`;
+            if (!complete) html += '<p class="status">Arkivet är ofullständigt. Bara verifierade matcher visas. <button type="button" onclick="fetchPlayoffBracket()">Försök igen</button></p>';
+            for (const [week,label] of BRACKET_ROUNDS) {
+                const games = rounds.get(week).sort((a,b) => a.date - b.date);
+                if (!games.length) continue;
+                html += `<div class="bracket-round"><h4>${label}</h4>`;
+                for (const {sides:[away,home]} of games) {
+                    const row = t => {
+                        const logo = /^https:\/\//i.test(t.team.logo || '') ? `<img src="${newsText(t.team.logo)}" alt="" onerror="this.style.display='none'">` : '';
+                        return `<div class="team-row">${logo}${newsText(t.team.shortDisplayName || t.team.displayName)}</div>`;
+                    };
+                    html += `<div class="bracket-matchup"><div class="teams">${row(away)}${row(home)}</div><div class="score">${Number(away.score)} - ${Number(home.score)}</div></div>`;
+                }
+                html += '</div>';
+            }
+            return html;
+        }
+        async function fetchPlayoffBracket() {
+            if (bracketPending) return bracketPending;
+            const container = document.getElementById('bracket-container');
+            container.innerHTML = '<div class="status">Hämtar slutspelsarkivet...</div>';
+            bracketPending = findPlayoffArchive(fetchViaProxy).then(archive => {
+                bracketLoaded = archive?.complete === true;
+                container.innerHTML = renderPlayoffArchive(archive);
+            }).catch(error => {
+                console.error('Slutspelsarkiv:', error);
+                bracketLoaded = false;
+                container.innerHTML = renderPlayoffArchive(null);
+            }).finally(() => { bracketPending = null; });
+            return bracketPending;
         }
         /* =========================================================
            TRENDING LAG (live, beräknas utifrån redan hämtade insider-rykten
