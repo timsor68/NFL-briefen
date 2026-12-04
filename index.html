@@ -2525,7 +2525,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         async function fetchMatchcenter() {
             const container = document.getElementById('matchcenter');
             try {
-                const data = await fetchViaProxy('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
+                const data = await fetchMatchScoreboard('nfl');
                 if (!Array.isArray(data?.events)) throw new Error('Oväntat matchsvar');
                 const events = data.events;
                 latestScoreboardEvents = events;
@@ -2578,7 +2578,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
            för att inte dubbla belastningen på gratisproxyn för alla besökare. --- */
         async function fetchMatchcenterNCAA() {
             try {
-                const data = await fetchViaProxy('https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80');
+                const data = await fetchMatchScoreboard('ncaa');
                 if (!Array.isArray(data?.events)) throw new Error('Oväntat matchsvar');
                 const events = data.events;
                 latestScoreboardEventsNCAA = events;
@@ -3565,8 +3565,8 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         // Anropas igen varje gång matchcenter uppdateras (se fetchMatchcenter).
         function updateNextKickoffCountdown() {
             if (countdownMode !== 'kickoff') return; // Draft-läget (feb-apr) styr sin egen timer
-            const upcoming = (latestScoreboardEvents || [])
-                .filter(e => e.competitions?.[0]?.status?.type?.state === 'pre')
+            const upcoming = [...(latestScoreboardEvents || []), ...(matchClocks.nfl.dateWindow?.anchors || [])]
+                .filter(e => e.competitions?.[0]?.status?.type?.state === 'pre' && Date.parse(e.date) > Date.now())
                 .sort((a, b) => new Date(a.date) - new Date(b.date));
             if (upcoming.length === 0) {
                 if (kickoffCountdownInterval) { clearInterval(kickoffCountdownInterval); kickoffCountdownInterval = null; }
@@ -3629,7 +3629,94 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         const FINAL_TABLE_DELAY_MS = 60_000;
         const matchClocks = Object.fromEntries(['nfl','ncaa'].map(key =>
             [key, {events: [], lastAttempt: 0, timer: null, pending: null,
-                   seen: new Map(), finalIds: new Set(), dueTable: null, tableTimer: null}]));
+                   seen: new Map(), finalIds: new Set(), dueTable: null, tableTimer: null,
+                   hasSnapshot: false, probing: false, probeAttempts: 0, probeAfter: 0, dateWindow: null}]));
+        const SCHEDULE_DAY_MS = 24 * 60 * 60_000;
+        const SCHEDULE_RETRY_MS = 5 * 60_000;
+        const scoreboardDayFormat = new Intl.DateTimeFormat('sv-SE', {
+            timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
+        });
+        const scoreboardDate = time => scoreboardDayFormat.format(time).replace(/-/g, '');
+        function scoreboardUrl(league, dates) {
+            const college = league === 'ncaa';
+            const url = new URL(`https://site.api.espn.com/apis/site/v2/sports/football/${college ? 'college-football' : 'nfl'}/scoreboard`);
+            if (college) url.searchParams.set('groups', '80');
+            if (dates) {
+                url.searchParams.set('dates', dates);
+                url.searchParams.set('limit', college && dates.length === 6 ? '300' : '100');
+            }
+            return url.toString();
+        }
+        async function fetchMatchScoreboard(league) {
+            const c = matchClocks[league];
+            const window = c.dateWindow;
+            if (window && !window.checked) {
+                window.checked = true;
+                try {
+                    const weekly = await fetchViaProxy(scoreboardUrl(league));
+                    const ids = new Set(window.anchors.map(e => e.id));
+                    if (Array.isArray(weekly?.events) && weekly.events.some(e => ids.has(e.id))) {
+                        c.dateWindow = null;
+                        c.probeAttempts = 0;
+                        c.probeAfter = 0;
+                        return weekly;
+                    }
+                } catch { /* Prova dagsvyn om ESPN:s veckovy fortfarande saknas. */ }
+            }
+            const dates = window?.dates;
+            const data = await fetchViaProxy(scoreboardUrl(league, dates));
+            if (dates && (!Array.isArray(data?.events) || !data.events.length)) {
+                throw new Error('Dagsvyn saknar förväntade matcher');
+            }
+            return data;
+        }
+        // ESPN:s standardvy kan visa enbart förra veckans slutresultat. Gör en
+        // avgränsad kalenderfråga i det läget, inte en ny återkommande timer.
+        async function discoverNextKickoff(league) {
+            const c = matchClocks[league];
+            if (c.probing || c.probeAttempts >= 2 || !followsMatchClock(league)) return;
+            c.probing = true;
+            c.probeAttempts++;
+            const now = Date.now();
+            const horizon = league === 'ncaa' ? 35 : 14;
+            const end = now + horizon * SCHEDULE_DAY_MS;
+            try {
+                const offsets = horizon > 28 ? [0, 28, horizon] : [0, horizon];
+                const months = new Set(offsets.map(days => scoreboardDate(now + days * SCHEDULE_DAY_MS).slice(0, 6)));
+                let candidates = [];
+                for (const month of months) {
+                    const data = await fetchViaProxy(scoreboardUrl(league, month));
+                    if (!Array.isArray(data?.events)) throw new Error('Oväntat kalendersvar');
+                    if (c.pending || Number.isFinite(matchNextDue(c.events, Date.now(), c.lastAttempt))) return;
+                    candidates = data.events.filter(e => {
+                        const start = Date.parse(e?.date);
+                        return e?.id && eventType(e)?.state === 'pre' && start > now && start <= end;
+                    }).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+                    if (candidates.length) break;
+                    if (!followsMatchClock(league)) {
+                        c.probeAttempts--;
+                        return;
+                    }
+                }
+                c.probeAttempts = 2; // ett giltigt tomt svar startar ingen ny hämtning
+                if (candidates.length) {
+                    const start = Date.parse(candidates[0].date);
+                    const firstDay = scoreboardDate(start);
+                    const anchors = candidates.filter(e => scoreboardDate(Date.parse(e.date)) === firstDay);
+                    // Datumstyrda svar under själva matchen: avspark kan inträffa
+                    // innan ESPN byter vecka i sin standardvy.
+                    c.dateWindow = { dates: firstDay, start, anchors, observedGame: false };
+                    for (const e of anchors) if (!c.seen.has(e.id)) c.seen.set(e.id, 'pre');
+                    if (league === 'nfl') updateNextKickoffCountdown();
+                }
+            } catch (e) {
+                c.probeAfter = Date.now() + SCHEDULE_RETRY_MS;
+                console.warn('Kalenderuppslag misslyckades:', league, e);
+            } finally {
+                c.probing = false;
+                updateMatchClock(league);
+            }
+        }
         const eventType = event => event.competitions?.[0]?.status?.type;
         function matchNextDue(events, now, lastAttempt) {
             if (events.some(e => eventType(e)?.state === 'in')) return Math.max(now, lastAttempt + LIVE_RESULT_MS);
@@ -3656,8 +3743,20 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             c.timer = null;
             if (!followsMatchClock(league) || c.pending) return;
             const now = Date.now();
-            const due = matchNextDue(c.events, now, c.lastAttempt);
-            if (!Number.isFinite(due)) return;
+            const window = c.dateWindow;
+            const events = window ? [...c.events, ...window.anchors] : c.events;
+            const due = matchNextDue(events, now, c.lastAttempt);
+            if (!Number.isFinite(due)) {
+                if (window) {
+                    c.dateWindow = null;
+                    if (window.observedGame) { c.probeAttempts = 0; c.probeAfter = 0; }
+                }
+                if (c.hasSnapshot && !c.probing && c.probeAttempts < 2) {
+                    c.timer = setTimeout(() => discoverNextKickoff(league), Math.max(0, c.probeAfter - now));
+                }
+                return;
+            }
+            if (!window) { c.probeAttempts = 0; c.probeAfter = 0; }
             // Keep the timeout within the browser limit without making an early network request.
             const delay = Math.min(Math.max(0, due - now), 2_000_000_000);
             c.timer = setTimeout(() => {
@@ -3682,6 +3781,14 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             const c = matchClocks[league];
             let hasNewFinal = false;
             c.events = events;
+            c.hasSnapshot = true;
+            if (c.dateWindow) {
+                const states = new Map(events.map(e => [e.id, eventType(e)?.state]));
+                c.dateWindow.anchors = c.dateWindow.anchors.filter(e => !states.get(e.id));
+                if (events.some(e => Date.parse(e.date) >= c.dateWindow.start && ['in','post'].includes(states.get(e.id)))) {
+                    c.dateWindow.observedGame = true;
+                }
+            }
             for (const e of events) {
                 const state = eventType(e)?.state;
                 if (!e.id || !state) continue;
