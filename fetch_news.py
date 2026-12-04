@@ -14,6 +14,8 @@ import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
 
 ESPN_NEWS_ENDPOINTS = {
     'nfl': 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?limit=50',
@@ -39,7 +41,9 @@ LEGACY_RSS = {
     ],
 }
 ESPN_CONTRIBUTORS = [('adam-schefter', 'Adam Schefter'), ('ian-rapoport', 'Ian Rapoport')]
-ALL_NAMED_INSIDERS = ['Adam Schefter', 'Ian Rapoport', 'Tom Pelissero', 'Mike Garafolo', 'Judy Battista']
+ALL_NAMED_INSIDERS = ['Adam Schefter', 'Ian Rapoport', 'Tom Pelissero', 'Mike Garafolo', 'Judy Battista', 'Jonathan Jones', 'Jay Glazer']
+CBS_NFL_RSS = 'https://www.cbssports.com/rss/headlines/nfl/'
+NFL_NEWS_PAGE = 'https://www.nfl.com/news/'
 INSIDER_SIGNAL_KEYWORDS = ['trade', 'rumor', 'signing', 'signs', 'agrees to terms', 'contract', 'sources',
                            'source:', 'reportedly', 'update', 'deal', 'holds out', 'free agency',
                            'negotiation', 'insider', 'suspended', 'released', 'waived']
@@ -131,6 +135,100 @@ def fetch_espn_contributor(slug, display_name):
     except (OSError, ValueError, TypeError, AttributeError) as e:
         print(f"ESPN contributor error ({slug}): {e}", file=sys.stderr)
     return out
+
+
+def editorial_link(base, href, prefix):
+    url = urlsplit(urljoin(base, href.strip()))
+    if (url.scheme != 'https' or url.hostname != urlsplit(base).hostname
+            or not re.fullmatch(re.escape(prefix) + r'[a-z0-9][a-z0-9-]*/?', url.path)):
+        return ''
+    return f'https://{url.hostname}{url.path}'
+
+
+def editorial_entry(title, link, description, published, source):
+    title = re.sub(r'\s+', ' ', strip_html(title))
+    if not (title and link and published):
+        return None
+    if re.search(r'\b(?:promo code|bonus bets|best bets|betting promos?|picks against the spread|sportsbook)\b', title, re.I):
+        return None
+    try:
+        try:
+            date = datetime.fromisoformat(published.strip().replace('Z', '+00:00'))
+        except ValueError:
+            date = parsedate_to_datetime(published.strip())
+        if date.tzinfo is None:
+            return None
+        now = datetime.now(timezone.utc)
+        if not now - timedelta(days=14) <= date <= now + timedelta(minutes=5):
+            return None
+    except (ValueError, TypeError, AttributeError):
+        return None
+    return {'title': title, 'link': link, 'description': strip_html(description)[:200],
+            'pubDate': date.isoformat(), 'source': source, 'thumbnail': ''}
+
+
+class NFLArticleCards(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.card = None
+        self.paragraph = None
+        self.items = []
+
+    def handle_starttag(self, tag, attribs):
+        a = dict(attribs)
+        if tag == 'a':
+            label = a.get('aria-label') or ''
+            link = editorial_link(NFL_NEWS_PAGE, a.get('href') or '', '/news/')
+            marker = 'news - Read article: '
+            self.card = dict(title=label[len(marker):], link=link, date='', paragraphs=[]) if link and label.startswith(marker) else None
+        elif self.card and tag == 'time':
+            self.card['date'] = a.get('datetime') or ''
+        elif self.card and tag == 'p':
+            self.paragraph = []
+
+    def handle_data(self, text):
+        if self.card and self.paragraph is not None:
+            self.paragraph.append(text)
+
+    def handle_endtag(self, tag):
+        if self.card and tag == 'p' and self.paragraph is not None:
+            self.card['paragraphs'].append(''.join(self.paragraph).strip())
+            self.paragraph = None
+        if tag == 'a' and self.card:
+            card, self.card = self.card, None
+            self.paragraph = None
+            snippet = next((p for p in card['paragraphs'] if p and p != card['title']), '')
+            item = editorial_entry(card['title'], card['link'], snippet, card['date'], 'NFL.com')
+            if item:
+                self.items.append(item)
+
+
+def fetch_nfl_news():
+    try:
+        parser = NFLArticleCards()
+        parser.feed(http_get(NFL_NEWS_PAGE, timeout=8).decode('utf-8', 'replace'))
+        return parser.items
+    except (OSError, ValueError, TypeError) as e:
+        print(f"NFL.com news error: {e}", file=sys.stderr)
+        return []
+
+
+def fetch_cbs_news():
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(http_get(CBS_NFL_RSS, timeout=8))
+        out = []
+        for node in root.findall('.//item'):
+            author = (node.findtext('{http://purl.org/dc/elements/1.1/}creator') or '').strip()
+            link = editorial_link(CBS_NFL_RSS, node.findtext('link') or '', '/nfl/news/')
+            item = editorial_entry(node.findtext('title') or '', link, node.findtext('description') or '',
+                                   node.findtext('pubDate') or '', f'CBS Sports · {author}' if author else 'CBS Sports')
+            if item:
+                out.append(item)
+        return out
+    except (OSError, ValueError, ET.ParseError) as e:
+        print(f"CBS Sports RSS error: {e}", file=sys.stderr)
+        return []
 
 
 def fetch_fox_rss(sport_key):
@@ -226,13 +324,15 @@ def build():
     legacy_nfl = fetch_legacy_rss(LEGACY_RSS['nfl'])
     legacy_ncaa = fetch_legacy_rss(LEGACY_RSS['ncaa'])
     legacy_insider = fetch_legacy_rss(LEGACY_RSS['insider'])
+    nfl_official = fetch_nfl_news()
+    cbs_nfl = fetch_cbs_news()
     contributor_news = [item for slug, name in ESPN_CONTRIBUTORS
                         for item in fetch_espn_contributor(slug, name)]
 
-    nfl_articles = sort_desc(dedupe(espn_nfl + fox_nfl + legacy_nfl))
+    nfl_articles = sort_desc(dedupe(espn_nfl + fox_nfl + nfl_official + cbs_nfl + legacy_nfl))
     ncaa_articles = sort_desc(dedupe(espn_ncaa + fox_ncaa + legacy_ncaa))
 
-    general_pool = espn_nfl + fox_nfl
+    general_pool = espn_nfl + fox_nfl + nfl_official + cbs_nfl
     named_lower = [n.lower() for n in ALL_NAMED_INSIDERS]
     step1 = [a for a in general_pool if any(n in (a.get('source') or '').lower() for n in named_lower)]
 

@@ -292,7 +292,7 @@
             text-transform: capitalize; margin-bottom: 0.5rem; padding-bottom: 0.3rem;
             border-bottom: 2px solid var(--border-color);
         }
-        .match-row {
+        .match-row { width: 100%; text-align: left; font: inherit; color: inherit;
             display: flex; align-items: center; justify-content: space-between;
             background: linear-gradient(180deg, var(--card-bg), var(--card-bg-alt)); border: 1px solid var(--border-color);
             border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 0.5rem;
@@ -1127,7 +1127,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         <!-- NAMNGIVNA EXPERTER (visas bara på Insider-fliken) -->
         <div id="named-insiders-section" class="news-wrapper-box" style="display:none;">
             <div class="news-section-title">🎙️ Breaking news &amp; namngivna experter</div>
-            <p class="trending-note">Insider-flödet samlar rapportering från ESPN, FOX Sports och andra NFL-källor. När de är tillgängliga ingår ESPN:s reporterflöden för Adam Schefter och Ian Rapoport. Filtret visar artiklar av eller om de namngivna experterna.</p>
+            <p class="trending-note">Insider-flödet samlar rapportering från NFL.com, CBS Sports, ESPN, FOX Sports och Pro Football Talk. När de är tillgängliga ingår ESPN:s reporterflöden för Adam Schefter och Ian Rapoport. Filtret visar artiklar av eller om de namngivna experterna.</p>
             <button class="pill-insiders" onclick="toggleNamedInsidersFilter(this)">🎙️ Visa bara artiklar om namngivna experter</button>
         </div>
         <!-- TRENDANDE LAG (visas bara på Insider-fliken) -->
@@ -1349,7 +1349,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
     </footer>
     <!-- Matchup-prediktion (öppnas från en rad i Matcher-fliken) -->
     <div class="modal-overlay" id="match-modal-overlay" onclick="if (event.target === this) closeMatchModal();">
-        <div class="modal-box">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-label="Matchdetaljer">
             <button class="modal-close-btn" onclick="closeMatchModal()" aria-label="Stäng">✕</button>
             <div id="match-modal-content">Laddar prognos...</div>
         </div>
@@ -2073,7 +2073,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             if (wasActive) { clearActiveFilters(); return; }
             isNamedInsidersActive = true;
             button.classList.add('active');
-            const surnames = /\b(?:schefter|rapoport|pelissero|garafolo|battista)\b/i;
+            const surnames = /\b(?:schefter|rapoport|pelissero|garafolo|battista|jonathan jones|jay glazer)s?\b/i;
             const matches = article => ['data-title', 'data-desc', 'data-source'].some(
                 field => surnames.test(article.getAttribute(field) || '')
             );
@@ -2671,7 +2671,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 groups[dateKey].matches.push({
                     sortKey: kickoff,
                     html: `
-                        <div class="match-row" onclick="openMatchModal(${idx}, '${league}')" tabindex="0" role="button">
+                        <button class="match-row" type="button" onclick="openMatchModal(${idx}, '${league}')">
                             <div class="match-teams">
                                 <span class="match-team"><img src="${away.team?.logo || ''}" onerror="this.style.display='none'"> ${away.team?.displayName || away.team?.abbreviation || '?'}</span>
                                 <span class="match-vs">@</span>
@@ -2679,7 +2679,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                             </div>
                             ${statusHtml}
                             ${predictHint}
-                        </div>
+                        </button>
                     `
                 });
             });
@@ -2904,6 +2904,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         // league: 'nfl' (default) eller 'ncaa' — avgör vilken matchdata och
         // lagstatistik prognosen ska räkna på (se renderMatchesTable som skickar
         // med rätt liga per rad).
+        let previousMatchFocus = null;
         function openMatchModal(idx, league) {
             league = league || 'nfl';
             const eventsPool = league === 'ncaa' ? latestScoreboardEventsNCAA : latestScoreboardEvents;
@@ -2969,15 +2970,21 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     <div class="lean-factor-detail">${league === 'ncaa' ? 'Inte tillgängligt för College-matcher.' : 'Hämtar experternas tips...'}</div>
                 </div>
             `;
+            previousMatchFocus = document.activeElement;
             document.getElementById('match-modal-overlay').classList.add('active');
+            document.querySelector('.modal-close-btn')?.focus();
             // ESPN:s "talent picks"-experttips finns bara för Pro (NFL) — hoppa
             // över anropet helt för College istället för att slösa ett proxyanrop
             // på en endpoint som inte existerar för den ligan.
             if (league === 'nfl') loadExpertPicksIntoModal(idx, event, home, away);
         }
         function closeMatchModal() {
-            document.getElementById('match-modal-overlay').classList.remove('active');
+            const overlay = document.getElementById('match-modal-overlay');
+            if (!overlay.classList.contains('active')) return;
+            overlay.classList.remove('active');
             currentModalEventIdx = null;
+            if (previousMatchFocus?.isConnected) previousMatchFocus.focus();
+            previousMatchFocus = null;
         }
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeMatchModal();
@@ -2990,7 +2997,8 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             if (!city) return null;
             if (weatherGeoCache[city]) return weatherGeoCache[city];
             try {
-                const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&country=US');
+                const res = await fetchWithTimeout('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&countryCode=US', {cache:'no-store'});
+                if (!res.ok) return null;
                 const data = await res.json();
                 const result = data?.results?.[0];
                 if (!result) return null;
@@ -3000,17 +3008,41 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             } catch (e) { return null; }
         }
         async function fetchWeatherFor(lat, lon, isoDate) {
+            const kickoff = new Date(isoDate);
+            if (!Number.isFinite(kickoff.getTime())) return null;
+            const dateStr = kickoff.toISOString().slice(0, 10);
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation_probability,wind_speed_10m&start_date=${dateStr}&end_date=${dateStr}&timezone=GMT&timeformat=unixtime`;
             try {
-                const dateStr = isoDate.slice(0, 10);
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation_probability,wind_speed_10m&start_date=${dateStr}&end_date=${dateStr}&timezone=auto`;
-                const res = await fetch(url);
-                return await res.json();
+                const res = await fetchWithTimeout(url, {cache:'no-store'});
+                return res.ok ? await res.json() : null;
             } catch (e) { return null; }
         }
+        function weatherAtKickoff(hourly, isoDate) {
+            if (!Array.isArray(hourly?.time)) return '';
+            const target = Date.parse(isoDate) / 1000;
+            let nearest = -1;
+            let gap = Infinity;
+            for (let i=0; i<hourly.time.length; i++) {
+                if (!Number.isFinite(hourly.time[i])) continue;
+                const d = Math.abs(hourly.time[i] - target);
+                if (d < gap) { gap = d; nearest = i; }
+            }
+            if (nearest < 0 || gap > 3600) return '';
+            const parts = [];
+            const temp = hourly.temperature_2m?.[nearest];
+            const precip = hourly.precipitation_probability?.[nearest];
+            const wind = hourly.wind_speed_10m?.[nearest];
+            if (Number.isFinite(temp)) parts.push(`${Math.round(temp)}°C`);
+            if (Number.isFinite(precip)) parts.push(`${Math.round(precip)}% nederbörd`);
+            if (Number.isFinite(wind)) parts.push(`${Math.round(wind)} km/h vind`);
+            return parts.join(' · ');
+        }
+        let weatherRequest = 0;
         async function renderWeatherWidget(events, containerId) {
             containerId = containerId || 'weather-container';
             const container = document.getElementById(containerId);
             if (!container) return;
+            const request = ++weatherRequest;
             const outdoorGames = events.filter(e => {
                 const comp = e.competitions && e.competitions[0];
                 return comp && comp.venue && comp.venue.indoor === false;
@@ -3067,14 +3099,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 let tempText = 'Väderdata saknas';
                 if (coords) {
                     const weather = await fetchWeatherFor(coords.lat, coords.lon, event.date);
-                    const hourly = weather?.hourly;
-                    if (hourly && hourly.temperature_2m && hourly.temperature_2m.length > 0) {
-                        const kickoffHourIdx = Math.min(new Date(event.date).getUTCHours(), hourly.temperature_2m.length - 1);
-                        const temp = hourly.temperature_2m[kickoffHourIdx];
-                        const precip = hourly.precipitation_probability ? hourly.precipitation_probability[kickoffHourIdx] : '?';
-                        const wind = hourly.wind_speed_10m ? hourly.wind_speed_10m[kickoffHourIdx] : '?';
-                        tempText = `${Math.round(temp)}°C · ${precip}% nederbörd · ${Math.round(wind)} km/h vind`;
-                    }
+                    tempText = weatherAtKickoff(weather?.hourly, event.date) || 'Väderdata saknas vid avspark';
                 }
                 cards.push(`
                     <div class="weather-card">
@@ -3084,7 +3109,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     </div>
                 `);
             }
-            container.innerHTML = cards.join('');
+            if (request === weatherRequest) container.innerHTML = cards.join('');
         }
         /* =========================================================
            PLAYOFF-BRACKET (lazy-loaded — hämtas först när panelen fälls ut,
