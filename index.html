@@ -293,21 +293,27 @@
             border-bottom: 2px solid var(--border-color);
         }
         .match-row { width: 100%; text-align: left; font: inherit; color: inherit;
-            display: flex; align-items: center; justify-content: space-between;
+            display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem; align-items: center;
             background: linear-gradient(180deg, var(--card-bg), var(--card-bg-alt)); border: 1px solid var(--border-color);
             border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 0.5rem;
-            flex-wrap: wrap; gap: 0.5rem; cursor: pointer; transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+            gap: 0.6rem; cursor: pointer; transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
             box-shadow: var(--shadow-sm);
         }
         .match-row:hover, .match-row:focus-visible { border-color: var(--matches-purple); transform: translateY(-1px); outline: none; box-shadow: var(--shadow-md); }
-        .match-teams { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 0.9rem; }
-        .match-team { display: flex; align-items: center; gap: 0.35rem; }
-        .match-team img { width: 20px; height: 20px; object-fit: contain; }
+        .match-teams { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; min-width: 0; font-weight: 700; font-size: 0.9rem; }
+        .match-team { display: flex; align-items: center; min-width: 0; max-width: 100%; gap: 0.35rem; }
+        .match-team img { width: 20px; height: 20px; object-fit: contain; flex: 0 0 20px; }
+        .match-team-name { min-width: 0; overflow-wrap: anywhere; }
         .match-vs { color: var(--text-muted); font-weight: 500; font-size: 0.8rem; }
-        .match-status { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
-        .match-status.live { color: #dc2626; }
-        .match-status.final { color: var(--matches-purple); }
-        .match-predict-hint { font-size: 0.7rem; color: var(--matches-purple); font-weight: 600; white-space: nowrap; }
+        .match-status { display: grid; justify-items: end; gap: 0.12rem; text-align: right; line-height: 1.15; }
+        .match-status-value { font-size: 0.95rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .match-status-label { font-size: 0.68rem; font-weight: 600; color: var(--text-muted); }
+        .match-status.live .match-status-label { color: #dc2626; }
+        @media (max-width: 600px) {
+            .match-row { grid-template-columns: minmax(0, 1fr) 5rem; padding-inline: 0.65rem; }
+            .match-teams { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .match-vs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        }
         /* --- Matchup-prediktion (modal) --- */
         .modal-overlay {
             display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
@@ -2666,27 +2672,23 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 if (!groups[dateKey]) groups[dateKey] = { sortKey: kickoff, matches: [] };
                 const state = comp.status?.type?.state; // 'pre' | 'in' | 'post'
                 const timeStr = kickoff.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
-                let statusHtml;
-                if (state === 'in') {
-                    statusHtml = `<span class="match-status live">LIVE ${away.score ?? 0}-${home.score ?? 0}</span>`;
-                } else if (state === 'post') {
-                    statusHtml = `<span class="match-status final">Slutresultat: ${away.score ?? 0}-${home.score ?? 0}</span>`;
-                } else {
-                    statusHtml = `<span class="match-status">${timeStr}</span>`;
-                }
-                // Bara ej spelade matcher har en meningsfull prognos att visa.
-                const predictHint = (state === 'pre') ? `<span class="match-predict-hint">🔮 Se prognos</span>` : '';
+                const played = state === 'in' || state === 'post';
+                const statusValue = played ? `${away.score ?? 0}–${home.score ?? 0}` : timeStr;
+                const statusLabel = state === 'in' ? 'Live' : state === 'post' ? 'Slutresultat' : state === 'pre' ? 'Se prognos' : '';
+                const statusClass = state === 'in' ? ' live' : state === 'post' ? ' final' : '';
                 groups[dateKey].matches.push({
                     sortKey: kickoff,
                     html: `
                         <button class="match-row" type="button" onclick="openMatchModal(${idx}, '${league}')">
-                            <div class="match-teams">
-                                <span class="match-team"><img src="${away.team?.logo || ''}" onerror="this.style.display='none'"> ${away.team?.displayName || away.team?.abbreviation || '?'}</span>
+                            <span class="match-teams">
+                                <span class="match-team"><img src="${away.team?.logo || ''}" alt="" onerror="this.style.display='none'"><span class="match-team-name">${away.team?.displayName || away.team?.abbreviation || '?'}</span></span>
                                 <span class="match-vs">@</span>
-                                <span class="match-team"><img src="${home.team?.logo || ''}" onerror="this.style.display='none'"> ${home.team?.displayName || home.team?.abbreviation || '?'}</span>
-                            </div>
-                            ${statusHtml}
-                            ${predictHint}
+                                <span class="match-team"><img src="${home.team?.logo || ''}" alt="" onerror="this.style.display='none'"><span class="match-team-name">${home.team?.displayName || home.team?.abbreviation || '?'}</span></span>
+                            </span>
+                            <span class="match-status${statusClass}">
+                                <span class="match-status-value">${statusValue}</span>
+                                ${statusLabel ? `<span class="match-status-label">${statusLabel}</span>` : ''}
+                            </span>
                         </button>
                     `
                 });
