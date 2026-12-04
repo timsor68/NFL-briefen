@@ -2175,6 +2175,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 statsSection.style.display = 'none';
             }
             clearActiveFilters();
+            syncMatchClocks();
             if (tabName !== 'matches' && tabName !== 'stats') fetchAllNews();
         }
         function toggleStandings() {
@@ -2528,6 +2529,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 if (!Array.isArray(data?.events)) throw new Error('Oväntat matchsvar');
                 const events = data.events;
                 latestScoreboardEvents = events;
+                observeMatchSnapshot('nfl', events);
                 if (data?.week?.number && data?.season?.year && (data?.season?.type?.type ?? data?.season?.type)) {
                     latestSeasonInfo = { week: data.week.number, year: data.season.year, seasonType: data.season.type?.type ?? data.season.type };
                     renderSeasonLabels(); // hålla etiketten korrekt oavsett vilken av de två hämtningarna som blir klar först
@@ -2565,7 +2567,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     if (currentTab === 'matches' && currentMatchesLeague === 'nfl') renderMatchesTable(cached.events, 'matches-container', 'nfl');
                     return;
                 }
-                container.innerHTML = '<div class="ticker-card">Kunde inte hämta matcher just nu — <a href="#" onclick="fetchMatchcenter(); return false;" style="color:inherit; text-decoration:underline;">försök igen</a></div>';
+                container.innerHTML = '<div class="ticker-card">Kunde inte hämta matcher just nu — <a href="#" onclick="refreshLeagueMatches(&quot;nfl&quot;); return false;" style="color:inherit; text-decoration:underline;">försök igen</a></div>';
                 if (currentMatchesLeague === 'nfl') renderWeatherWidget([]);
                 if (currentTab === 'matches' && currentMatchesLeague === 'nfl') renderMatchesTable([], 'matches-container', 'nfl', true);
                 markSourceUpdated('matcher', { ts: null });
@@ -2580,6 +2582,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 if (!Array.isArray(data?.events)) throw new Error('Oväntat matchsvar');
                 const events = data.events;
                 latestScoreboardEventsNCAA = events;
+                observeMatchSnapshot('ncaa', events);
                 if (data?.week?.number && data?.season?.year && (data?.season?.type?.type ?? data?.season?.type)) {
                     latestSeasonInfoNCAA = { week: data.week.number, year: data.season.year, seasonType: data.season.type?.type ?? data.season.type };
                 }
@@ -2601,7 +2604,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 }
                 if (currentMatchesLeague === 'ncaa') {
                     const mc = document.getElementById('matches-container');
-                    if (mc) mc.innerHTML = '<div class="status">Kunde inte hämta College-matcher just nu. <a href="#" onclick="fetchMatchcenterNCAA(); return false;" style="text-decoration:underline;">Försök igen</a></div>';
+                    if (mc) mc.innerHTML = '<div class="status">Kunde inte hämta College-matcher just nu. <a href="#" onclick="refreshLeagueMatches(&quot;ncaa&quot;); return false;" style="text-decoration:underline;">Försök igen</a></div>';
                     const wc = document.getElementById('weather-container');
                     if (wc) wc.innerHTML = '<div class="status">Väderdata otillgänglig just nu.</div>';
                 }
@@ -2611,6 +2614,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         // College-data först gången den efterfrågas (lat laddning).
         function switchMatchesLeague(league) {
             currentMatchesLeague = league;
+            syncMatchClocks();
             document.getElementById('matches-coverage').hidden = league !== 'ncaa';
             document.querySelectorAll('#matches-league-toggle .league-pill').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.league === league);
@@ -2618,20 +2622,20 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             if (league === 'nfl') {
                 if (latestScoreboardEvents.length > 0) {
                     renderMatchesTable(latestScoreboardEvents, 'matches-container', 'nfl');
-                    renderWeatherWidget(latestScoreboardEvents, 'weather-container');
+                    renderWeatherWidget(latestScoreboardEvents, 'weather-container', true);
                 } else {
-                    fetchMatchcenter();
+                    refreshLeagueMatches('nfl');
                 }
             } else {
                 if (latestScoreboardEventsNCAA.length > 0) {
                     renderMatchesTable(latestScoreboardEventsNCAA, 'matches-container', 'ncaa');
-                    renderWeatherWidget(latestScoreboardEventsNCAA, 'weather-container');
+                    renderWeatherWidget(latestScoreboardEventsNCAA, 'weather-container', true);
                 } else {
                     const mc = document.getElementById('matches-container');
                     if (mc) mc.innerHTML = '<div class="status">Hämtar College-matcher...</div>';
                     const wc = document.getElementById('weather-container');
                     if (wc) wc.innerHTML = '<div class="status">Hämtar väderdata...</div>';
-                    fetchMatchcenterNCAA();
+                    refreshLeagueMatches('ncaa');
                 }
             }
         }
@@ -2643,10 +2647,9 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             league = league || 'nfl';
             const container = document.getElementById(containerId);
             if (!container) return;
-            const retryFn = league === 'ncaa' ? 'fetchMatchcenterNCAA' : 'fetchMatchcenter';
             if (!events || events.length === 0) {
                 container.innerHTML = failed
-                    ? `<div class="status">Kunde inte hämta kommande matcher just nu. <a href="#" onclick="${retryFn}(); return false;" style="text-decoration:underline;">Försök igen</a></div>`
+                    ? `<div class="status">Kunde inte hämta kommande matcher just nu. <a href="#" onclick="refreshLeagueMatches('${league}'); return false;" style="text-decoration:underline;">Försök igen</a></div>`
                     : '<div class="status">Inga matcher i den hämtade matchlistan just nu.</div>';
                 return;
             }
@@ -3043,15 +3046,21 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             return parts.join(' · ');
         }
         let weatherRequest = 0;
-        async function renderWeatherWidget(events, containerId) {
+        let weatherLastKey = null;
+        let weatherLastAttempt = 0;
+        async function renderWeatherWidget(events, containerId, explicit = false) {
             containerId = containerId || 'weather-container';
             const container = document.getElementById(containerId);
             if (!container) return;
-            const request = ++weatherRequest;
             const outdoorGames = events.filter(e => {
                 const comp = e.competitions && e.competitions[0];
                 return comp && comp.venue && comp.venue.indoor === false;
             }).slice(0, 6); // begränsa antal externa anrop
+            const key = JSON.stringify(outdoorGames.map(e => [e.id, e.date, e.competitions?.[0]?.venue?.address?.city]));
+            if (key === weatherLastKey && (!explicit || Date.now() - weatherLastAttempt < 30 * 60_000)) return;
+            weatherLastKey = key;
+            weatherLastAttempt = Date.now();
+            const request = ++weatherRequest;
             if (outdoorGames.length === 0) {
                 container.innerHTML = '<div class="status">Inga utomhusmatcher att visa väder för just nu.</div>';
                 return;
@@ -3586,22 +3595,113 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             };
             el.textContent = `Matcher: ${fmt(dataSourceStatus.matcher)} · Tabell: ${fmt(dataSourceStatus.tabell)} · Nyheter: ${fmt(dataSourceStatus.nyheter, true)}`;
         }
-        // Kör nyheter, matchcenter (inkl. väder) och standings tillsammans. Varje
-        // hämtningsfunktion rapporterar sin egen status via markSourceUpdated() så
-        // statusraden alltid speglar exakt vilken källa som är färsk vs cachad.
-        async function refreshAllData() {
-            await Promise.allSettled([fetchAllNews(), fetchMatchcenter(), fetchLiveStandings()]);
+        // Nyheter och sportdata har olika livscykler. Mellan kända matcher
+        // behövs inga återkommande anrop till ESPN.
+        const LIVE_RESULT_MS = 30_000;
+        const KICKOFF_RECHECK_MS = 60_000;
+        const KICKOFF_GRACE_MS = 5 * 60_000;
+        const FINAL_TABLE_DELAY_MS = 60_000;
+        const matchClocks = Object.fromEntries(['nfl','ncaa'].map(key =>
+            [key, {events: [], lastAttempt: 0, timer: null, pending: null,
+                   seen: new Map(), finalIds: new Set(), dueTable: null, tableTimer: null}]));
+        const eventType = event => event.competitions?.[0]?.status?.type;
+        function matchNextDue(events, now, lastAttempt) {
+            if (events.some(e => eventType(e)?.state === 'in')) return Math.max(now, lastAttempt + LIVE_RESULT_MS);
+            let due = Infinity;
+            for (const e of events) {
+                if (eventType(e)?.state !== 'pre') continue;
+                const start = Date.parse(e.date);
+                if (!Number.isFinite(start)) continue;
+                if (start > now) due = Math.min(due, start);
+                else if (lastAttempt < start) due = Math.min(due, now);
+                else {
+                    const retry = Math.max(now, lastAttempt + KICKOFF_RECHECK_MS);
+                    if (retry < start + KICKOFF_GRACE_MS) due = Math.min(due, retry);
+                }
+            }
+            return due;
         }
-        /* =========================================================
-           INIT
-        ========================================================= */
+        function followsMatchClock(league) {
+            return !document.hidden && (league === 'nfl' || (currentTab === 'matches' && currentMatchesLeague === 'ncaa'));
+        }
+        function updateMatchClock(league) {
+            const c = matchClocks[league];
+            clearTimeout(c.timer);
+            c.timer = null;
+            if (!followsMatchClock(league) || c.pending) return;
+            const now = Date.now();
+            const due = matchNextDue(c.events, now, c.lastAttempt);
+            if (!Number.isFinite(due)) return;
+            // Keep the timeout within the browser limit without making an early network request.
+            const delay = Math.min(Math.max(0, due - now), 2_000_000_000);
+            c.timer = setTimeout(() => {
+                if (due > Date.now()) updateMatchClock(league);
+                else if (followsMatchClock(league)) refreshLeagueMatches(league);
+            }, delay);
+        }
+        function scheduleFinalTable(league) {
+            const c = matchClocks[league];
+            clearTimeout(c.tableTimer);
+            c.tableTimer = null;
+            if (document.hidden || c.dueTable == null) return;
+            if (league === 'ncaa' && !(currentTab === 'stats' && currentStatsLeague === 'ncaa')) return;
+            c.tableTimer = setTimeout(() => {
+                if (document.hidden || (league === 'ncaa' && !(currentTab === 'stats' && currentStatsLeague === 'ncaa'))) return;
+                c.dueTable = null;
+                if (league === 'nfl') fetchLiveStandings();
+                else { collegeScopeCache = null; fetchLiveStandingsNCAA(); }
+            }, Math.max(0, c.dueTable - Date.now()));
+        }
+        function observeMatchSnapshot(league, events) {
+            const c = matchClocks[league];
+            let hasNewFinal = false;
+            c.events = events;
+            for (const e of events) {
+                const state = eventType(e)?.state;
+                if (!e.id || !state) continue;
+                const prior = c.seen.get(e.id);
+                if (state === 'post' && !c.finalIds.has(e.id)) {
+                    c.finalIds.add(e.id);
+                    if (prior === 'pre' || prior === 'in') hasNewFinal = true;
+                }
+                c.seen.set(e.id, state);
+            }
+            if (hasNewFinal) {
+                c.dueTable ??= Date.now() + FINAL_TABLE_DELAY_MS;
+                if (league === 'ncaa') collegeScopeCache = null;
+                scheduleFinalTable(league);
+            }
+            updateMatchClock(league);
+        }
+        function refreshLeagueMatches(league) {
+            const c = matchClocks[league];
+            if (c.pending) return c.pending;
+            c.lastAttempt = Date.now();
+            const fetcher = league === 'ncaa' ? fetchMatchcenterNCAA : fetchMatchcenter;
+            c.pending = Promise.resolve().then(fetcher).finally(() => {
+                c.lastAttempt = Date.now();
+                c.pending = null;
+                updateMatchClock(league);
+            });
+            return c.pending;
+        }
+        function syncMatchClocks() {
+            for (const league of ['nfl','ncaa']) {
+                updateMatchClock(league);
+                scheduleFinalTable(league);
+            }
+        }
+        // Explicit full reload entry point; not used by an automatic interval.
+        async function refreshAllData() {
+            await Promise.allSettled([fetchAllNews(), refreshLeagueMatches('nfl'), fetchLiveStandings()]);
+        }
         initTheme();
         initFavoriteStars();
         applyTeamColorAccents();
         startCountdown();
         refreshAllData();
-        // Automatisk uppdatering var 45:e minut.
-        setInterval(refreshAllData, 2700000);
+        document.addEventListener('visibilitychange', syncMatchClocks);
+        setInterval(() => { if (!document.hidden) fetchAllNews(); }, 60 * 60_000);
     </script>
 <script id="nflbriefen-approved-layout">
 (function(){
