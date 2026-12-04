@@ -1732,106 +1732,76 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 return [];
             }
         }
+        const NEWS_STALE_MS = 2 * 60 * 60 * 1000;
+        const newsLastGood = new Map();
+        let latestNewsRequest = 0;
         async function fetchAllNews() {
-            const statusContainer = document.getElementById('status');
-            const titleContainer = document.getElementById('news-section-title');
-            statusContainer.style.display = 'none';
+            const tab = currentTab;
+            if (!['nfl', 'insider', 'ncaa'].includes(tab)) return;
+            const key = tab;
+            const turn = ++latestNewsRequest;
+            const isCurrent = () => turn === latestNewsRequest && currentTab === tab;
+            const status = document.getElementById('status');
+            const title = document.getElementById('news-section-title');
+            title.innerText = {nfl: '📰 Senaste nyheterna från NFL',
+                insider: '💣 Breaking news & insiderrapporter',
+                ncaa: '🎓 Senaste nytt från College Football'}[tab];
+            status.style.display = 'none';
             renderNewsSkeleton();
-            if (currentTab === 'nfl') titleContainer.innerText = '📰 Senaste nyheterna från NFL';
-            if (currentTab === 'insider') titleContainer.innerText = '💣 Breaking news & insiderrapporter';
-            if (currentTab === 'ncaa') titleContainer.innerText = '🎓 Senaste nytt från College Football';
-            // OBS (juli 2026): nyheter hämtades tidigare direkt i webbläsaren via
-            // ESPN + FOX Sports bakom en kedja av gratis CORS-proxyer (allorigins,
-            // codetabs, corsproxy.io). Alla tre visade sig opålitliga — nere,
-            // rate-limitade eller hängande utan att någonsin svara — vilket fick
-            // nyhetsfliken att antingen fastna i evig laddning eller falla
-            // tillbaka på statiska exempelartiklar. fetchViaProxy/fetchTextViaProxy
-            // (se längre ner) används fortfarande av Matcher/Statistik/Skador,
-            // där det inte varit något problem.
-            //
-            // Nyheterna hämtas nu istället server-side var 20:e minut av ett
-            // GitHub Actions-workflow (.github/workflows/news.yml +
-            // fetch_news.py, ingen CORS-begränsning där) och sparas som
-            // news.json i repot. Sidan läser bara den färdiga filen — ingen
-            // proxy, ingen timeout-logik, ingen hängrisk.
-            try {
-                const res = await fetch('news.json?_cb=' + Date.now(), { cache: 'no-store' });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const data = await res.json();
-                const key = currentTab === 'ncaa' ? 'ncaa' : (currentTab === 'insider' ? 'insider' : 'nfl');
-                const raw = data[key] || [];
-                const seenTitles = new Set();
-                allLoadedArticles = raw
-                    .map(a => ({ ...a, pubDate: new Date(a.pubDate) }))
-                    .filter(a => {
-                        const k = (a.title || '').toLowerCase().trim();
-                        if (!k || seenTitles.has(k)) return false;
-                        seenTitles.add(k);
-                        return true;
-                    });
-                allLoadedArticles.sort((a, b) => b.pubDate - a.pubDate);
-                if (allLoadedArticles.length === 0) {
-                    generateBackupNews();
-                } else {
-                    statusContainer.style.display = 'none';
-                    markSourceUpdated('nyheter', { cached: false });
+            function show(snapshot, message, cached = false) {
+                if (!isCurrent()) return;
+                const ts = snapshot?.ts ?? null;
+                allLoadedArticles = snapshot?.articles ?? [];
+                markSourceUpdated('nyheter', { ts, cached });
+                status.textContent = message || '';
+                status.style.display = message ? 'block' : 'none';
+                if (allLoadedArticles.length) {
                     renderArticles(allLoadedArticles);
                     reapplyActiveFilter();
-                    if (currentTab === 'insider') renderTrendingTeams();
+                } else {
+                    document.getElementById('news').textContent = '';
+                    showFilterEmptyState('');
+                }
+                if (tab === 'insider') renderTrendingTeams();
+            }
+            try {
+                const res = await fetchWithTimeout('news.json?_cb=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const ts = Date.parse(data?.generatedAt);
+                const raw = data?.[key];
+                if (!Array.isArray(raw) || !Number.isFinite(ts) || ts > Date.now() + 300000) {
+                    throw new Error('Oväntat nyhetsformat');
+                }
+                const seen = new Set();
+                const articles = raw.map(a => ({ ...a, pubDate: new Date(a?.pubDate) })).filter(a => {
+                    const id = typeof a.title === 'string' ? a.title.trim().toLowerCase() : '';
+                    if (!id || seen.has(id) || !Number.isFinite(a.pubDate.getTime())) return false;
+                    seen.add(id);
+                    return true;
+                }).sort((a,b) => b.pubDate - a.pubDate);
+                if (raw.length && !articles.length) throw new Error('Inga giltiga artikelrader');
+                const snapshot = { ts, articles };
+                const previous = newsLastGood.get(key);
+                if (previous && previous.ts > ts) {
+                    show(previous, 'Den hämtade filen var äldre. Visar de senast kända nyheterna.', true);
+                    return;
+                }
+                if (!isCurrent()) return;
+                if (articles.length) newsLastGood.set(key, snapshot);
+                const stale = Date.now() - ts > NEWS_STALE_MS;
+                if (!articles.length) {
+                    show({ts, articles: []}, 'Den publicerade filen innehåller inga artiklar för den här fliken' +
+                        (stale ? ' och har inte uppdaterats på över två timmar.' : '.'));
+                } else {
+                    show(snapshot, stale ? 'Nyhetsfilen är över två timmar gammal. Visar senast publicerade artiklar.' : '');
                 }
             } catch (e) {
                 console.warn('Kunde inte läsa news.json:', e);
-                generateBackupNews();
+                const previous = newsLastGood.get(key);
+                show(previous, previous ? 'Kunde inte uppdatera nyheterna. Visar den senast lästa nyhetsfilen.' :
+                    'Kunde inte läsa nyhetsflödet just nu. Försök igen om en stund.', Boolean(previous));
             }
-        }
-        function generateBackupNews() {
-            // OBS (juli 2026): tidigare dolde vi statusraden helt här, vilket gjorde
-            // att reservartiklarna (statiska exempeltexter, inte riktiga nyheter)
-            // såg ut som vanliga nyhetskort med ett "fräscht" klockslag — omöjligt
-            // att skilja från live-data utan att titta på den lilla "(cache)"-texten
-            // längst ner på sidan. Visar nu istället en tydlig varningsbanner direkt
-            // ovanför artiklarna, så det aldrig är otydligt att detta INTE är
-          // uppdaterade nyheter (alla riktiga källor — ESPN, FOX Sports, gamla
-            // RSS-flöden — misslyckades just nu, troligen pga en nere/blockerad proxy).
-            const statusContainer = document.getElementById('status');
-            statusContainer.style.display = 'block';
-            statusContainer.style.fontStyle = 'normal';
-            statusContainer.style.background = 'rgba(234, 179, 8, 0.12)';
-            statusContainer.style.border = '1px solid rgba(234, 179, 8, 0.4)';
-            statusContainer.style.borderRadius = '8px';
-            statusContainer.style.color = 'inherit';
-            statusContainer.innerHTML = '⚠️ Kunde inte hämta live-nyheter just nu (alla källor svarade inte) — visar exempelartiklar under tiden. Ladda om om en liten stund.';
-            markSourceUpdated('nyheter', { cached: true });
-            let backupData = [];
-            const nowTime = new Date();
-            if (currentTab === 'ncaa') {
-                backupData = [
-                    { title: 'Big Ten expansion alters National Championship landscape for upcoming season', source: 'ESPN College Football', description: 'With new powerhouses anchoring the conference, analysts project a highly competitive race to the newly formatted playoffs...' },
-                    { title: 'SEC Title Contenders: Team strengths, roster breakdowns and schedule analysis', source: 'CBS Sports NCAA', description: 'Alabama, Georgia, and Texas lead a stacked conference field. Roster depth will be tested early in the September matchups...' },
-                    { title: 'Heisman Trophy Watch: Emerging quarterbacks taking center stage in training camps', source: 'CollegeFootballTalk', description: 'Early standouts from Ohio State and Oregon show impressive development, drawing high praise from coordinators...' }
-                ];
-            } else if (currentTab === 'insider') {
-                backupData = [
-                    { title: 'Stefon Diggs contract breakdown: Why this makes him highly signable in free agency', source: 'ProFootballTalk', description: 'Sources close to negotiations suggest a front-loaded incentive structure could finalize a short-term deal before team workouts begin...' },
-                    { title: 'Insider Report: Contract negotiation stall tactics causing training camp absences', source: 'ProFootballTalk', description: 'Front office executives hint at prolonged holdouts as star wide receivers demand market-resetting extensions before Week 1...' }
-                ];
-            } else {
-                backupData = [
-                    { title: 'Super Bowl favorites establish early dominance as training camps intensify', source: 'ESPN NFL', description: 'First-team offenses look crisper than expected, with several rookie offensive linemen locking down starting spots...' },
-                    { title: 'Injury Update: Star quarterback cleared for full contact drills ahead of schedule', source: 'NFL.com News', description: 'Medical staff expressed absolute confidence in the joint stability following intensive off-season rehabilitation programs...' }
-                ];
-            }
-            allLoadedArticles = backupData.map((item, idx) => ({
-                title: item.title,
-                link: '#',
-                description: item.description,
-                pubDate: new Date(nowTime.getTime() - idx * 1800000),
-                source: item.source,
-                thumbnail: ''
-            }));
-            renderArticles(allLoadedArticles);
-            reapplyActiveFilter();
-            if (currentTab === 'insider') renderTrendingTeams();
         }
         function newsText(value) {
             return String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -2031,7 +2001,8 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             if (container) container.innerHTML = '<div class="status">Hämtar skaderapport...</div>';
             try {
                 const data = await fetchViaProxy(ESPN_INJURIES_ENDPOINTS[league]);
-                const teamEntries = data?.injuries || [];
+                if (!Array.isArray(data?.injuries)) throw new Error('Oväntat skadesvar');
+                const teamEntries = data.injuries;
                 const rows = [];
                 teamEntries.forEach(teamEntry => {
                     if (league === 'ncaa') {
@@ -2317,6 +2288,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             loader.innerHTML = html;
             loader.style.display = 'block';
         }
+        let standingsLastGood = null;
         async function fetchLiveStandings() {
             const container = document.getElementById('standings-tables-container');
             const loader = document.getElementById('standings-loading');
@@ -2338,7 +2310,9 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     };
                 }
                 renderSeasonLabels();
-                markSourceUpdated('tabell', { cached: false });
+                if (!data.children.some(c => Array.isArray(c.standings?.entries) && c.standings.entries.length)) {
+                    throw new Error('Tabellsvaret innehåller inga lag');
+                }
                 loader.style.display = 'none';
                 container.innerHTML = '';
                 teamStatsByAbbr = {};
@@ -2407,7 +2381,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                                             <th style="text-align:center;">PA</th>
                                             <th style="text-align:center;">DIFF</th>
                                             <th style="text-align:center;">Form</th>
-                                            <th style="text-align:right;">Slutspelsstatus</th>
+                                            <th style="text-align:right;">Aktuell seedning</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -2424,11 +2398,10 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                             const diffDisplay = (stats.find(s => s.name === 'differential') ?? stats.find(s => s.name === 'pointDifferential'))?.displayValue ?? '0';
                             const streakDisplay = stats.find(s => s.name === 'streak')?.displayValue ?? '-';
                             const streakClass = streakDisplay.startsWith('W') ? 'status-playoffs' : (streakDisplay.startsWith('L') ? 'status-eliminated' : '');
-                            let playoffTag = '';
-                            if (index === 0) playoffTag = '<span class="status-playoffs">Division Leader</span>';
-                            else if (index === 1) playoffTag = '<span class="status-playoffs">Wild Card Slot</span>';
-                            else if (index === 2) playoffTag = '<span class="status-hunt">In the Hunt</span>';
-                            else playoffTag = '<span style="color:var(--text-muted); font-size:0.7rem;">Eliminated</span>';
+                            const seed = Number(stats.find(s => s.name === 'playoffSeed')?.value);
+                            const playoffTag = Number.isInteger(seed) && seed >= 1 && seed <= 16
+                                ? `<span class="${seed <= 7 ? 'status-playoffs' : 'status-hunt'}">#${seed} i konferensen</span>`
+                                : '–';
                             divHtml += `
                                 <tr>
                                     <td>
@@ -2452,113 +2425,22 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     });
                     container.innerHTML += confHtml;
                 });
-                if (currentStatsLeague === 'nfl') renderTeamStatsTable('nfl'); // håller Lagstatistik-panelen i synk om den redan är öppen
+                standingsLastGood = {html:container.innerHTML, ts:Date.now(), stats:teamStatsByAbbr, season:standingsSeasonInfo};
+                markSourceUpdated('tabell', { ts: standingsLastGood.ts });
+                if (currentStatsLeague === 'nfl') renderTeamStatsTable('nfl');
             } catch (error) {
                 console.error(error);
                 loader.style.display = 'none';
-                markSourceUpdated('tabell', { cached: true });
-                renderBackupStandings(container);
+                const previous = standingsLastGood;
+                teamStatsByAbbr = previous?.stats ?? {};
+                standingsSeasonInfo = previous?.season ?? null;
+                renderSeasonLabels();
+                markSourceUpdated('tabell', { ts: previous?.ts ?? null, cached: Boolean(previous) });
+                container.innerHTML = previous
+                    ? '<div class="status">Kunde inte uppdatera tabellen. Visar senast hämtade tabell.</div>' + previous.html
+                    : '<div class="status">Kunde inte hämta tabellen just nu. Inga tabellsiffror visas.</div>';
+                if (currentStatsLeague === 'nfl') renderTeamStatsTable('nfl');
             }
-        }
-        // Statisk reservdata som visas om ESPN/allorigins-hämtningen misslyckas.
-        // Siffrorna är platshållare (uppdateras inte live) men täcker hela ligan
-        // så sidan inte bara visar en enda division vid ett API-avbrott.
-        const backupStandingsData = {
-            AFC: {
-                East: [
-                    { abbr: 'BUF', name: 'Bills', logo: 'buf', record: '11-4-0' },
-                    { abbr: 'MIA', name: 'Dolphins', logo: 'mia', record: '8-7-0' },
-                    { abbr: 'NYJ', name: 'Jets', logo: 'nyj', record: '6-9-0' },
-                    { abbr: 'NE', name: 'Patriots', logo: 'ne', record: '4-11-0' }
-                ],
-                North: [
-                    { abbr: 'BAL', name: 'Ravens', logo: 'bal', record: '12-3-0' },
-                    { abbr: 'PIT', name: 'Steelers', logo: 'pit', record: '9-6-0' },
-                    { abbr: 'CIN', name: 'Bengals', logo: 'cin', record: '7-8-0' },
-                    { abbr: 'CLE', name: 'Browns', logo: 'cle', record: '5-10-0' }
-                ],
-                South: [
-                    { abbr: 'HOU', name: 'Texans', logo: 'hou', record: '10-5-0' },
-                    { abbr: 'IND', name: 'Colts', logo: 'ind', record: '8-7-0' },
-                    { abbr: 'JAX', name: 'Jaguars', logo: 'jax', record: '6-9-0' },
-                    { abbr: 'TEN', name: 'Titans', logo: 'ten', record: '4-11-0' }
-                ],
-                West: [
-                    { abbr: 'KC', name: 'Chiefs', logo: 'kc', record: '13-2-0' },
-                    { abbr: 'LAC', name: 'Chargers', logo: 'lac', record: '9-6-0' },
-                    { abbr: 'DEN', name: 'Broncos', logo: 'den', record: '8-7-0' },
-                    { abbr: 'LV', name: 'Raiders', logo: 'lv', record: '5-10-0' }
-                ]
-            },
-            NFC: {
-                East: [
-                    { abbr: 'PHI', name: 'Eagles', logo: 'phi', record: '12-3-0' },
-                    { abbr: 'DAL', name: 'Cowboys', logo: 'dal', record: '9-6-0' },
-                    { abbr: 'WSH', name: 'Commanders', logo: 'wsh', record: '7-8-0' },
-                    { abbr: 'NYG', name: 'Giants', logo: 'nyg', record: '4-11-0' }
-                ],
-                North: [
-                    { abbr: 'DET', name: 'Lions', logo: 'det', record: '13-2-0' },
-                    { abbr: 'GB', name: 'Packers', logo: 'gb', record: '10-5-0' },
-                    { abbr: 'MIN', name: 'Vikings', logo: 'min', record: '8-7-0' },
-                    { abbr: 'CHI', name: 'Bears', logo: 'chi', record: '6-9-0' }
-                ],
-                South: [
-                    { abbr: 'TB', name: 'Buccaneers', logo: 'tb', record: '9-6-0' },
-                    { abbr: 'ATL', name: 'Falcons', logo: 'atl', record: '8-7-0' },
-                    { abbr: 'NO', name: 'Saints', logo: 'no', record: '6-9-0' },
-                    { abbr: 'CAR', name: 'Panthers', logo: 'car', record: '4-11-0' }
-                ],
-                West: [
-                    { abbr: 'SF', name: '49ers', logo: 'sf', record: '11-4-0' },
-                    { abbr: 'SEA', name: 'Seahawks', logo: 'sea', record: '9-6-0' },
-                    { abbr: 'LAR', name: 'Rams', logo: 'lar', record: '8-7-0' },
-                    { abbr: 'ARI', name: 'Cardinals', logo: 'ari', record: '6-9-0' }
-                ]
-            }
-        };
-        function playoffTagFor(index) {
-            if (index === 0) return '<span class="status-playoffs">Division Leader</span>';
-            if (index === 1) return '<span class="status-playoffs">Wild Card Slot</span>';
-            if (index === 2) return '<span class="status-hunt">In the Hunt</span>';
-            return '<span style="color:var(--text-muted); font-size:0.7rem;">Eliminated</span>';
-        }
-        function renderBackupStandings(container) {
-            let html = `<div style="text-align:center; padding:0.5rem 0 1rem 0; font-size:0.75rem; font-style:italic; color:var(--text-muted);">⚠️ Livedata kunde inte hämtas — visar senast kända reservsiffror.</div>`;
-            Object.entries(backupStandingsData).forEach(([confName, divisions]) => {
-                html += `<h3 style="margin-top:1.5rem; color:var(--nfl-blue); border-bottom:2px solid var(--border-color); padding-bottom:0.25rem;">${confName} Playoff Race (Backup)</h3>`;
-                Object.entries(divisions).forEach(([divName, teams]) => {
-                    html += `
-                        <div style="margin-bottom: 1.5rem;">
-                            <h4 style="margin: 0.5rem 0; color:var(--text-muted); font-size:0.85rem; text-transform:uppercase;">${confName} ${divName}</h4>
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Lag</th>
-                                        <th style="text-align:center;">W-L-T</th>
-                                        <th style="text-align:right;">Slutspelsstatus</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                    `;
-                    teams.forEach((team, index) => {
-                        html += `
-                            <tr>
-                                <td>
-                                    <div class="td-team">
-                                        <img src="https://a.espncdn.com/i/teamlogos/nfl/500/${team.logo}.png" alt="" onerror="this.style.display='none'">
-                                        <span>${team.abbr} ${team.name}</span>
-                                    </div>
-                                </td>
-                                <td style="text-align:center; font-weight:500;">${team.record}</td>
-                                <td style="text-align:right;">${playoffTagFor(index)}</td>
-                            </tr>
-                        `;
-                    });
-                    html += `</tbody></table></div>`;
-                });
-            });
-            container.innerHTML = html;
         }
         /* =========================================================
            LIVE MATCHCENTER-TICKER
@@ -2639,10 +2521,11 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             const container = document.getElementById('matchcenter');
             try {
                 const data = await fetchViaProxy('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
-                const events = data?.events || [];
+                if (!Array.isArray(data?.events)) throw new Error('Oväntat matchsvar');
+                const events = data.events;
                 latestScoreboardEvents = events;
-                if (data?.week?.number && data?.season?.year && data?.season?.type?.type) {
-                    latestSeasonInfo = { week: data.week.number, year: data.season.year, seasonType: data.season.type.type };
+                if (data?.week?.number && data?.season?.year && (data?.season?.type?.type ?? data?.season?.type)) {
+                    latestSeasonInfo = { week: data.week.number, year: data.season.year, seasonType: data.season.type?.type ?? data.season.type };
                     renderSeasonLabels(); // hålla etiketten korrekt oavsett vilken av de två hämtningarna som blir klar först
                 }
                 saveMatchcenterCache(events);
@@ -2667,7 +2550,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     latestScoreboardEvents = cached.events;
                     const ageMin = Math.round((Date.now() - cached.ts) / 60000);
                     const ageLabel = ageMin < 60 ? `${ageMin} min sedan` : `${Math.round(ageMin / 60)} tim sedan`;
-                    markSourceUpdated('matcher', { cached: true });
+                    markSourceUpdated('matcher', { ts: cached.ts, cached: true });
                     updateNextKickoffCountdown();
                     renderMatchcenterTicker(cached.events, container);
                     const notice = document.createElement('div');
@@ -2680,7 +2563,8 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 }
                 container.innerHTML = '<div class="ticker-card">Kunde inte hämta matcher just nu — <a href="#" onclick="fetchMatchcenter(); return false;" style="color:inherit; text-decoration:underline;">försök igen</a></div>';
                 if (currentMatchesLeague === 'nfl') renderWeatherWidget([]);
-                if (currentTab === 'matches' && currentMatchesLeague === 'nfl') renderMatchesTable([], 'matches-container', 'nfl');
+                if (currentTab === 'matches' && currentMatchesLeague === 'nfl') renderMatchesTable([], 'matches-container', 'nfl', true);
+                markSourceUpdated('matcher', { ts: null });
             }
         }
         /* --- College (NCAA) motsvarighet. Hämtas lat (bara på begäran, se
@@ -2689,10 +2573,11 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         async function fetchMatchcenterNCAA() {
             try {
                 const data = await fetchViaProxy('https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80');
-                const events = data?.events || [];
+                if (!Array.isArray(data?.events)) throw new Error('Oväntat matchsvar');
+                const events = data.events;
                 latestScoreboardEventsNCAA = events;
-                if (data?.week?.number && data?.season?.year && data?.season?.type?.type) {
-                    latestSeasonInfoNCAA = { week: data.week.number, year: data.season.year, seasonType: data.season.type.type };
+                if (data?.week?.number && data?.season?.year && (data?.season?.type?.type ?? data?.season?.type)) {
+                    latestSeasonInfoNCAA = { week: data.week.number, year: data.season.year, seasonType: data.season.type?.type ?? data.season.type };
                 }
                 saveMatchcenterCacheNCAA(events);
                 if (currentMatchesLeague === 'ncaa') {
@@ -2748,14 +2633,16 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         /* =========================================================
            MATCHER-FLIK (Team vs Team, dag & klockslag)
         ========================================================= */
-        function renderMatchesTable(events, containerId, league) {
+        function renderMatchesTable(events, containerId, league, failed = false) {
             containerId = containerId || 'matches-container';
             league = league || 'nfl';
             const container = document.getElementById(containerId);
             if (!container) return;
             const retryFn = league === 'ncaa' ? 'fetchMatchcenterNCAA' : 'fetchMatchcenter';
             if (!events || events.length === 0) {
-                container.innerHTML = `<div class="status">Kunde inte hämta kommande matcher just nu. <a href="#" onclick="${retryFn}(); return false;" style="text-decoration:underline;">Försök igen</a></div>`;
+                container.innerHTML = failed
+                    ? `<div class="status">Kunde inte hämta kommande matcher just nu. <a href="#" onclick="${retryFn}(); return false;" style="text-decoration:underline;">Försök igen</a></div>`
+                    : '<div class="status">Inga matcher i den hämtade matchlistan just nu.</div>';
                 return;
             }
             // Gruppera matcher per datum
@@ -3446,6 +3333,8 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                         const data = await fetchViaProxy(`https://site.api.espn.com/apis/site/v2/sports/football/${sportSegment}/teams/${t.teamId}/statistics`);
                         const allStats = (data?.results?.stats?.categories || []).flatMap(c => c.stats || []);
                         const get = (name) => allStats.find(s => s.name === name);
+                        const names = ['yardsPerGame','thirdDownConvPct','redzoneEfficiencyPct','redzoneScoringPct','turnOverDifferential'];
+                        if (!names.some(n => get(n)?.displayValue != null)) throw new Error('Användbar lagstatistik saknas');
                         deepMap[abbr] = {
                             yardsPerGameDisplay: get('yardsPerGame')?.displayValue ?? '–',
                             thirdDownPctDisplay: get('thirdDownConvPct')?.displayValue ?? '–',
@@ -3629,21 +3518,22 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         ========================================================= */
         // Håller koll på när varje datakälla senast hämtades framgångsrikt, och om
         // det som visas just nu är live data eller cache/reservdata (se fetchMatchcenter,
-        // fetchLiveStandings och generateBackupNews där dessa sätts).
+        // fetchLiveStandings och fetchAllNews där dessa sätts).
         let dataSourceStatus = { matcher: null, tabell: null, nyheter: null };
         function markSourceUpdated(key, opts) {
-            dataSourceStatus[key] = { ts: Date.now(), cached: !!(opts && opts.cached) };
+            dataSourceStatus[key] = { ts: opts?.ts === undefined ? Date.now() : opts.ts, cached: Boolean(opts?.cached) };
             renderDataSourceStatus();
         }
         function renderDataSourceStatus() {
             const el = document.getElementById('last-updated');
             if (!el) return;
-            const fmt = (entry) => {
-                if (!entry) return '–';
-                const timeStr = new Date(entry.ts).toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+            const fmt = (entry, withDate = false) => {
+                if (!entry || !Number.isFinite(entry.ts)) return '–';
+                const timeStr = new Date(entry.ts).toLocaleString('sv-SE', withDate || entry.cached
+                    ? {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'} : {hour:'2-digit', minute:'2-digit'});
                 return entry.cached ? `${timeStr} (cache)` : timeStr;
             };
-            el.textContent = `Matcher: ${fmt(dataSourceStatus.matcher)} · Tabell: ${fmt(dataSourceStatus.tabell)} · Nyheter: ${fmt(dataSourceStatus.nyheter)}`;
+            el.textContent = `Matcher: ${fmt(dataSourceStatus.matcher)} · Tabell: ${fmt(dataSourceStatus.tabell)} · Nyheter: ${fmt(dataSourceStatus.nyheter, true)}`;
         }
         // Kör nyheter, matchcenter (inkl. väder) och standings tillsammans. Varje
         // hämtningsfunktion rapporterar sin egen status via markSourceUpdated() så
