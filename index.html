@@ -1771,8 +1771,8 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 }
                 if (tab === 'insider') renderTrendingTeams();
             }
-            try {
-                const res = await fetchWithTimeout('news.json?_cb=' + Date.now(), { cache: 'no-store' });
+            async function readSnapshot(url, timeoutMs) {
+                const res = await fetchWithTimeout(url, { cache: 'no-store' }, timeoutMs);
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
                 const ts = Date.parse(data?.generatedAt);
@@ -1788,8 +1788,32 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     return true;
                 }).sort((a,b) => b.pubDate - a.pubDate);
                 if (raw.length && !articles.length) throw new Error('Inga giltiga artikelrader');
-                const snapshot = { ts, articles };
-                const previous = newsLastGood.get(key);
+                return { ts, articles };
+            }
+            const previous = newsLastGood.get(key);
+            const cacheKey = '?_cb=' + Math.floor(Date.now() / 60000);
+            let primary = null;
+            let fallback = null;
+            try {
+                try {
+                    primary = await readSnapshot(
+                        'https://raw.githubusercontent.com/timsor68/NFL-briefen/main/news.json' + cacheKey, 4500);
+                } catch (error) {
+                    console.warn('Kunde inte läsa nyhetsfilen från GitHub:', error);
+                }
+                if (!isCurrent()) return;
+                if (!primary || Date.now() - primary.ts > NEWS_STALE_MS ||
+                    (previous && previous.ts > primary.ts)) {
+                    try {
+                        fallback = await readSnapshot('news.json?_cb=' + Date.now(), 4500);
+                    } catch (error) {
+                        console.warn('Kunde inte läsa den lokala nyhetsfilen:', error);
+                    }
+                }
+                const useFallback = fallback && (!primary || fallback.ts > primary.ts);
+                const snapshot = useFallback ? fallback : primary;
+                if (!snapshot) throw new Error('Båda nyhetsfilerna är otillgängliga');
+                const {ts, articles} = snapshot;
                 if (previous && previous.ts > ts) {
                     show(previous, 'Den hämtade filen var äldre. Visar de senast kända nyheterna.', true);
                     return;
@@ -1797,11 +1821,13 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 if (!isCurrent()) return;
                 if (articles.length) newsLastGood.set(key, snapshot);
                 const stale = Date.now() - ts > NEWS_STALE_MS;
+                const notice = useFallback && !primary ? 'Kunde inte nå GitHub. Visar sajtens reservfil. ' : '';
                 if (!articles.length) {
-                    show({ts, articles: []}, 'Den publicerade filen innehåller inga artiklar för den här fliken' +
-                        (stale ? ' och har inte uppdaterats på över två timmar.' : '.'));
+                    show(snapshot, notice + 'Den publicerade filen innehåller inga artiklar för den här fliken' +
+                        (stale ? ' och har inte uppdaterats på över två timmar.' : '.'), Boolean(notice));
                 } else {
-                    show(snapshot, stale ? 'Nyhetsfilen är över två timmar gammal. Visar senast publicerade artiklar.' : '');
+                    show(snapshot, (notice + (stale ?
+                        'Nyhetsfilen är över två timmar gammal. Visar senast publicerade artiklar.' : '')).trim(), Boolean(notice));
                 }
             } catch (e) {
                 console.warn('Kunde inte läsa news.json:', e);
