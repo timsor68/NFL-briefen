@@ -1,6 +1,6 @@
 name: Uppdatera NFL-nyheter
 
-# Hamtar nyheter server-side var 20:e minut (ingen CORS-begransning har,
+# Hamtar nyheter server-side en gång i timmen (ingen CORS-begransning har,
 # till skillnad fran webblasaren) och committar news.json om den andrats.
 # Ersatter den tidigare losningen med allorigins/codetabs/corsproxy.io i
 # webblasaren, som visade sig opalitlig och fick nyhetsfliken att antingen
@@ -8,7 +8,7 @@ name: Uppdatera NFL-nyheter
 
 on:
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
