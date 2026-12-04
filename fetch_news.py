@@ -6,7 +6,7 @@ som en vanlig statisk fil. Ersatter den tidigare klientsidan-losningen med
 allorigins/codetabs/corsproxy.io - dessa gratisproxyer visade sig opalitliga
 (nere/blockerade) och orsakade att nyhetsfliken antingen fastnade i evig
 laddning eller foll tillbaka pa statiska exempelartiklar. Kors av
-.github/workflows/news.yml var 20:e minut.
+.github/workflows/news.yml en gang i timmen.
 """
 import json
 import re
@@ -356,9 +356,21 @@ def build():
     }
 
 
-if __name__ == '__main__':
+def main():
     result = build()
+    empty_sections = [section for section in ('nfl', 'ncaa', 'insider') if not result[section]]
+    if len(empty_sections) == 3:
+        print("::error::No usable NFL, NCAA or Insider articles; news.json left unchanged.", file=sys.stderr)
+        return 1
+    if empty_sections:
+        print("::warning::No usable articles for: " + ', '.join(empty_sections), file=sys.stderr)
+
     with open('news.json', 'w', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     print(f"Wrote news.json: nfl={len(result['nfl'])} ncaa={len(result['ncaa'])} "
           f"insider={len(result['insider'])}")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
