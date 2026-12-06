@@ -318,6 +318,79 @@ def sort_desc(articles):
     return sorted(articles, key=keyfn, reverse=True)
 
 
+THE_INSIDERS_RSS = ('https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/'
+                    '0414225e-5167-477f-9f83-ae390070e4d2/3e412703-0644-468e-9001-ae390070e4db/podcast.rss')
+PELISSERO_DID = 'did:plc:wyd67i6kjxrsvw5cs776uhe6'
+PELISSERO_FEED = ('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=' +
+                  PELISSERO_DID + '&filter=posts_no_replies&limit=18')
+
+
+def fetch_pelissero():
+    """Link to the reporter's own dated posts, not mentions or reposts."""
+    out = []
+    try:
+        feed = json.loads(http_get(PELISSERO_FEED, timeout=8)).get('feed', [])
+        for entry in feed:
+            post = entry.get('post') or {}
+            record = post.get('record') or {}
+            if (entry.get('reason') or record.get('reply') or
+                    (post.get('author') or {}).get('did') != PELISSERO_DID):
+                continue
+            match = re.fullmatch(r'at://' + re.escape(PELISSERO_DID) +
+                                 r'/app\.bsky\.feed\.post/([a-z0-9]{13})', post.get('uri', ''))
+            first = (record.get('text') or '').split('\n', 1)[0].strip()
+            title = re.split(r'(?<=[.!?])\s+', first, maxsplit=1)[0]
+            if not match or not re.search(
+                    r'\b(?:sources?|reports?|reported|signs?|signing|agreed|extension|out for|trade|will start|suffered)\b',
+                    title, re.I):
+                continue
+            if len(title) > 160:
+                title = title[:157].rsplit(' ', 1)[0] + '…'
+            item = editorial_entry(title, f'https://bsky.app/profile/{PELISSERO_DID}/post/{match[1]}',
+                                   '', record.get('createdAt', ''), 'The Ringer · Tom Pelissero (Bluesky)')
+            if item:
+                out.append(item)
+    except (OSError, ValueError, TypeError, AttributeError) as e:
+        print(f"Tom Pelissero source error: {e}", file=sys.stderr)
+    return sort_desc(out)[:5]
+
+
+def fetch_nfl_insiders_podcast():
+    """Use only the original show's episodes when Battista is on the listed panel."""
+    import xml.etree.ElementTree as ET
+    from html import unescape
+    out = []
+    try:
+        root = ET.fromstring(http_get(THE_INSIDERS_RSS, timeout=8))
+        for node in root.findall('./channel/item')[:60]:
+            link = editorial_link('https://omny.fm', node.findtext('link') or '', '/shows/nfl-the-insiders/')
+            if not link:
+                continue
+            description = ' '.join(unescape(strip_html(node.findtext('description') or '')).split())
+            roster = re.search(r'\bjoined by\s+(?:the\s+)?NFL Insiders\s+([^.!?]{1,250}?)'
+                               r'\s+to\b', description, re.I)
+            if not roster or not re.search(r'\bJudy Battista\b', roster[1], re.I):
+                continue
+            title = node.findtext('title') or ''
+            if not title.startswith('The Insiders Podcast:'):
+                continue
+            item = editorial_entry(title, link, '', node.findtext('pubDate') or '',
+                                   'NFL Network · Podd med Judy Battista')
+            if item:
+                out.append(item)
+    except (OSError, ValueError, TypeError, ET.ParseError) as e:
+        print(f"NFL Network podcast error: {e}", file=sys.stderr)
+    return sort_desc(out)[:4]
+
+
+def select_insider_articles(existing, new_groups):
+    # Keep two current originals per added source even when one outlet floods the list.
+    featured = dedupe([item for group in new_groups for item in group[:2]])
+    featured_links = {item['link'] for item in featured}
+    all_items = sort_desc(dedupe(featured + [item for group in new_groups for item in group] + existing))
+    return sort_desc(featured + [item for item in all_items if item['link'] not in featured_links][:50 - len(featured)])
+
+
 def build():
     espn_nfl = fetch_espn_news('nfl', 'ESPN NFL')
     fox_nfl = fetch_fox_rss('nfl')
@@ -346,7 +419,10 @@ def build():
         return any(k in t or k in d for k in INSIDER_SIGNAL_KEYWORDS)
 
     step2 = [a for a in general_pool if has_signal(a)]
-    insider_articles = sort_desc(dedupe(contributor_news + step1 + step2 + legacy_insider))
+    insider_articles = select_insider_articles(
+        contributor_news + step1 + step2 + legacy_insider,
+        [fetch_pelissero(), fetch_nfl_insiders_podcast()],
+    )
 
     return {
         'generatedAt': now_iso(),
