@@ -383,6 +383,34 @@ def fetch_nfl_insiders_podcast():
     return sort_desc(out)[:4]
 
 
+def recent_published_reporter_items():
+    """A temporary source failure must not discard already published originals."""
+    try:
+        with open('news.json', encoding='utf-8') as f:
+            entries = json.load(f).get('insider', [])
+    except (OSError, ValueError, AttributeError):
+        return [], []
+    groups = [[], []]
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        link = entry.get('link') or ''
+        source = entry.get('source')
+        if (source == 'The Ringer · Tom Pelissero (Bluesky)' and
+                re.fullmatch(r'https://bsky\.app/profile/' + re.escape(PELISSERO_DID)
+                             + r'/post/[a-z0-9]{13}', link)):
+            index = 0
+        elif (source == 'NFL Network · Podd med Judy Battista' and
+              editorial_link('https://omny.fm', link, '/shows/nfl-the-insiders/') == link and link):
+            index = 1
+        else:
+            continue
+        item = editorial_entry(entry.get('title'), link, '', entry.get('pubDate'), source)
+        if item:
+            groups[index].append(item)
+    return groups
+
+
 def select_insider_articles(existing, new_groups):
     # Keep two current originals per added source even when one outlet floods the list.
     featured = dedupe([item for group in new_groups for item in group[:2]])
@@ -419,9 +447,11 @@ def build():
         return any(k in t or k in d for k in INSIDER_SIGNAL_KEYWORDS)
 
     step2 = [a for a in general_pool if has_signal(a)]
+    cached_pelissero, cached_battista = recent_published_reporter_items()
     insider_articles = select_insider_articles(
         contributor_news + step1 + step2 + legacy_insider,
-        [fetch_pelissero(), fetch_nfl_insiders_podcast()],
+        [sort_desc(dedupe(fetch_pelissero() + cached_pelissero))[:5],
+         sort_desc(dedupe(fetch_nfl_insiders_podcast() + cached_battista))[:4]],
     )
 
     return {
