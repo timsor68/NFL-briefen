@@ -462,14 +462,46 @@ def build():
     }
 
 
+NEWS_SECTIONS = ('nfl', 'ncaa', 'insider')
+
+
+def merge_news_sections(result, previous):
+    """A failed section cannot erase or redate its last usable snapshot."""
+    timestamps = {}
+    previous_meta = previous.get('sectionStatus') or {}
+    for key in NEWS_SECTIONS:
+        if result[key]:
+            timestamps[key] = {'status': 'fresh', 'updatedAt': result['generatedAt']}
+            continue
+        rows = previous.get(key)
+        old_meta = previous_meta.get(key) or {}
+        old_date = old_meta.get('updatedAt') or previous.get('generatedAt')
+        if isinstance(rows, list) and rows and isinstance(old_date, str) and old_date:
+            result[key] = rows
+            timestamps[key] = {'status': 'saved', 'updatedAt': old_date}
+        else:
+            timestamps[key] = {'status': 'unavailable', 'updatedAt': None}
+    result['sectionStatus'] = timestamps
+    return result
+
+
 def main():
     result = build()
-    empty_sections = [section for section in ('nfl', 'ncaa', 'insider') if not result[section]]
-    if len(empty_sections) == 3:
+    empty_sections = [section for section in NEWS_SECTIONS if not result[section]]
+    if len(empty_sections) == len(NEWS_SECTIONS):
         print("::error::No usable NFL, NCAA or Insider articles; news.json left unchanged.", file=sys.stderr)
         return 1
+    try:
+        with open('news.json', encoding='utf-8') as f:
+            previous = json.load(f)
+        if not isinstance(previous, dict):
+            previous = {}
+    except (OSError, ValueError):
+        previous = {}
+    result = merge_news_sections(result, previous)
     if empty_sections:
-        print("::warning::No usable articles for: " + ', '.join(empty_sections), file=sys.stderr)
+        print("::warning::Could not refresh: " + ', '.join(
+            key + ' (' + result['sectionStatus'][key]['status'] + ')' for key in empty_sections), file=sys.stderr)
 
     with open('news.json', 'w', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
