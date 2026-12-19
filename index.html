@@ -2564,7 +2564,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 return raw ? JSON.parse(raw) : null;
             } catch (e) { return null; }
         }
-        function renderMatchcenterTicker(events, container) {
+        function renderMatchcenterTicker(events, container, cached = false) {
             container.innerHTML = '';
             events.forEach(event => {
                 const comp = event.competitions && event.competitions[0];
@@ -2575,7 +2575,9 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 const state = comp.status?.type?.state; // 'pre' | 'in' | 'post'
                 let timeHtml;
                 if (state === 'in') {
-                    timeHtml = `<span class="ticker-time live">LIVE ${comp.status.type.shortDetail || ''}</span>`;
+                    timeHtml = cached
+                        ? '<span class="ticker-time">Sparat matchläge</span>'
+                        : `<span class="ticker-time live">LIVE ${comp.status.type.shortDetail || ''}</span>`;
                 } else if (state === 'post') {
                     timeHtml = `<span class="ticker-time">Slutspelat</span>`;
                 } else {
@@ -2635,7 +2637,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     const ageLabel = ageMin < 60 ? `${ageMin} min sedan` : `${Math.round(ageMin / 60)} tim sedan`;
                     markSourceUpdated('matcher', { ts: cached.ts, cached: true });
                     updateNextKickoffCountdown();
-                    renderMatchcenterTicker(cached.events, container);
+                    renderMatchcenterTicker(cached.events, container, true);
                     const notice = document.createElement('div');
                     notice.className = 'ticker-card';
                     notice.innerHTML = `⚠️ Live-data otillgänglig — visar cache från ${ageLabel}`;
@@ -2758,8 +2760,9 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 const timeStr = kickoff.toLocaleTimeString('sv-SE', { timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit' });
                 const played = state === 'in' || state === 'post';
                 const statusValue = played ? `${away.score ?? 0}–${home.score ?? 0}` : timeStr;
-                const statusLabel = state === 'in' ? 'Live' : state === 'post' ? 'Slutresultat' : state === 'pre' ? 'Se prognos' : '';
-                const statusClass = state === 'in' ? ' live' : state === 'post' ? ' final' : '';
+                const cached = matchData[league].kind === 'cached';
+                const statusLabel = state === 'in' ? (cached ? 'Sparat matchläge' : 'Live') : state === 'post' ? 'Slutresultat' : state === 'pre' ? 'Se prognos' : '';
+                const statusClass = state === 'in' && !cached ? ' live' : state === 'post' ? ' final' : '';
                 groups[dateKey].matches.push({
                     sortKey: kickoff,
                     html: `
@@ -3654,6 +3657,8 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             const upcoming = [...(latestScoreboardEvents || []), ...(matchClocks.nfl.dateWindow?.anchors || [])]
                 .filter(e => e.competitions?.[0]?.status?.type?.state === 'pre' && Date.parse(e.date) > Date.now())
                 .sort((a, b) => new Date(a.date) - new Date(b.date));
+            const label = document.getElementById('countdown-label');
+            if (label) label.innerText = matchData.nfl.kind === 'cached' ? 'Senast kända avspark · svensk tid' : 'Nästa kickoff · svensk tid';
             if (upcoming.length === 0) {
                 if (kickoffCountdownInterval) { clearInterval(kickoffCountdownInterval); kickoffCountdownInterval = null; }
                 const el = document.getElementById('countdown');
@@ -3668,7 +3673,6 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 }
                 return;
             }
-            document.getElementById('countdown-label').innerText = matchData.nfl.kind === 'cached' ? 'Senast kända avspark · svensk tid' : 'Nästa kickoff · svensk tid';
             updateTimer(new Date(upcoming[0].date));
         }
         function updateTimer(targetDate) {
