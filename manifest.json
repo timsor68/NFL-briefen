@@ -1,7 +1,7 @@
 {
-  "name": "NFL-briefen — Den ultimata NFL-dashboarden",
+  "name": "NFL-briefen",
   "short_name": "NFL-briefen",
-  "description": "Matchtider, live-tabeller och knivskarpa insider-rykten. Allt för nörden!",
+  "description": "Nyheter, matcher och tabeller från NFL och amerikansk collegefotboll.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
