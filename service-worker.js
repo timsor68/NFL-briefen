@@ -1,10 +1,10 @@
 // Kontrollera senaste sidan och nyhetsfilen när nät finns; behåll endast
 // senast lyckade svar för användning offline.
-const CACHE_NAME = 'nflbriefen-cache-v2';
+const CACHE_NAME = 'nflbriefen-cache-v3';
 const APP_SCOPE = new URL(self.registration.scope);
 const HOME = new URL('index.html', APP_SCOPE);
 const NEWS = new URL('news.json', APP_SCOPE);
-const CORE_ASSETS = [HOME.href, new URL('logo.png', APP_SCOPE).href, new URL('manifest.json', APP_SCOPE).href];
+const CORE_ASSETS = [HOME.href, new URL('app-icon.svg', APP_SCOPE).href, new URL('manifest.json', APP_SCOPE).href];
 
 self.addEventListener('install', event => {
     event.waitUntil(caches.open(CACHE_NAME)
