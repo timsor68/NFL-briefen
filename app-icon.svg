@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>NFL-briefen</title><rect width="512" height="512" rx="72" fill="#013369"/>
+<g transform="rotate(-37 256 256)">
+<path d="M92 256c39-62 98-92 164-92s125 30 164 92c-39 62-98 92-164 92S131 318 92 256Z" fill="#9b592d" stroke="#fff" stroke-width="10"/>
+<path d="M151 203v106m210-106v106" stroke="#fff" stroke-width="13"/>
+<path d="M209 256h94m-76-17v34m29-34v34m29-34v34" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+</g></svg>
