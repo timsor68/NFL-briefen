@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NFL-briefen</title>
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/svg+xml" href="./app-icon.svg">
     <link rel="apple-touch-icon" href="logo.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#013369">
@@ -1097,7 +1097,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             </div>
             <div class="header-right">
                 <div class="countdown-box">
-                    <span class="countdown-label" id="countdown-label">Nästa Kickoff</span>
+                    <span class="countdown-label" id="countdown-label">Nästa kickoff · svensk tid</span>
                     <span id="countdown">Laddar...</span>
                 </div>
                 <button class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Växla ljust/mörkt läge">🌙</button>
@@ -1128,6 +1128,10 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 <button class="league-pill" data-league="ncaa" onclick="switchInjuryLeague('ncaa')">College (NCAA)</button>
             </div>
             <p class="trending-note" id="injury-report-note">Q = Questionable, D = Doubtful, O = Out, IR = Injured Reserve.</p>
+            <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.5rem 0">
+                <button type="button" class="league-pill" onclick="fetchInjuryReport(true)">Uppdatera skadelistan</button>
+                <span id="injury-freshness" role="status" style="color:var(--text-muted)"></span>
+            </div>
             <div id="injury-report-container"><div class="status">Hämtar skaderapport...</div></div>
         </div>
         <!-- NAMNGIVNA EXPERTER (visas bara på Insider-fliken) -->
@@ -1147,6 +1151,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
              ihop med matcherna — nu växlar båda tillsammans med Pro/College. -->
         <div id="matches-section" class="news-wrapper-box" style="display:none;">
             <div class="news-section-title">📅 Kommande matcher</div>
+            <p class="trending-note">Matchtider anges i svensk tid.</p>
             <div class="league-toggle" id="matches-league-toggle">
                 <button class="league-pill active" data-league="nfl" onclick="switchMatchesLeague('nfl')">Pro (NFL)</button>
                 <button class="league-pill" data-league="ncaa" onclick="switchMatchesLeague('ncaa')">College (NCAA)</button>
@@ -1774,9 +1779,12 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 const res = await fetchWithTimeout(url, { cache: 'no-store' }, timeoutMs);
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
-                const ts = Date.parse(data?.generatedAt);
+                const fileTs = Date.parse(data?.generatedAt);
+                const meta = data?.sectionStatus?.[key];
+                const ts = meta ? Date.parse(meta.updatedAt) : fileTs;
                 const raw = data?.[key];
-                if (!Array.isArray(raw) || !Number.isFinite(ts) || ts > Date.now() + 300000) {
+                if (!Array.isArray(raw) || !Number.isFinite(fileTs) || fileTs > Date.now() + 300000 ||
+                    (raw.length && (!Number.isFinite(ts) || ts > Date.now() + 300000))) {
                     throw new Error('Oväntat nyhetsformat');
                 }
                 const seen = new Set();
@@ -1787,7 +1795,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     return true;
                 }).sort((a,b) => b.pubDate - a.pubDate);
                 if (raw.length && !articles.length) throw new Error('Inga giltiga artikelrader');
-                return { ts, articles };
+                return { ts: Number.isFinite(ts) ? ts : null, articles, saved: meta?.status === 'saved' };
             }
             const previous = newsLastGood.get(key);
             const cacheKey = '?_cb=' + Math.floor(Date.now() / 60000);
@@ -1801,29 +1809,30 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     console.warn('Kunde inte läsa nyhetsfilen från GitHub:', error);
                 }
                 if (!isCurrent()) return;
-                if (!primary || Date.now() - primary.ts > NEWS_STALE_MS ||
-                    (previous && previous.ts > primary.ts)) {
+                const rank = item => item?.articles?.length ? item.ts : -Infinity;
+                if (!primary || primary.saved || !primary.articles.length || Date.now() - primary.ts > NEWS_STALE_MS ||
+                    rank(previous) > rank(primary)) {
                     try {
                         fallback = await readSnapshot('news.json?_cb=' + Date.now(), 4500);
                     } catch (error) {
                         console.warn('Kunde inte läsa den lokala nyhetsfilen:', error);
                     }
                 }
-                const useFallback = fallback && (!primary || fallback.ts > primary.ts);
+                const useFallback = fallback && (!primary || rank(fallback) > rank(primary));
                 const snapshot = useFallback ? fallback : primary;
                 if (!snapshot) throw new Error('Båda nyhetsfilerna är otillgängliga');
                 const {ts, articles} = snapshot;
-                if (previous && previous.ts > ts) {
+                if (rank(previous) > rank(snapshot)) {
                     show(previous, 'Den hämtade filen var äldre. Visar de senast kända nyheterna.', true);
                     return;
                 }
                 if (!isCurrent()) return;
                 if (articles.length) newsLastGood.set(key, snapshot);
-                const stale = Date.now() - ts > NEWS_STALE_MS;
-                const notice = useFallback && !primary ? 'Kunde inte nå GitHub. Visar sajtens reservfil. ' : '';
+                const stale = Number.isFinite(ts) && Date.now() - ts > NEWS_STALE_MS;
+                const notice = snapshot.saved ? 'Hämtningen för den här fliken misslyckades. Visar senast fungerande nyheter. ' :
+                    (useFallback ? 'Visar sajtens reservfil. ' : '');
                 if (!articles.length) {
-                    show(snapshot, notice + 'Den publicerade filen innehåller inga artiklar för den här fliken' +
-                        (stale ? ' och har inte uppdaterats på över två timmar.' : '.'), Boolean(notice));
+                    show(snapshot, notice + 'Nyheter kunde inte hämtas för den här fliken.', Boolean(notice));
                 } else {
                     show(snapshot, (notice + (stale ?
                         'Nyhetsfilen är över två timmar gammal. Visar senast publicerade artiklar.' : '')).trim(), Boolean(notice));
@@ -1990,8 +1999,18 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             ncaa: 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/injuries'
         };
         let currentInjuryLeague = 'nfl';
-        const injuryReportLoaded = { nfl: false, ncaa: false };
-        const injuryRowsCache = { nfl: [], ncaa: [] };
+        const INJURY_MAX_AGE_MS = 15 * 60_000;
+        const injuryCache = { nfl: null, ncaa: null };
+        const injuryPending = new Set();
+        function injuryStatus(message) {
+            document.getElementById('injury-freshness').textContent = message;
+        }
+        function showInjuryCache(entry, prefix = 'Hämtad') {
+            renderInjuryReport(entry.rows);
+            injuryStatus(prefix + ' ' + new Date(entry.ts).toLocaleString('sv-SE', {
+                timeZone:'Europe/Stockholm', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'
+            }) + ' svensk tid.');
+        }
         async function toggleInjuryFilter(button) {
             const wasActive = isInjuryActive;
             resetAllFilterStates();
@@ -2002,11 +2021,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             if (btnAll) btnAll.classList.remove('active');
             const section = document.getElementById('injury-report-section');
             if (section) section.style.display = 'block';
-            if (!injuryReportLoaded[currentInjuryLeague]) {
-                await fetchInjuryReport();
-            } else {
-                renderInjuryReport(injuryRowsCache[currentInjuryLeague]);
-            }
+            await fetchInjuryReport();
         }
         // Växlar skaderapporten mellan Pro (NFL) och College (NCAA), samma
         // mönster som switchMatchesLeague/switchStatsLeague. Hämtar bara på
@@ -2019,18 +2034,22 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             });
             const titleEl = document.getElementById('injury-report-title');
             if (titleEl) titleEl.textContent = league === 'ncaa' ? '🏥 Skador enligt ESPN (SEC & Big Ten)' : '🏥 Skador enligt ESPN (NFL)';
-            if (injuryReportLoaded[league]) {
-                renderInjuryReport(injuryRowsCache[league]);
-            } else {
-                const container = document.getElementById('injury-report-container');
-                if (container) container.innerHTML = '<div class="status">Hämtar skaderapport...</div>';
-                fetchInjuryReport();
-            }
+            fetchInjuryReport();
         }
-        async function fetchInjuryReport() {
+        async function fetchInjuryReport(force = false) {
             const league = currentInjuryLeague;
             const container = document.getElementById('injury-report-container');
-            if (container) container.innerHTML = '<div class="status">Hämtar skaderapport...</div>';
+            const prior = injuryCache[league];
+            const visible = () => currentInjuryLeague === league;
+            if (prior) {
+                showInjuryCache(prior);
+                if (!force && Date.now() - prior.ts < INJURY_MAX_AGE_MS) return;
+            } else if (container) {
+                container.textContent = '';
+            }
+            injuryStatus('Hämtar skaderapport…');
+            if (injuryPending.has(league)) return;
+            injuryPending.add(league);
             try {
                 const [data, collegeScope] = await Promise.all([
                     fetchViaProxy(ESPN_INJURIES_ENDPOINTS[league]),
@@ -2058,15 +2077,15 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     });
                 });
                 rows.sort((a, b) => (a.team || '').localeCompare(b.team || '') || ((b.date?.getTime() || 0) - (a.date?.getTime() || 0)));
-                injuryReportLoaded[league] = true;
-                injuryRowsCache[league] = rows;
-                if (currentInjuryLeague === league) renderInjuryReport(rows);
+                const entry = injuryCache[league] = {rows, ts: Date.now()};
+                if (visible()) showInjuryCache(entry);
             } catch (e) {
                 console.warn('Kunde inte hämta skaderapport (' + league + '):', e);
-                if (currentInjuryLeague === league && container) {
-                    container.innerHTML = '<div class="status">Kunde inte hämta skaderapporten just nu. <a href="#" onclick="fetchInjuryReport(); return false;" style="text-decoration:underline;">Försök igen</a></div>';
+                if (visible()) {
+                    if (prior) showInjuryCache(prior, 'Kunde inte uppdatera. Visar skadelistan från');
+                    else injuryStatus('Kunde inte hämta skadelistan. Försök igen.');
                 }
-            }
+            } finally { injuryPending.delete(league); }
         }
         function renderInjuryReport(rows) {
             const container = document.getElementById('injury-report-container');
@@ -2080,7 +2099,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 '<th style="text-align:center;">Status</th><th>Kommentar</th><th style="text-align:right;">Datum</th>' +
                 '</tr></thead><tbody>';
             rows.forEach(r => {
-                const dateStr = r.date ? r.date.toLocaleDateString('sv-SE') : '–';
+                const dateStr = r.date ? r.date.toLocaleDateString('sv-SE', {timeZone:'Europe/Stockholm'}) : '–';
                 const statusClass = (r.statusAbbr === 'O' || r.statusAbbr === 'IR') ? 'status-eliminated' : '';
                 const playerCell = r.link
                     ? `<a href="${r.link}" target="_blank" rel="noopener" style="color:inherit;">${r.player}</a>`
@@ -2538,7 +2557,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     const kickoff = new Date(event.date);
                     // Bara veckodag ("tors") ger ingen bra info om matchen ligger långt fram —
                     // lade till datum så det blir tydligt precis vilken dag det gäller.
-                    const timeStr = kickoff.toLocaleString('sv-SE', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+                    const timeStr = kickoff.toLocaleString('sv-SE', { timeZone: 'Europe/Stockholm', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
                     timeHtml = `<span class="ticker-time">${timeStr}</span>`;
                 }
                 const scoreHtml = (state === 'pre') ? '' : ` <b>${away.score ?? 0}-${home.score ?? 0}</b> `;
@@ -2693,10 +2712,10 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 const away = comp.competitors.find(c => c.homeAway === 'away');
                 if (!home || !away) return;
                 const kickoff = new Date(event.date);
-                const dateKey = kickoff.toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long' });
+                const dateKey = kickoff.toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm', weekday: 'long', day: 'numeric', month: 'long' });
                 if (!groups[dateKey]) groups[dateKey] = { sortKey: kickoff, matches: [] };
                 const state = comp.status?.type?.state; // 'pre' | 'in' | 'post'
-                const timeStr = kickoff.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+                const timeStr = kickoff.toLocaleTimeString('sv-SE', { timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit' });
                 const played = state === 'in' || state === 'post';
                 const statusValue = played ? `${away.score ?? 0}–${home.score ?? 0}` : timeStr;
                 const statusLabel = state === 'in' ? 'Live' : state === 'post' ? 'Slutresultat' : state === 'pre' ? 'Se prognos' : '';
@@ -2957,7 +2976,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             const awayAbbr = away.team?.abbreviation;
             const lean = computeMatchLean(homeAbbr, awayAbbr, statsMap, eventsPool);
             const kickoff = new Date(event.date);
-            const kickoffStr = kickoff.toLocaleString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+            const kickoffStr = kickoff.toLocaleString('sv-SE', { timeZone: 'Europe/Stockholm', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
             const venueName = comp.venue?.fullName || '';
             const factorsHtml = lean.factors.map(f => {
                 const tag = f.leans === 'home'
@@ -3113,7 +3132,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     // nedräkning till prognosen öppnar, istället för en generisk
                     // "kolla senare"-text som lätt ser trasig/tom ut.
                     const daysToForecast = Math.max(0, Math.ceil(daysUntil - 15));
-                    const kickoffDateStr = new Date(event.date).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' });
+                    const kickoffDateStr = new Date(event.date).toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm', day: 'numeric', month: 'long' });
                     const countdownText = daysUntil < -1
                         ? 'Matchen har redan spelats — ingen prognos att visa.'
                         : `Väderprognos publiceras här om ${daysToForecast} dygn (ca 15 dagar innan avspark).`;
@@ -3580,7 +3599,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 updateTimer(draftDate);
             } else {
                 countdownMode = 'kickoff';
-                label.innerText = "Nästa Kickoff";
+                label.innerText = "Nästa kickoff · svensk tid";
                 document.getElementById('countdown').innerText = 'Laddar...';
                 updateNextKickoffCountdown();
             }
@@ -3643,7 +3662,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             const fmt = (entry, withDate = false) => {
                 if (!entry || !Number.isFinite(entry.ts)) return '–';
                 const timeStr = new Date(entry.ts).toLocaleString('sv-SE', withDate || entry.cached
-                    ? {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'} : {hour:'2-digit', minute:'2-digit'});
+                    ? {timeZone:'Europe/Stockholm', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'} : {timeZone:'Europe/Stockholm', hour:'2-digit', minute:'2-digit'});
                 return entry.cached ? `${timeStr} (cache)` : timeStr;
             };
             el.textContent = `Matcher: ${fmt(dataSourceStatus.matcher)} · Tabell: ${fmt(dataSourceStatus.tabell)} · Nyheter: ${fmt(dataSourceStatus.nyheter, true)}`;
@@ -3860,7 +3879,13 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         applyTeamColorAccents();
         startCountdown();
         refreshAllData();
-        document.addEventListener('visibilitychange', syncMatchClocks);
+        document.addEventListener('visibilitychange', () => {
+            syncMatchClocks();
+            if (!document.hidden && isInjuryActive) fetchInjuryReport();
+        });
+        setInterval(() => {
+            if (!document.hidden && isInjuryActive) fetchInjuryReport();
+        }, INJURY_MAX_AGE_MS);
         setInterval(() => { if (!document.hidden) fetchAllNews(); }, 60 * 60_000);
     </script>
 <script id="nflbriefen-approved-layout">
