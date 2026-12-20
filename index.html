@@ -1120,6 +1120,23 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             <button class="pill-injury" onclick="toggleInjuryFilter(this)">🏥 Skador</button>
         </div>
         <p class="trending-note" id="filter-hint" style="margin:0 0 1.25rem 0;">Markera lag med ☆ för att få deras nyheter under <strong>Mina lag</strong>.</p>
+        <section id="favorite-matchday" hidden style="margin:0 0 1rem" aria-labelledby="favorite-matchday-title">
+            <h2 class="news-section-title" id="favorite-matchday-title">Matchdag för mina lag</h2>
+            <p class="trending-note" id="favorite-matchday-age" role="status"></p>
+            <ul id="favorite-matchday-games" style="padding-left:1.2rem"></ul>
+            <details>
+                <summary>Skadeläge och tabell för mina lag</summary>
+                <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0">
+                    <button class="league-pill" type="button" onclick="fetchInjuryReport(true, 'nfl')">Hämta skadeläge</button>
+                    <button class="league-pill" type="button" onclick="toggleInjuryFilter(document.querySelector('.pill-injury'), 'nfl');">Hela skadelistan</button>
+                    <button class="league-pill" type="button" onclick="refreshProStandings()">Hämta seedning</button>
+                    <a href="https://www.nfl.com/standings/" target="_blank" rel="noopener noreferrer">NFL:s officiella tabell</a>
+                </div>
+                <p id="favorite-matchday-seeds" class="trending-note" role="status"></p>
+                <p id="favorite-matchday-injury-age" class="trending-note" role="status"></p>
+                <ul id="favorite-matchday-injuries" style="padding-left:1.2rem"></ul>
+            </details>
+        </section>
         <!-- OFFICIELL SKADERAPPORT (visas när "Skador"-pillen är aktiv, oavsett flik) -->
         <div id="injury-report-section" class="news-wrapper-box" style="display:none;">
             <div class="news-section-title" id="injury-report-title">🏥 Skador enligt ESPN (NFL)</div>
@@ -1417,11 +1434,12 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         function getFavorites() {
             try {
                 const raw = localStorage.getItem(FAVORITES_KEY);
-                return raw ? JSON.parse(raw) : [];
+                const list = raw ? JSON.parse(raw) : [];
+                return Array.isArray(list) ? list.filter(name => typeof name === 'string') : [];
             } catch (e) { return []; }
         }
         function saveFavorites(list) {
-            localStorage.setItem(FAVORITES_KEY, JSON.stringify(list));
+            try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(list)); } catch {}
         }
         function toggleFavorite(teamName, starEl) {
             let favs = getFavorites();
@@ -1433,6 +1451,9 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 starEl.classList.add('is-favorite');
             }
             saveFavorites(favs);
+            if (isFavoritesActive) {
+                reapplyActiveFilter();
+            }
         }
         function initFavoriteStars() {
             const favs = getFavorites();
@@ -1906,6 +1927,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             if (pillInsiders) pillInsiders.classList.remove('active');
             const injurySection = document.getElementById('injury-report-section');
             if (injurySection) injurySection.style.display = 'none';
+            document.getElementById('favorite-matchday').hidden = true;
         }
         function showFilterEmptyState(message) {
             let el = document.getElementById('filter-empty-state');
@@ -1970,13 +1992,13 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             resetAllFilterStates();
             if (wasActive) { clearActiveFilters(); return; }
             const favs = getFavorites();
-            if (favs.length === 0) {
-                clearActiveFilters();
-                alert('Du har inte lagt till några favoritlag än. Klicka på ☆ bredvid ett lag i listorna nedan för att lägga till det som favorit.');
-                return;
-            }
             isFavoritesActive = true;
             button.classList.add('active');
+            renderFavoriteMatchday();
+            if (favs.length === 0) {
+                if (currentTab !== 'nfl') showFilterEmptyState('Markera ett lag med stjärnan.');
+                return;
+            }
             const favsLower = favs.map(f => f.toLowerCase());
             applyArticleFilter(article => {
                 const title = article.getAttribute('data-title');
@@ -2012,7 +2034,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 timeZone:'Europe/Stockholm', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'
             }) + ' svensk tid.');
         }
-        async function toggleInjuryFilter(button) {
+        async function toggleInjuryFilter(button, preferredLeague = null) {
             const wasActive = isInjuryActive;
             resetAllFilterStates();
             if (wasActive) { clearActiveFilters(); return; }
@@ -2022,7 +2044,8 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             if (btnAll) btnAll.classList.remove('active');
             const section = document.getElementById('injury-report-section');
             if (section) section.style.display = 'block';
-            await fetchInjuryReport();
+            if (preferredLeague) switchInjuryLeague(preferredLeague);
+            else await fetchInjuryReport();
         }
         // Växlar skaderapporten mellan Pro (NFL) och College (NCAA), samma
         // mönster som switchMatchesLeague/switchStatsLeague. Hämtar bara på
@@ -2037,20 +2060,20 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
             if (titleEl) titleEl.textContent = league === 'ncaa' ? '🏥 Skador enligt ESPN (SEC & Big Ten)' : '🏥 Skador enligt ESPN (NFL)';
             fetchInjuryReport();
         }
-        async function fetchInjuryReport(force = false) {
-            const league = currentInjuryLeague;
+        async function fetchInjuryReport(force = false, league = currentInjuryLeague) {
             const container = document.getElementById('injury-report-container');
             const prior = injuryCache[league];
-            const visible = () => currentInjuryLeague === league;
+            const visible = () => currentInjuryLeague === league && isInjuryActive;
             if (prior) {
-                showInjuryCache(prior);
+                if (visible()) showInjuryCache(prior);
                 if (!force && Date.now() - prior.ts < INJURY_MAX_AGE_MS) return;
-            } else if (container) {
+            } else if (container && visible()) {
                 container.textContent = '';
             }
-            injuryStatus('Hämtar skaderapport…');
+            if (visible()) injuryStatus('Hämtar skaderapport…');
             if (injuryPending.has(league)) return;
             injuryPending.add(league);
+            if (league === 'nfl') { favoriteInjuryState = 'loading'; renderFavoriteMatchday(); }
             try {
                 const [data, collegeScope] = await Promise.all([
                     fetchViaProxy(ESPN_INJURIES_ENDPOINTS[league]),
@@ -2080,13 +2103,18 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 rows.sort((a, b) => (a.team || '').localeCompare(b.team || '') || ((b.date?.getTime() || 0) - (a.date?.getTime() || 0)));
                 const entry = injuryCache[league] = {rows, ts: Date.now()};
                 if (visible()) showInjuryCache(entry);
+                if (league === 'nfl') favoriteInjuryState = 'ready';
             } catch (e) {
+                if (league === 'nfl') favoriteInjuryState = 'failed';
                 console.warn('Kunde inte hämta skaderapport (' + league + '):', e);
                 if (visible()) {
                     if (prior) showInjuryCache(prior, 'Kunde inte uppdatera. Visar skadelistan från');
                     else injuryStatus('Kunde inte hämta skadelistan. Försök igen.');
                 }
-            } finally { injuryPending.delete(league); }
+            } finally {
+                injuryPending.delete(league);
+                if (league === 'nfl') renderFavoriteMatchday();
+            }
         }
         function renderInjuryReport(rows) {
             const container = document.getElementById('injury-report-container');
@@ -2355,7 +2383,8 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         let standingsPending = null;
         function refreshProStandings() {
             if (standingsPending) return standingsPending;
-            standingsPending = fetchLiveStandings().finally(() => { standingsPending = null; });
+            standingsPending = fetchLiveStandings().finally(() => { standingsPending = null; renderFavoriteMatchday(); });
+            renderFavoriteMatchday();
             return standingsPending;
         }
         async function fetchLiveStandings() {
@@ -2513,6 +2542,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
         function setMatchData(league, kind, ts = null) {
             matchData[league] = {kind, ts};
             if (league === currentMatchesLeague) showMatchDataStatus(league);
+            if (league === 'nfl') renderFavoriteMatchday();
         }
         function showMatchDataStatus(league) {
             const state = matchData[league];
@@ -2612,6 +2642,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     latestSeasonInfo = { week: data.week.number, year: data.season.year, seasonType: data.season.type?.type ?? data.season.type };
                     renderSeasonLabels(); // hålla etiketten korrekt oavsett vilken av de två hämtningarna som blir klar först
                 }
+                renderFavoriteMatchday();
                 saveMatchcenterCache(events);
                 markSourceUpdated('matcher', { cached: false });
                 updateNextKickoffCountdown();
@@ -3813,7 +3844,7 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 console.warn('Kalenderuppslag misslyckades:', league, e);
             } finally {
                 c.probing = false;
-                if (league === 'nfl') updateNextKickoffCountdown();
+                if (league === 'nfl') { updateNextKickoffCountdown(); renderFavoriteMatchday(); }
                 updateMatchClock(league);
             }
         }
@@ -3927,6 +3958,84 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 updateMatchClock(league);
                 scheduleFinalTable(league);
             }
+        }
+        const FAVORITE_NFL_IDS = {
+            Bills:'BUF',Dolphins:'MIA',Patriots:'NE',Jets:'NYJ',Ravens:'BAL',Bengals:'CIN',
+            Browns:'CLE',Steelers:'PIT',Texans:'HOU',Colts:'IND',Jaguars:'JAX',Titans:'TEN',
+            Broncos:'DEN',Chiefs:'KC',Raiders:'LV',Chargers:'LAC',Cowboys:'DAL',Giants:'NYG',
+            Eagles:'PHI',Commanders:'WSH',Bears:'CHI',Lions:'DET',Packers:'GB',Vikings:'MIN',
+            Falcons:'ATL',Panthers:'CAR',Saints:'NO',Bucs:'TB',Buccaneers:'TB',
+            Cardinals:'ARI',Rams:'LAR','49ers':'SF',Seahawks:'SEA'
+        };
+        let favoriteInjuryState = 'unrequested';
+        function nextFavoriteKickoff(events, abbr, now = Date.now()) {
+            return events.filter(e => Number.isFinite(Date.parse(e.date)) && Date.parse(e.date) > now &&
+                e.competitions?.[0]?.status?.type?.state === 'pre' &&
+                e.competitions[0].competitors?.some(c => c.team?.abbreviation === abbr))
+                .sort((a,b) => Date.parse(a.date)-Date.parse(b.date))[0];
+        }
+        function favoriteSwedishTime(ts) {
+            return new Date(ts).toLocaleString('sv-SE',{
+                timeZone:'Europe/Stockholm',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'
+            });
+        }
+        function renderFavoriteMatchday() {
+            if (!isFavoritesActive) return;
+            const panel = document.getElementById('favorite-matchday');
+            if (!panel) return;
+            panel.hidden = currentTab !== 'nfl';
+            if (panel.hidden) return;
+            const favs = [...new Map(getFavorites().filter(name => Object.hasOwn(FAVORITE_NFL_IDS,name))
+                .map(name => [FAVORITE_NFL_IDS[name],name])).entries()];
+            const set = (id, value) => {
+                const e = document.getElementById(id);
+                if (e.textContent !== value) e.textContent = value;
+            };
+            const list = (id, rows) => {
+                const e = document.getElementById(id), sig = JSON.stringify(rows);
+                if (e.dataset.rows === sig) return;
+                e.dataset.rows = sig;
+                e.replaceChildren(...rows.map(text => {
+                    const li = document.createElement('li');
+                    li.textContent = text;
+                    return li;
+                }));
+            };
+            const state = matchData.nfl;
+            const events = [...latestScoreboardEvents,...(matchClocks.nfl.dateWindow?.anchors || [])];
+            set('favorite-matchday-age', !favs.length ? 'Markera ett NFL-lag med stjärnan.' :
+                state.kind === 'cached' ? 'Sparade matcher från ' + favoriteSwedishTime(state.ts) + ' · svensk tid.' :
+                state.kind === 'ready' ? 'ESPN:s matchlista hämtad ' + favoriteSwedishTime(state.ts) + ' · svensk tid.' :
+                state.kind === 'failed' ? 'Matchlistan gick inte att hämta.' : 'Hämtar matchlistan…');
+            list('favorite-matchday-games', state.kind === 'ready' || state.kind === 'cached' ? favs.map(([abbr,name]) => {
+                const event = nextFavoriteKickoff(events,abbr);
+                if (!event) return name + ' · Ingen kommande avspark för laget i den hämtade listan.';
+                const teams = event.competitions[0].competitors;
+                const ours = teams.find(t => t.team?.abbreviation === abbr);
+                const opponent = teams.find(t => t.team?.abbreviation !== abbr)?.team;
+                return name + (ours?.homeAway === 'away' ? ' borta mot ' : ' hemma mot ') +
+                    (opponent?.shortDisplayName || opponent?.displayName || opponent?.abbreviation || 'motståndare ej angiven') +
+                    ' · ' + favoriteSwedishTime(Date.parse(event.date)) + '.';
+            }) : []);
+            const injured = injuryCache.nfl;
+            const rows = injured ? favs.flatMap(([abbr,name]) => injured.rows.filter(r =>
+                r.team === teamStatsByAbbr[abbr]?.team?.displayName || r.team.endsWith(' ' + (name === 'Bucs' ? 'Buccaneers' : name)))
+                .slice(0,3).map(r => name + ' · ' + r.player + ' (' + r.statusAbbr + ')')) : [];
+            set('favorite-matchday-injury-age', favoriteInjuryState === 'loading' ? 'Hämtar skadeläge från ESPN…' :
+                injured ? (favoriteInjuryState === 'failed' ? 'Kunde inte uppdatera. Skadeläge sparat ' :
+                    Date.now() - injured.ts >= INJURY_MAX_AGE_MS ? 'Sparat skadeläge från ' : 'Skadeläge hämtat ') +
+                    favoriteSwedishTime(injured.ts) + (rows.length ? ' enligt ESPN.' : '. Inga poster för dina lag i ESPN:s lista.') :
+                favoriteInjuryState === 'failed' ? 'Kunde inte hämta skadeläget.' : 'Skadeläget har inte hämtats.');
+            list('favorite-matchday-injuries', rows);
+            const currentSeason = latestSeasonInfo?.year && Number(latestSeasonInfo.year) === Number(standingsSeasonInfo?.year);
+            const seeds = currentSeason && standingsLastGood && Date.now() - standingsLastGood.ts <= 36*60*60_000
+                ? favs.flatMap(([abbr,name]) => {
+                    const seed = teamStatsByAbbr[abbr]?.playoffSeed;
+                    return Number.isInteger(seed) && seed >= 1 && seed <= 16 ? [name + ' #' + seed] : [];
+                }) : [];
+            set('favorite-matchday-seeds', standingsPending ? 'Hämtar tabell från ESPN…' :
+                seeds.length ? (dataSourceStatus.tabell?.cached ? 'Sparad konferensseedning enligt ESPN (' : 'Konferensseedning enligt ESPN (') + favoriteSwedishTime(standingsLastGood.ts) + '): ' + seeds.join(', ') + '.' :
+                standingsLastGood ? 'Ingen aktuell seedning kan visas för dina lag.' : 'Ingen seedning hämtad.');
         }
         // Explicit full reload entry point; not used by an automatic interval.
         async function refreshAllData() {
