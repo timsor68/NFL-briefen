@@ -1,91 +1,395 @@
 {
-  "generatedAt": "2026-12-20T22:23:24.323520+00:00",
+  "generatedAt": "2026-12-21T02:03:44.501746+00:00",
   "nfl": [
     {
-      "title": "Bears expected to bring back C.J. Gardner-Johnson, coach Ben Johnson says",
-      "link": "https://www.espn.com/nfl/story/_/id/50841140/bears-expected-bring-back-cj-gardner-johnson",
-      "description": "The injury-plagued Bears are expected to bring back veteran defensive back C.J. Gardner-Johnson, coach Ben Johnson said Sunday.",
-      "pubDate": "2026-12-20T22:21:30Z",
-      "source": "ESPN NFL · Courtney Cronin",
-      "thumbnail": "https://a.espncdn.com/photo/2026/0312/r1627538_600x600_1-1.jpg"
+      "title": "Follow live: Vikings, Lions trade touchdowns in NFC North battle",
+      "link": "https://www.espn.com/nfl/story/_/id/50830268/week-15-sunday-highlights-best-plays-touchdowns-2026",
+      "description": "null...",
+      "pubDate": "2026-12-21T01:56:21+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
     },
     {
-      "title": "Broncos at Raiders: Week 15 Live Fan Discussion",
-      "link": "https://sports.yahoo.com/nfl/articles/broncos-raiders-week-15-live-205500301.html",
-      "description": "Join Mile High Report to discuss the action from this Week 15 matchup between the Denver Broncos and Las Vegas Raiders....",
-      "pubDate": "2026-12-20T22:19:31+00:00",
+      "title": "Panthers resurface Bengals' Ja'Marr Chase quote, headline NFL Week 15 trolls",
+      "link": "https://www.espn.com/nfl/story/_/id/50842743/nfl-week-15-trolls",
+      "description": "The trolls came out in bunches during Week 15 of the NFL season, led by the Carolina Panthers.",
+      "pubDate": "2026-12-21T01:55:19Z",
+      "source": "ESPN NFL · Anthony Gharib",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762581_608x342_16-9.jpg"
+    },
+    {
+      "title": "Geno Smith throws 2 TDs and Jets top Cardinals 35-14 in their highest-scoring game of the season",
+      "link": "http://www.espn.com/nfl/recap?gameId=401873135",
+      "description": "— Part of the deal when playing for the Jets is the noise of the New York media market, and the decibel-level was deafening this week after a last-second...",
+      "pubDate": "2026-12-21T01:53:32Z",
+      "source": "ESPN NFL",
+      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/nfl/events/401873135.png?templateId=espn.applewatch.awayhome.1"
+    },
+    {
+      "title": "Seth McGowan busts a long TD run in return after long injury absence",
+      "link": "https://sports.yahoo.com/nfl/articles/seth-mcgowan-busts-long-td-015327135.html",
+      "description": "Seth McGowan returned from a month-long absence in Week 15 and broke loose for a 57-yard touchdown against the Titans....",
+      "pubDate": "2026-12-21T01:53:27+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "C.J. Gardner-Johnson returning to Bears after Bills release over spitting incident",
-      "link": "https://sports.yahoo.com/nfl/articles/c-j-gardner-johnson-returning-221607314.html",
-      "description": "C.J. Gardner-Johnson is getting another opportunity in the NFL....",
-      "pubDate": "2026-12-20T22:16:07+00:00",
+      "title": "Warren says Steelers lacking game plan, culture after tie against Ravens",
+      "link": "https://www.espn.com/nfl/story/_/id/50843428/jaylen-warren-says-steelers-lacking-game-plan-culture",
+      "description": "Jaylen Warren said the Steelers were missing a game plan and culture after their unsettling tie Sunday versus the Ravens.",
+      "pubDate": "2026-12-21T01:53:08Z",
+      "source": "ESPN NFL · Brooke Pryor",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762587_1296x729_16-9.jpg"
+    },
+    {
+      "title": "Judging overreactions to NFL Week 15: Panthers, Packers could get hot?",
+      "link": "https://www.espn.com/nfl/story/_/id/50838826/week-15-overreactions-2026-graziano-panthers-mayfield-jets",
+      "description": "Are the Panthers set for a playoff run? Are the Jets a year away from crashing the party? Could the Bucs move on from Baker Mayfield? Let's overreact.",
+      "pubDate": "2026-12-21T01:51:54Z",
+      "source": "ESPN NFL · Dan Graziano",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762560_608x342_16-9.jpg"
+    },
+    {
+      "title": "Fantasy winners and losers: Panthers deliver in big way; Taylor, Warren go quiet",
+      "link": "https://www.espn.com/fantasy/football/story/_/page/FFSundayHighLows-50841695/nfl-week-15-fantasy-football-winners-losers-injuries-rankings-more",
+      "description": "Tetairoa McMillian, Caleb Williams and Josh Allen propelled fantasy teams in Week 15, while CeeDee Lamb, Jonathan Taylor and Jaylen Warren were among the biggest disappointments.",
+      "pubDate": "2026-12-21T01:46:23Z",
+      "source": "ESPN NFL · Matt Bowen and Tristan H. Cockcroft",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762571_3_1296x729_16-9.jpg"
+    },
+    {
+      "title": "Cowboys bench George Pickens for first series, but he still leads team in receiving",
+      "link": "https://sports.yahoo.com/nfl/articles/cowboys-bench-george-pickens-first-014213552.html",
+      "description": "Cowboys wide receiver George Pickens didn&#39;t play the first series, which was a three-and-out....",
+      "pubDate": "2026-12-21T01:42:13+00:00",
       "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "NFL veterans who could unexpectedly change teams this offseason: 10 surprise cut, trade candidates",
+      "link": "https://www.espn.com/nfl/story/_/id/50809766/2027-offseason-surprise-cuts-trades-cap-move-graziano",
+      "description": "Is DK Metcalf's time in Pittsburgh running out? Could the 49ers face salary cap decisions on Nick Bosa? Has Courtland Sutton become dispensable in Denver?...",
+      "pubDate": "2026-12-21T01:39:29+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "'It's my time to get to hit somebody': When WRs thrive on physicality",
+      "link": "https://www.espn.com/nfl/story/_/id/50792452/amon-ra-st-brown-blocking-wide-receivers-cooper-kupp",
+      "description": "Amon-Ra St. Brown and Cooper Kupp are elite pass catchers, and they're among a WR group that emphasizes physicality....",
+      "pubDate": "2026-12-21T01:39:28+00:00",
+      "source": "ESPN NFL",
       "thumbnail": ""
     },
     {
       "title": "NFL Week 15: Big takeaways, questions and fantasy spin from every weekend game",
       "link": "https://www.espn.com/nfl/story/_/id/50812331/week-15-games-takeaways-questions-2026",
       "description": "Our NFL Nation reporters react to all the action, answering the biggest questions coming out of each game on Saturday and Sunday.",
-      "pubDate": "2026-12-20T22:13:46Z",
+      "pubDate": "2026-12-21T01:37:26Z",
       "source": "ESPN NFL · NFL Nation",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762448_1296x729_16-9.jpg"
+      "thumbnail": "https://a.espncdn.com/photo/2026/1221/r1762638_608x342_16-9.jpg"
     },
     {
-      "title": "Brock Bowers 51-yard catch sets up Fernando Mendoza TD, Raiders-Broncos tied 10-10",
-      "link": "https://sports.yahoo.com/nfl/articles/brock-bowers-51-yard-catch-221334846.html",
-      "description": "After going down 10-3, the Raiders put together a nice response drive — thanks in large part to a big play from tight end Brock Bowers....",
-      "pubDate": "2026-12-20T22:13:34+00:00",
+      "title": "Cardinals 2027 first-round pick tracker: Where things stand right now",
+      "link": "https://sports.yahoo.com/nfl/articles/cardinals-2027-first-round-pick-013456367.html",
+      "description": "Where do the Cardinals sit in the draft order during Week 15?...",
+      "pubDate": "2026-12-21T01:34:56+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Cowboys take 6-0 lead on Rams",
-      "link": "https://sports.yahoo.com/nfl/articles/cowboys-6-0-lead-rams-221330595.html",
-      "description": "The Rams&#39; first drive went 96 yards in 17 plays and used 10:09 off the clock....",
-      "pubDate": "2026-12-20T22:13:30+00:00",
+      "title": "NFL Playoff Picture 2026: Updated AFC and NFC standings, bracket, tiebreakers for Week 15",
+      "link": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-2026-updated-090035563.html",
+      "description": "The Bills, Jaguars and Panthers all clinched playoff berths this week....",
+      "pubDate": "2026-12-21T01:31:00+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Rattler, Young help Saints rally for 33-20 win to stop 4-game skid and end Buccaneers' playoff hopes",
-      "link": "http://www.espn.com/nfl/recap?gameId=401873134",
-      "description": "— Spencer Rattler threw a 65-yard touchdown pass to Chris Olave and Chase Young had three of New Orleans' five takeaways to help the Saints rally from 11 points down in the second half to beat Tampa Bay 32-20 on Sunday and end the Buccaneers' bid to...",
-      "pubDate": "2026-12-20T22:12:33Z",
+      "title": "Myles Garrett and Rams make key plays en route to win over Cowboys",
+      "link": "https://sports.yahoo.com/nfl/articles/myles-garrett-rams-key-plays-013000129.html",
+      "description": "If Myles Garrett does this weekly, the Rams might have a shot at beating Seahawks…...",
+      "pubDate": "2026-12-21T01:30:00+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Giants vs. Lions odds: Opening lines for Week 16 matchup",
+      "link": "https://sports.yahoo.com/betting/articles/giants-vs-lions-odds-opening-012831195.html",
+      "description": "The NY Giants open as xx-point underdogs/favorites on the road against the Detroit Lions in Week 16...",
+      "pubDate": "2026-12-21T01:28:31+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Steelers' Jaylen Warren echoes Aaron Rodgers, hints at larger team issues after tie vs. Ravens",
+      "link": "https://www.cbssports.com/nfl/news/steelers-jaylen-warren-echoes-aaron-rodgers-criticize-game-planning-culture-mike-mccarthy/",
+      "description": "Warren is the first Steelers offensive player since Rodgers to publicly voice his frustrations with the state of the team",
+      "pubDate": "2026-12-21T01:28:03+00:00",
+      "source": "CBS Sports · Bryan DeArdo",
+      "thumbnail": ""
+    },
+    {
+      "title": "Fantasy football: Leading scorers through Sunday's 4 p.m. ET games",
+      "link": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
+      "description": "A closer look at the leading scorers in fantasy football through Sunday's 4 p.m. ET games.",
+      "pubDate": "2026-12-21T01:27:05Z",
+      "source": "ESPN NFL · ESPN Fantasy",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762517_1296x729_16-9.jpg"
+    },
+    {
+      "title": "Inside the game-changing Giants interception that saved them against Browns: ‘Oh, crap moment’",
+      "link": "https://sports.yahoo.com/nfl/articles/inside-game-changing-giants-interception-011914350.html",
+      "description": "Giants cornerback Colton Hood (12) celebrates his interception with linebacker Abdul Carter (3) during the fourth quarter of the Giants 21-13 win over the Cleveland Browns in East ...",
+      "pubDate": "2026-12-21T01:19:14+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Anthony Richardson held in check by Tennessee in Week 15 defeat",
+      "link": "https://sports.yahoo.com/nfl/articles/anthony-richardson-held-check-tennessee-011914053.html",
+      "description": "Anthony Richardson failed to build on his impressive Week 14 showing, totaling 191 yards and only one touchdown in a loss to the Titans in Week 15....",
+      "pubDate": "2026-12-21T01:19:14+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Frustrated Warren says Steelers lacking game plan, culture after tie vs. Ravens",
+      "link": "https://www.espn.com/nfl/story/_/id/50843428/jaylen-warren-says-steelers-lacking-game-plan-culture",
+      "description": "Jaylen Warren said the Steelers were missing a game plan and culture after their unsettling tie Sunday versus the Ravens....",
+      "pubDate": "2026-12-21T01:17:45+00:00",
       "source": "ESPN NFL",
-      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/nfl/events/401873134.png?templateId=espn.applewatch.awayhome.1"
-    },
-    {
-      "title": "Fantasy Football Week 16 Early Waiver Wire Pickups: Trio of backup RBs (plus 1 WR) leads options",
-      "link": "https://sports.yahoo.com/fantasy/article/fantasy-football-week-16-early-waiver-wire-pickups-trio-of-backup-rbs-plus-1-wr-leads-options-221110056.html",
-      "description": "Let&#39;s take an early look at waiver wire pickups for Week 16....",
-      "pubDate": "2026-12-20T22:11:10+00:00",
-      "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Christian Watson catches another TD in Week 15",
-      "link": "https://sports.yahoo.com/nfl/articles/christian-watson-catches-another-td-221001055.html",
-      "description": "Packers WR Christian Watson continues his touchdown streak against the Dolphins...",
-      "pubDate": "2026-12-20T22:10:01+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Source: Cowboys' George Pickens benched for 1st series for disciplinary reasons",
+      "title": "Source: Cowboys' Pickens benched for 1st series for disciplinary reasons",
       "link": "https://www.espn.com/nfl/story/_/id/50841379/pickens-benched-1st-series-disciplinary-reasons",
-      "description": "Cowboys wide receiver George Pickens was disciplined for off-field issues as he was kept off the field for the first series Sunday against the Rams.",
-      "pubDate": "2026-12-20T22:07:55Z",
-      "source": "ESPN NFL · Todd Archer",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1207/r1756690_1296x729_16-9.jpg"
+      "description": "Cowboys wide receiver George Pickens was disciplined for off-field issues as he was kept off the field for the first series Sunday against the Rams....",
+      "pubDate": "2026-12-21T01:17:45+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
     },
     {
-      "title": "Where the Buccaneers stand in the 2027 NFL Draft order right now",
-      "link": "https://sports.yahoo.com/nfl/articles/where-buccaneers-stand-2027-nfl-220743975.html",
-      "description": "Here’s where the Buccaneers sit in the 2027 NFL Draft order after Week 15....",
-      "pubDate": "2026-12-20T22:07:43+00:00",
+      "title": "Sources: Eagles' Milton has high ankle sprain, rest of season in jeopardy",
+      "link": "https://www.espn.com/nfl/story/_/id/50842348/sources-eagles-joe-milton-iii-high-ankle-sprain",
+      "description": "Joe Milton III suffered a high left ankle sprain in Saturday's loss to the Seahawks, sources told ESPN's Adam Schefter....",
+      "pubDate": "2026-12-21T01:17:45+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Hopper loses front teeth, but Packers still show plenty of bite in win over Dolphins",
+      "link": "https://www.espn.com/nfl/story/_/id/50842617/tyron-hopper-loses-front-teeth-packers-win-dolphins",
+      "description": "On a rough-and-tumble day that saw Green Bay linebacker Ty'Ron Hopper lose his two front teeth, the Packers relied on running back Josh Jacobs in a 28-7 win over the Miami Dolphins...",
+      "pubDate": "2026-12-21T01:17:45+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Hit hard by injuries, Bears set to bring back DB Gardner-Johnson",
+      "link": "https://www.espn.com/nfl/story/_/id/50841140/bears-expected-bring-back-cj-gardner-johnson",
+      "description": "The injury-plagued Bears are expected to bring back veteran defensive back C.J. Gardner-Johnson, coach Ben Johnson said Sunday....",
+      "pubDate": "2026-12-21T01:17:45+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Commanders' Quinn says he's not thinking about job security after loss to Falcons",
+      "link": "https://www.espn.com/nfl/story/_/id/50842522/commanders-coach-dan-quinn-not-thinking-job-security",
+      "description": "Washington coach Dan Quinn rued the missed opportunity against Atlanta but said he's thinking about only Minnesota next week....",
+      "pubDate": "2026-12-21T01:17:45+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Stroud sums up Texans' season after latest setback: 'It's been embarrassing'",
+      "link": "https://www.espn.com/nfl/story/_/id/50842919/cj-stroud-calls-texans-season-embarrassing",
+      "description": "C.J. Stroud didn't mince words following the Texans' loss to the Jaguars on Sunday: \"Embarrassing.\"...",
+      "pubDate": "2026-12-21T01:17:45+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Jags clinch AFC South for back-to-back playoff trips for 1st time since 1998-99",
+      "link": "https://www.espn.com/nfl/story/_/id/50843045/jaguars-clinch-second-straight-afc-south-title",
+      "description": "Sunday's victory over the Texans gave the Jaguars their second straight AFC South title, marking the first time they have made the playoffs in back-to-back seasons since 1998-99....",
+      "pubDate": "2026-12-21T01:17:45+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "😺 'Top Cats': Panthers resurface Ja'Marr Chase quote, troll Bengals multiple times",
+      "link": "https://www.espn.com/nfl/story/_/id/50842743/nfl-week-15-trolls",
+      "description": "The trolls came out in bunches during Week 15 of the NFL season, led by the Carolina Panthers....",
+      "pubDate": "2026-12-21T01:17:45+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Ravens take issue with officials' calls in OT as tie cements playoff-less season",
+      "link": "https://www.espn.com/nfl/story/_/id/50843399/ravens-take-issue-officials-calls-ot-vs-steelers",
+      "description": "The Ravens questioned some of the officials' calls in OT of their 13-13 tie with the Steelers, which eventually led to their playoff hopes being ended.",
+      "pubDate": "2026-12-21T01:17:26Z",
+      "source": "ESPN NFL · Jamison Hensley",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1221/r1762630_600x600_1-1.jpg"
+    },
+    {
+      "title": "Jaguars clinch AFC South for back-to-back playoff trips for 1st time since 1998-99",
+      "link": "https://www.espn.com/nfl/story/_/id/50843045/jaguars-clinch-second-straight-afc-south-title",
+      "description": "Sunday's victory over the Texans gave the Jaguars their second straight AFC South title, marking the first time they have made the playoffs in back-to-back seasons since 1998-99.",
+      "pubDate": "2026-12-21T01:16:52Z",
+      "source": "ESPN NFL · Michael Dirocco",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762565_1296x729_16-9.jpg"
+    },
+    {
+      "title": "Broncos vs. Bills odds: Opening lines for Week 16 matchup",
+      "link": "https://sports.yahoo.com/betting/articles/broncos-vs-bills-odds-opening-011500408.html",
+      "description": "The Denver Broncos are 3.5-point home underdogs to the Buffalo Bills in Week 16. Time for some of that OVERDOG mentality on Christmas Day....",
+      "pubDate": "2026-12-21T01:15:00+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Cowboys playoff drought now officially 3 years old",
+      "link": "https://sports.yahoo.com/nfl/articles/cowboys-playoff-drought-now-officially-011500691.html",
+      "description": "The Cowboys haven’t made the playoffs since 2023...",
+      "pubDate": "2026-12-21T01:15:00+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Ty'Ron Hopper loses front teeth, but Packers still show plenty of bite in win",
+      "link": "https://www.espn.com/nfl/story/_/id/50842617/tyron-hopper-loses-front-teeth-packers-win-dolphins",
+      "description": "On a rough-and-tumble day that saw Green Bay linebacker Ty'Ron Hopper lose his two front teeth, the Packers relied on running back Josh Jacobs in a 28-7 win over the Miami Dolphins that kept Friday's tilt vs. the Chicago Bears high on the relevancy scale.",
+      "pubDate": "2026-12-21T01:11:42Z",
+      "source": "ESPN NFL · Rob Demovsky",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762549_2_600x400_3-2.jpg"
+    },
+    {
+      "title": "Big wins for Broncos, Panthers, Giants? Questions for the Steelers? Our reporters make sense of Week 15",
+      "link": "https://www.espn.com/nfl/story/_/id/50812331/week-15-games-takeaways-questions-2026",
+      "description": "Our NFL Nation reporters react to all the action, answering the biggest questions coming out of each game on Saturday and Sunday....",
+      "pubDate": "2026-12-21T01:09:24+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Debating Week 15 overreactions: Playoff win coming for Carolina?",
+      "link": "https://www.espn.com/nfl/story/_/id/50838826/week-15-overreactions-2026-graziano-panthers-mayfield-jets",
+      "description": "Are the Panthers set for a playoff run? Are the Jets a year away from crashing the party? Will the Bucs have a new QB? Let's overreact to Week 15....",
+      "pubDate": "2026-12-21T01:09:24+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Panthers douse Canales, party with fans after division-clinching rout of Bengals",
+      "link": "https://www.espn.com/nfl/story/_/id/50842704/panthers-party-fans-clinching-nfc-south",
+      "description": "The Panthers made sure to enjoy clinching the NFC South after a dominant win over the Bengals, showering the head coach in a Gatorade bath and going back out to celebrate with fans...",
+      "pubDate": "2026-12-21T01:08:08+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Falcons stun Commanders despite London, Robinson being sidelined with injuries",
+      "link": "https://www.espn.com/nfl/story/_/id/50839214/falcons-wr-drake-london-suffers-concussion-commanders",
+      "description": "Falcons stars Drake London and Bijan Robinson came out of Sunday's game with injuries, but the Falcons still managed to rally past the Commanders....",
+      "pubDate": "2026-12-21T01:08:08+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "QB Sanders takes blame for Browns' loss: 'Can't overcome three turnovers'",
+      "link": "https://www.espn.com/nfl/story/_/id/50842523/qb-shedeur-sanders-takes-blame-browns-loss-giants-3-turnovers",
+      "description": "Shedeur Sanders took blame Sunday for the Browns' 21-13 loss to the Giants after the second-year quarterback turned the ball over three times....",
+      "pubDate": "2026-12-21T01:08:08+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Giants' rare rally puts them on verge of first NFC East title since 2011",
+      "link": "https://www.espn.com/nfl/story/_/id/50842266/giants-rare-rally-puts-verge-nfc-east-title",
+      "description": "The Giants rallied for a win over the Browns on Sunday to put them on the verge of their first NFC East title since 2011....",
+      "pubDate": "2026-12-21T01:08:08+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Ravens take issue with officiating in OT as tie cements playoff-less season",
+      "link": "https://www.espn.com/nfl/story/_/id/50843399/ravens-take-issue-officials-calls-ot-vs-steelers",
+      "description": "The Ravens questioned some of the officials' calls in OT of their 13-13 tie with the Steelers, which eventually led to their playoff hopes being ended....",
+      "pubDate": "2026-12-21T01:08:07+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Star rookie WR Tate suffers ankle injury in Titans' win over Colts",
+      "link": "https://www.espn.com/nfl/story/_/id/50839573/titans-star-rookie-wr-carnell-tate-leaves-ankle-injury",
+      "description": "Titans rookie receiver Carnell Tate was ruled out for the remainder of Sunday's game because of an ankle injury in the first quarter....",
+      "pubDate": "2026-12-21T01:08:07+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Sources: Bucs focused on supporting Irving, not RB's football future",
+      "link": "https://www.espn.com/nfl/story/_/id/50834001/sources-buccaneers-focused-supporting-bucky-irving",
+      "description": "The Buccaneers are focused on supporting Bucky Irving and making sure the RB receives the care he needs, according to sources....",
+      "pubDate": "2026-12-21T01:08:07+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Sources: Packers brass not focused on LaFleur job status amid recent struggles",
+      "link": "https://www.espn.com/nfl/story/_/id/50834602/sources-packers-not-focused-matt-lafleur-job-status",
+      "description": "The Packers are not focused on coach Matt LaFleur's job status and will table any organizational analysis until after the season, according to sources....",
+      "pubDate": "2026-12-21T01:08:07+00:00",
+      "source": "ESPN NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Week 15 NFL highlights: Best plays, moments, touchdowns, more",
+      "link": "https://www.espn.com/nfl/story/_/id/50830268/week-15-sunday-highlights-best-plays-touchdowns-2026",
+      "description": "Check here for top moments and TDs from Week 15.",
+      "pubDate": "2026-12-21T01:07:17Z",
+      "source": "ESPN NFL · NFL Nation",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762420_1296x729_16-9.jpg"
+    },
+    {
+      "title": "Where the Panthers stand in the NFC South and playoff picture right now",
+      "link": "https://sports.yahoo.com/nfl/articles/where-panthers-stand-nfc-south-212511552.html",
+      "description": "The Panthers are headed back to the postseason for the second consecutive season....",
+      "pubDate": "2026-12-21T01:06:41+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Buccaneers eliminated from postseason contention as Panthers clinch NFC South",
+      "link": "https://sports.yahoo.com/nfl/articles/buccaneers-eliminated-postseason-contention-panthers-213047277.html",
+      "description": "The Buccaneers have officially been eliminated from the playoffs....",
+      "pubDate": "2026-12-21T01:05:37+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Lions vs. Vikings live score updates, highlights, injury news",
+      "link": "https://sports.yahoo.com/nfl/articles/lions-vs-vikings-live-score-010500856.html",
+      "description": "Live score updates, highlights, and injury news from Detroit Lions vs. Minnesota Vikings on SNF....",
+      "pubDate": "2026-12-21T01:05:00+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Winners & Losers: Rams score 23 second-half points to eliminate Cowboys",
+      "link": "https://sports.yahoo.com/nfl/articles/winners-losers-rams-score-23-010406891.html",
+      "description": "Myles Garrett forces two second-half fumbles as Rams closeout Cowboys...",
+      "pubDate": "2026-12-21T01:04:06+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Panthers vs. Steelers odds: Opening lines for Week 16 matchup",
+      "link": "https://sports.yahoo.com/betting/articles/panthers-vs-steelers-odds-opening-010311038.html",
+      "description": "Panthers favored on the road again. This season is officially getting weird....",
+      "pubDate": "2026-12-21T01:03:11+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
@@ -93,316 +397,36 @@
       "title": "Where are the Giants in the NFC East standings after Week 15?",
       "link": "https://sports.yahoo.com/nfl/articles/where-giants-nfc-east-standings-220526326.html",
       "description": "The Giants’ playoff spot and the NFC East lead were on the line in Week 15. Here are the full standings....",
-      "pubDate": "2026-12-20T22:05:26+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Ex-Arizona star Tetairoa McMillan sets Panthers record for receiving yards in first two NFL seasons",
-      "link": "https://sports.yahoo.com/nfl/articles/ex-arizona-star-tetairoa-mcmillan-220421066.html",
-      "description": "When Todd McShay criticized former Arizona receiver Tetairoa McMillan’s work ethic leading up to the 2025 NFL Draft, many in the football community were quick to come to McMillan’s...",
-      "pubDate": "2026-12-20T22:04:21+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Fantasy football: Leading scorers through Sunday's early games",
-      "link": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
-      "description": "A closer look at the leading scorers in fantasy football through Sunday's early games.",
-      "pubDate": "2026-12-20T22:03:01Z",
-      "source": "ESPN NFL · ESPN Fantasy",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762517_1296x729_16-9.jpg"
-    },
-    {
-      "title": "Jacksonville Jaguars vs. Houston Texans: Game Highlight",
-      "link": "https://www.espn.com/video/clip/_/id/50841305/game-highlight",
-      "description": "Jacksonville Jaguars vs. Houston Texans: Game Highlight",
-      "pubDate": "2026-12-20T22:02:47Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1220/5cab4386-2f4d-42eb-9d77-d0473c288cc2/5cab4386-2f4d-42eb-9d77-d0473c288cc2.jpg"
-    },
-    {
-      "title": "Steelers offense wastes huge T.J. Watt outing in deflating tie vs. Ravens: Grades",
-      "link": "https://sports.yahoo.com/nfl/articles/steelers-offense-wastes-huge-t-220211304.html",
-      "description": "Pittsburgh&#39;s defense once again took the lead in a game that helped the Steelers make up ground in the AFC North race against the Cincinnati Bengals....",
-      "pubDate": "2026-12-20T22:02:11+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Jonah Coleman touchdown gives Broncos 10-3 lead early in second quarter",
-      "link": "https://sports.yahoo.com/nfl/articles/jonah-coleman-touchdown-gives-broncos-220155711.html",
-      "description": "The Broncos have scored the first touchdown of Sunday’s matchup with the Raiders....",
-      "pubDate": "2026-12-20T22:01:55+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "2027 NFL Draft order: Top prospects, No. 1 pick odds after Week 15",
-      "link": "https://sports.yahoo.com/nfl/articles/2027-nfl-draft-order-top-220117027.html",
-      "description": "The NFL draft order is taking shape as the regular season winds down. Here&#39;s a look at the updated order, top prospects and latest mock draft....",
-      "pubDate": "2026-12-20T22:01:17+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Where the Chargers would pick in the 2027 NFL Draft if the season ended today",
-      "link": "https://sports.yahoo.com/nfl/articles/where-chargers-pick-2027-nfl-220041162.html",
-      "description": "Here’s where the Chargers stand in the NFL Draft order after Week 15....",
-      "pubDate": "2026-12-20T22:00:41+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Steelers and Ravens play to an ugly and mystifying 13-13 tie",
-      "link": "http://www.espn.com/nfl/recap?gameId=401873128",
-      "description": "— The Pittsburgh Steelers and Baltimore Ravens added perhaps the oddest chapter to one of the NFL's most bitter rivalries, playing to a disjointed 13-13 tie on Sunday.",
-      "pubDate": "2026-12-20T22:00:34Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/nfl/events/401873128.png?templateId=espn.applewatch.awayhome.1"
-    },
-    {
-      "title": "Jaguars clinch AFC South and get help in the AFC playoff picture",
-      "link": "https://sports.yahoo.com/nfl/articles/jaguars-clinch-afc-south-help-215942170.html",
-      "description": "The Jaguars clinched the AFC South on Sunday and got some help from the AFC North in the standings....",
-      "pubDate": "2026-12-20T21:59:42+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Josh Jacobs posts over 100 total yards in Week 15",
-      "link": "https://sports.yahoo.com/nfl/articles/josh-jacobs-posts-over-100-215827493.html",
-      "description": "Packers RB Josh Jacobs posts 105 total yards and one touchdown on 23 touches against the Dolphins...",
-      "pubDate": "2026-12-20T21:58:27+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Where do the Patriots fit in the AFC standings right now?",
-      "link": "https://sports.yahoo.com/nfl/articles/where-patriots-fit-afc-standings-215804992.html",
-      "description": "The Patriots don’t play until Monday night, but the majority of AFC playoff teams were in action Sunday. Here’s what changed....",
-      "pubDate": "2026-12-20T21:58:04+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Here’s where the Steelers sit in the AFC playoff picture after Sunday",
-      "link": "https://sports.yahoo.com/nfl/articles/where-steelers-sit-afc-playoff-215720834.html",
-      "description": "Most of the AFC playoff teams were in action on Sunday so here is where the Steelers sit now in the standings....",
-      "pubDate": "2026-12-20T21:57:20+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Broncos vs. Raiders first quarter recap",
-      "link": "https://sports.yahoo.com/nfl/articles/broncos-vs-raiders-first-quarter-215452682.html",
-      "description": "The Denver Broncos lost the opening coin toss and the Las Vegas Raiders deferred to bring Bo Nix and the Broncos’ offense out to start the game. For the first time in quite some ti...",
-      "pubDate": "2026-12-20T21:54:52+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "NFL Playoff Picture: AFC & NFC Seeds As Week 15 Continues",
-      "link": "https://www.foxsports.com/stories/nfl/nfl-playoff-picture-afc-nfc-seeds-week-15-begins",
-      "description": "Here's what the NFL playoff picture looks like after Week 15 of the regular season.",
-      "pubDate": "2026-12-20T21:53:55+00:00",
-      "source": "FOX Sports",
-      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/11/playoff-picture-16x9-nfl.jpg"
-    },
-    {
-      "title": "How active NFL players continue to redefine all-time sack list",
-      "link": "https://www.espn.com/nfl/story/_/id/49545945/all-sack-list-tracker-myles-garrett-von-miller-aaron-donald",
-      "description": "Myles Garrett's torrid pace up the all-time sack list paces active players making their moves among the greats.",
-      "pubDate": "2026-12-20T21:53:38Z",
-      "source": "ESPN NFL · Sarah Barshop",
-      "thumbnail": "https://a.espncdn.com/photo/2026/0928/nfl_data_viz_von_miller_cr_608x342.jpg"
-    },
-    {
-      "title": "What We Learned: Takeaways from each of Sunday's Week 15 games , December 20, 2026",
-      "link": "https://www.nfl.com/news/2026-nfl-season-week-15-what-we-learned-from-sunday-s-games",
-      "description": "What We Learned: Takeaways from each of Sunday's Week 15 games",
-      "pubDate": "2026-12-20T21:53:23.848000+00:00",
-      "source": "NFL.com",
-      "thumbnail": ""
-    },
-    {
-      "title": "Ravens, Steelers end in a 13-13 tie",
-      "link": "https://www.espn.com/video/clip/_/id/50841200/ravens-steelers-end-13-13-tie",
-      "description": "Ravens, Steelers end in a 13-13 tie",
-      "pubDate": "2026-12-20T21:53:20Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1220/e2f879c3-8b2e-423e-ac6a-129f582334cf/e2f879c3-8b2e-423e-ac6a-129f582334cf.jpg"
-    },
-    {
-      "title": "Steelers' tie with Ravens extends NFL-record streak to 23 straight non-losing seasons , December 20, 2026",
-      "link": "https://www.nfl.com/news/steelers-tie-with-ravens-extends-nfl-record-streak-to-23-straight-non-losing-seasons",
-      "description": "Steelers' tie with Ravens extends NFL-record streak to 23 straight non-losing seasons",
-      "pubDate": "2026-12-20T21:52:44.682000+00:00",
-      "source": "NFL.com",
-      "thumbnail": ""
-    },
-    {
-      "title": "Jayden Daniels: “We got what we deserved”",
-      "link": "https://sports.yahoo.com/nfl/articles/jayden-daniels-got-deserved-215219953.html",
-      "description": "Dan Quinn, Jayden Daniels and other players talk about today’s inexcusable loss to the Falcons...",
-      "pubDate": "2026-12-20T21:52:19+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Steelers tie Ravens, fail to take first place in AFC North",
-      "link": "https://sports.yahoo.com/nfl/articles/steelers-tie-ravens-fail-first-215205727.html",
-      "description": "Steelers squander chance to take first place in AFC North, tie Ravens....",
-      "pubDate": "2026-12-20T21:52:05+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "What happened behind the Bills in the AFC playoff standings Sunday?",
-      "link": "https://sports.yahoo.com/nfl/articles/happened-behind-bills-afc-playoff-215055377.html",
-      "description": "The Bills clinched the AFC East on Saturday, but what happened behind them on Sunday?...",
-      "pubDate": "2026-12-20T21:50:55+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Ravens-Steelers ends in a 13-13 tie",
-      "link": "https://sports.yahoo.com/nfl/articles/ravens-steelers-ends-13-13-215035871.html",
-      "description": "For the second time in the 2026 season, we have a game ending in a tie....",
-      "pubDate": "2026-12-20T21:50:35+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Indianapolis Colts vs. Tennessee Titans: Game Highlight",
-      "link": "https://www.espn.com/video/clip/_/id/50841112/game-highlight",
-      "description": "Indianapolis Colts vs. Tennessee Titans: Game Highlight",
-      "pubDate": "2026-12-20T21:49:35Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1220/e9f38253-03a5-4108-93fa-d3e862cdfa7f/e9f38253-03a5-4108-93fa-d3e862cdfa7f.jpg"
-    },
-    {
-      "title": "Bears to sign veteran defensive back C.J. Gardner-Johnson amid slew of defensive injuries",
-      "link": "https://www.cbssports.com/nfl/news/bears-to-sign-veteran-defensive-back-c-j-gardner-johnson/",
-      "description": "A rash of injuries against Buffalo left Chicago thin on the back end, with a quick turnaround before hosting the Packers on Christmas",
-      "pubDate": "2026-12-20T21:49:21+00:00",
-      "source": "CBS Sports · Jordan Dajani",
-      "thumbnail": ""
-    },
-    {
-      "title": "Miami Dolphins vs. Green Bay Packers: Game Highlight",
-      "link": "https://www.espn.com/video/clip/_/id/50841109/game-highlight",
-      "description": "Miami Dolphins vs. Green Bay Packers: Game Highlight",
-      "pubDate": "2026-12-20T21:49:03Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1220/4cbbc7f9-0254-4475-8c5d-7381e9f6be86/4cbbc7f9-0254-4475-8c5d-7381e9f6be86.jpg"
-    },
-    {
-      "title": "Saints steal double-digit win in Tampa",
-      "link": "https://www.espn.com/video/clip/_/id/50841103/saints-steal-double-digit-win-tampa",
-      "description": "Saints steal double-digit win in Tampa",
-      "pubDate": "2026-12-20T21:48:54Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1220/388b1ee1-59d7-402b-96ea-b8923b7e8e75/388b1ee1-59d7-402b-96ea-b8923b7e8e75.jpg"
-    },
-    {
-      "title": "Titans hold off a late Colts rally for a 20-14 win and rare AFC South sweep of division rival",
-      "link": "http://www.espn.com/nfl/recap?gameId=401873131",
-      "description": "— Cam Ward threw for 249 yards and two touchdowns and the Tennessee Titans held off the Indianapolis Colts 20-14 Sunday for a rare sweep of...",
-      "pubDate": "2026-12-20T21:48:33Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/nfl/events/401873131.png?templateId=espn.applewatch.awayhome.1"
-    },
-    {
-      "title": "Washington Commanders thrilled with rookie LB Sonny Styles after 13 NFL games",
-      "link": "https://www.espn.com/nfl/story/_/id/50811595/commanders-thrilled-sonny-styles-rookie-roy-nfl-draft",
-      "description": "Washington is thrilled so far with Styles -- by his play, work ethic, demeanor and desire to improve.",
-      "pubDate": "2026-12-20T21:47:44Z",
-      "source": "ESPN NFL · John Keim",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1217/r1761319_608x342_16-9.jpg"
-    },
-    {
-      "title": "Cleveland Browns vs. New York Giants: Game Highlights",
-      "link": "https://www.espn.com/video/clip/_/id/50841101/game-highlights",
-      "description": "Cleveland Browns vs. New York Giants: Game Highlights",
-      "pubDate": "2026-12-20T21:45:16Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1220/f9bd6b41-f448-48b9-9e29-d641747346b1/f9bd6b41-f448-48b9-9e29-d641747346b1.jpg"
-    },
-    {
-      "title": "NFL playoff picture: What Steelers-Ravens tie means in Week 15",
-      "link": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-steelers-ravens-214426519.html",
-      "description": "The Steelers and the Ravens could not determine a winner. Here is what their tie means for the NFL playoff picture...",
-      "pubDate": "2026-12-20T21:44:26+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Falcons WR Drake London suffers concussion against Commanders",
-      "link": "https://www.espn.com/nfl/story/_/id/50839214/falcons-wr-drake-london-suffers-concussion-commanders",
-      "description": "Falcons wide receiver Drake London was ruled out due to a concussion in the second quarter against the Commanders.",
-      "pubDate": "2026-12-20T21:42:31Z",
-      "source": "ESPN NFL · Marc Raimondi",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762425_1296x729_16-9.jpg"
-    },
-    {
-      "title": "How did the Browns’ spot in the AFC North standings shift after Week 15?",
-      "link": "https://sports.yahoo.com/nfl/articles/did-browns-spot-afc-north-214202253.html",
-      "description": "Where do the Browns sit in the AFC North, AFC playoff races after Week 15 with the Bengals loss and Steelers tie?...",
-      "pubDate": "2026-12-20T21:42:02+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Titans star rookie WR Carnell Tate leaves victory with ankle injury",
-      "link": "https://www.espn.com/nfl/story/_/id/50839573/titans-star-rookie-wr-carnell-tate-leaves-ankle-injury",
-      "description": "Titans rookie receiver Carnell Tate was ruled out for the remainder of Sunday's game because of an ankle injury.",
-      "pubDate": "2026-12-20T21:42:00Z",
-      "source": "ESPN NFL · Turron Davenport",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762423_1296x729_16-9.jpg"
-    },
-    {
-      "title": "NFL playoff picture: What Panthers win over Bengals means in Week 15",
-      "link": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-panthers-win-214134956.html",
-      "description": "Here’s the playoff picture....",
-      "pubDate": "2026-12-20T21:41:34+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "2027 NFL Draft Order: Dolphins hold No. 1 pick after latest loss, Chargers jump Titans for No. 2",
-      "link": "https://sports.yahoo.com/nfl/breaking-news/article/2027-nfl-draft-order-dolphins-hold-no-1-pick-after-latest-loss-chargers-jump-titans-for-no-2-214103434.html",
-      "description": "Malik Willis and the Dolphins fell to 1-13 with their loss to the Packers on Sunday afternoon....",
-      "pubDate": "2026-12-20T21:41:03+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Atlanta Falcons vs. Washington Commanders: Game Highlight",
-      "link": "https://www.espn.com/video/clip/_/id/50840912/game-highlight",
-      "description": "Atlanta Falcons vs. Washington Commanders: Game Highlight",
-      "pubDate": "2026-12-20T21:38:26Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1220/0b9ffaa1-0bab-46e9-9ad7-dbba95542a0b/0b9ffaa1-0bab-46e9-9ad7-dbba95542a0b.jpg"
-    },
-    {
-      "title": "Jaguars grind out a gritty 16-10 win over the Texans to clinch a second straight AFC South title",
-      "link": "http://www.espn.com/nfl/recap?gameId=401873132",
-      "description": "— Bhayshul Tuten had a touchdown run and Jacksonville’s defense made some big plays to help the Jaguars clinch a second straight AFC South title with a 16-10 victory over the Houston Texans on Sunday.",
-      "pubDate": "2026-12-20T21:35:34Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/nfl/events/401873132.png?templateId=espn.applewatch.awayhome.1"
-    },
-    {
-      "title": "Jets take 7-0 lead in Arizona",
-      "link": "https://sports.yahoo.com/nfl/articles/jets-7-0-lead-arizona-213528773.html",
-      "description": "The Jets made the first turnover of Sunday&#39;s game in Arizona, but it didn&#39;t wind up costing them on the scoreboard....",
-      "pubDate": "2026-12-20T21:35:28+00:00",
+      "pubDate": "2026-12-21T01:03:06+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     }
   ],
   "ncaa": [
+    {
+      "title": "College Football Playoff 2026: Quarterfinal first look",
+      "link": "https://www.espn.com/college-football/story/_/id/50822341/2026-playoff-quarterfinal-first-look-preview",
+      "description": "Previewing every quarterfinal matchup, including players to watch and how every team can win....",
+      "pubDate": "2026-12-21T00:22:38+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "Connelly: How Iowa Iowa'd things and the chaotic Texas Tech-Miami finish",
+      "link": "https://www.espn.com/college-football/story/_/id/50823476/connelly-cfp-first-round-analysis",
+      "description": "The first round is in the books, and we have the key plays and projections for each game....",
+      "pubDate": "2026-12-21T00:22:38+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "2026 college football coaching carousel: Tracking every open job",
+      "link": "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+      "description": "As the carousel spins, we'll keep you updated with all the comings and goings.",
+      "pubDate": "2026-12-20T22:49:31Z",
+      "source": "ESPN College Football · ESPN",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1206/r1756130_608x342_16-9.jpg"
+    },
     {
       "title": "2026-27 College Football Playoff, Bowl Game Schedule: Dates, Times, TV Channels",
       "link": "https://www.foxsports.com/stories/college-football/2026-27-college-football-bowl-game-schedule-dates-times-tv-channels",
@@ -433,6 +457,78 @@
       "description": "Handing out grades for the eight teams in action during the first round of the 2026 College Football Playoff",
       "pubDate": "2026-12-20T19:31:27+00:00",
       "source": "CBS Sports · David Cobb",
+      "thumbnail": ""
+    },
+    {
+      "title": "Castellanos' improbable journey ends in heartbreak as Texas Tech falls in 2OT",
+      "link": "https://www.espn.com/college-football/story/_/id/50836154/thomas-castellanos-texas-tech-suffer-heartbreak-cfp-loss-miami",
+      "description": "After winning another legal battle to take the field, Thomas Castellanos came up one play short of leading Texas Tech past Miami in a 35-33 double-overtime loss....",
+      "pubDate": "2026-12-20T18:38:07+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "Senate passes college sports bill; NCAA calls it 'huge win' for athletes",
+      "link": "https://www.espn.com/college-sports/story/_/id/50835734/senate-passes-protect-college-sports-act-ncaa-calls-huge-win",
+      "description": "The U.S. Senate voted 71-27 early Sunday morning to approve the Protect College Sports Act, sending the bill to President Donald Trump in a move the NCAA hailed as \"a huge win\" for...",
+      "pubDate": "2026-12-20T18:27:03+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "Lower-seeded Texas, Miami favored in CFP quarterfinal games",
+      "link": "https://www.espn.com/college-football/story/_/id/50838316/georgia-notre-dame-texas-miami-favored-cfp-quarters",
+      "description": "Georgia and Notre Dame are favored in CFP quarterfinals along with lower-seeded Texas and Miami, which won first-round matchups Saturday....",
+      "pubDate": "2026-12-20T18:27:03+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "Sarkisian: QB Manning's toughness personified in win over Boise State",
+      "link": "https://www.espn.com/college-football/story/_/id/50832364/manning-toughness-personified-win-boise",
+      "description": "Arch Manning passed for three touchdowns to Ryan Wingo, and Derrek Cooper ran for 143 yards and a long score to lead Texas to a 44-18 win over Boise State on Saturday in the first ...",
+      "pubDate": "2026-12-20T18:27:03+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "Ferentz moved to tears as Iowa advanced in CFP with thrilling win",
+      "link": "https://www.espn.com/college-football/story/_/id/50830042/iowa-moves-cfp-thriller-vs-tennessee",
+      "description": "Iowa survived a late scare from Tennessee to advance in the College Football Playoff with a thrilling upset victory over the Volunteers....",
+      "pubDate": "2026-12-20T18:27:03+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "'Got his back': Vols come to Staley's defense after crucial drop in CFP loss",
+      "link": "https://www.espn.com/college-football/story/_/id/50831842/vols-back-wr-staley-crucial-drop-cfp-loss-iowa",
+      "description": "Vols players and coaches came to the defense of receiver Braylon Staley, who dropped a go-ahead touchdown pass with one minute left in Iowa's 25-24 win over Tennessee....",
+      "pubDate": "2026-12-20T18:27:03+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "Toney becomes Miami's all-time receptions leader in 26 games",
+      "link": "https://www.espn.com/college-football/story/_/id/50833806/malachi-toney-becomes-miami-all-receptions-leader",
+      "description": "Malachi Toney became Miami's all-time receptions leader vs. Texas Tech, breaking the mark of 200 in just 26 games....",
+      "pubDate": "2026-12-20T18:27:03+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "📈 Updated SP+ rankings for all 138 FBS teams",
+      "link": "https://www.espn.com/college-football/story/_/id/49868647/2026-college-football-sp+-rankings-all-138-fbs-teams",
+      "description": "The updated SP+ rankings, plus strength of schedule and résumé SP+, after this weekend's results....",
+      "pubDate": "2026-12-20T18:27:03+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "Georgia moves to odds-on favorite to win the 2027 CFP",
+      "link": "https://www.espn.com/espn/betting/story/_/id/47664633/2027-college-football-playoff-national-championship-odds-futures",
+      "description": "Odds and futures to win the 2027 College Football Playoff National Championship....",
+      "pubDate": "2026-12-20T18:15:03+00:00",
+      "source": "ESPN College Football",
       "thumbnail": ""
     },
     {
@@ -482,6 +578,30 @@
       "pubDate": "2026-12-20T16:58:49Z",
       "source": "ESPN College Football · Jake Trotter",
       "thumbnail": "https://a.espncdn.com/photo/2026/1219/r1762160_1296x729_16-9.jpg"
+    },
+    {
+      "title": "'Bronco busters': Texas trolls Boise State after College Football Playoff win",
+      "link": "https://www.espn.com/college-football/story/_/id/50833337/texas-boise-state-caption-college-football-playoff-troll",
+      "description": "The Longhorns deployed some alliteration to the visiting Broncos after a 44-18 win....",
+      "pubDate": "2026-12-20T16:39:54+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "'Hawks on (Rocky) Top': Iowa trolls Tennessee after first-round CFP win in Knoxville",
+      "link": "https://www.espn.com/college-football/story/_/id/50831190/iowa-tennessee-college-football-playoff-troll",
+      "description": "The Hawkeyes got a win on the field Saturday, and got their licks in on social media afterward to boot....",
+      "pubDate": "2026-12-20T16:39:54+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
+    },
+    {
+      "title": "Now that the Protect College Sports Act has passed, what does it actually do?",
+      "link": "https://www.espn.com/college-sports/story/_/id/50820581/protect-college-sports-act-explained",
+      "description": "Now that the landmark bill is headed to the president's desk, what's actually in it? And how will it change college sports?...",
+      "pubDate": "2026-12-20T16:37:54+00:00",
+      "source": "ESPN College Football",
+      "thumbnail": ""
     },
     {
       "title": "Iowa upset of Tennessee was vintage Kirk Ferentz football, as legendary coach collects greatest triumph yet",
@@ -682,142 +802,78 @@
       "pubDate": "2026-12-20T05:28:42+00:00",
       "source": "CBS Sports · Austin Nivison",
       "thumbnail": ""
-    },
-    {
-      "title": "2026-27 CFP Quarterfinal Odds: Lines, Spreads, What To Know For All 4 Games",
-      "link": "https://www.foxsports.com/stories/college-football/2026-27-cfp-quarterfinal-odds-lines-spreads-what-know-all-4-games",
-      "description": "Check out the odds and what to know for the second round of the College Football Playoff.",
-      "pubDate": "2026-12-20T05:26:42+00:00",
-      "source": "FOX Sports",
-      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/16x9-7-1.jpg"
-    },
-    {
-      "title": "2026-27 CFP Title Odds: UGA Remains Favorite Ahead Of Quarterfinals",
-      "link": "https://www.foxsports.com/stories/college-football/2026-cfp-title-odds",
-      "description": "Check out the updated national title board now that the 12-team Playoff field has been cut to eight.",
-      "pubDate": "2026-12-20T05:18:56+00:00",
-      "source": "FOX Sports",
-      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/11/16x9-5.jpg"
-    },
-    {
-      "title": "2026-27 CFP First-Round Odds: Results For All 4 Games",
-      "link": "https://www.foxsports.com/stories/college-football/2026-27-cfp-first-round-odds-lines-spreads-what-know-all-4-games",
-      "description": "The CFP first round is complete. See how each game went down.",
-      "pubDate": "2026-12-20T05:14:48+00:00",
-      "source": "FOX Sports",
-      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/16x9-6.jpg"
-    },
-    {
-      "title": "Adam Jones has 100 yards rushing and 2 TDs, Montana State beats Stephen F Austin in FCS semis",
-      "link": "http://www.espn.com/ncf/recap?gameId=401935635",
-      "description": "— Adam Jones had 100 yards rushing and two touchdowns on 22 carries to help No. 1 seed Montana State beat fifth-seeded Stephen F. Austin 32-20 on Saturday night in the semifinals of the Football Championship Subdivision playoffs.",
-      "pubDate": "2026-12-20T04:45:34Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/college-football/events/401935635.png?templateId=espn.applewatch.awayhome.1"
-    },
-    {
-      "title": "Stephen F. Austin Lumberjacks vs. Montana State Bobcats: Full Highlights",
-      "link": "https://www.espn.com/video/clip/_/id/50834706/full-highlights",
-      "description": "Stephen F. Austin Lumberjacks vs. Montana State Bobcats: Full Highlights",
-      "pubDate": "2026-12-20T04:27:01Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1220/288528d9-ff6c-4080-8a1c-bdc4d3f864d6/288528d9-ff6c-4080-8a1c-bdc4d3f864d6.jpg"
-    },
-    {
-      "title": "Iowa wins CFP thriller on the road over Tennessee",
-      "link": "https://www.espn.com/video/clip/_/id/50830126/iowa-wins-cfp-thriller-road-tennessee",
-      "description": "Iowa wins CFP thriller on the road over Tennessee",
-      "pubDate": "2026-12-20T04:01:05Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1219/7b04ab7e-0c51-43bb-afe0-d07f0771a869/7b04ab7e-0c51-43bb-afe0-d07f0771a869.jpg"
-    },
-    {
-      "title": "Texas cruises past Boise State to advance and play Wake Forest",
-      "link": "https://www.espn.com/video/clip/_/id/50832352/texas-cruises-boise-state-advance-play-wake-forest",
-      "description": "Texas cruises past Boise State to advance and play Wake Forest",
-      "pubDate": "2026-12-20T04:00:06Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/b4b95bae8c6046c29c344c26d93745ed1223/b4b95bae8c6046c29c344c26d93745ed1223.jpg"
-    },
-    {
-      "title": "Malachi Toney becomes Miami's all-time receptions leader",
-      "link": "https://www.espn.com/college-football/story/_/id/50833806/malachi-toney-becomes-miami-all-receptions-leader",
-      "description": "Malachi Toney became Miami's all-time receptions leader vs. Texas Tech, breaking the mark of 200 in just 26 games.",
-      "pubDate": "2026-12-20T03:27:06Z",
-      "source": "ESPN College Football · Andrea Adelson",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762215_600x400_3-2.jpg"
-    },
-    {
-      "title": "McGee Essay: Georgia Bulldogs home cooking",
-      "link": "https://www.espn.com/video/clip/_/id/50834183/georgia-bulldogs-home-cooking",
-      "description": "SEC Network's Ryan McGee accentuates the top-seeded Bulldogs dominance in Georgia as they prepare for the Chick Fil A Peach Bowl.",
-      "pubDate": "2026-12-20T03:22:58Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_SEC_NCF_Feature_McGee_Essay_261219/dm_261219_SEC_NCF_Feature_McGee_Essay_261219.jpg"
-    },
-    {
-      "title": "Steve Sarkisian highlights need to reset ahead of postseason",
-      "link": "https://www.espn.com/video/clip/_/id/50834145/steve-sarkisian-highlights-need-reset-ahead-postseason",
-      "description": "Sarkisian recalls allowing a reset break for the No. 5 Longhorns after the SEC Championship game to fuel a level approach to the CFP as he reflects on the first round positives.",
-      "pubDate": "2026-12-20T03:22:25Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_SEC_NCF_Interview_Sark_Int_261219/dm_261219_SEC_NCF_Interview_Sark_Int_261219.jpg"
-    },
-    {
-      "title": "Spotlighting Ryan Wingo and the No. 5 Texas defensive performance",
-      "link": "https://www.espn.com/video/clip/_/id/50834133/spotlighting-ryan-wingo-no-5-texas-defensive-performance",
-      "description": "The SEC Football Final crew highlights Wingo's impact within the Longhorns' offense against Boise State as well as their defensive adjustments to secure the win.",
-      "pubDate": "2026-12-20T03:22:05Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_SEC_NCF_Analysis_Texas_Analysis_261219/dm_261219_SEC_NCF_Analysis_Texas_Analysis_261219.jpg"
-    },
-    {
-      "title": "Justin Cryer reveals the No. 5 Longhorns' mindset in postseason",
-      "link": "https://www.espn.com/video/clip/_/id/50834093/justin-cryer-reveals-no-5-longhorns-mindset-postseason",
-      "description": "Cryer joins SEC Football Final to share Texas' perspective in their postseason journey, discussing their defensive mentality and preparation approach for what's ahead.",
-      "pubDate": "2026-12-20T03:21:32Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1219/dm_261219_SEC_NCF_Interview_Cryer_FF_261219/dm_261219_SEC_NCF_Interview_Cryer_FF_261219.jpg"
-    },
-    {
-      "title": "Arch Manning's future at Texas remains murky, and the NFL isn't his only option",
-      "link": "https://www.cbssports.com/college-football/news/arch-manning-texas-football-future-nfl-draft-transfer-portal/",
-      "description": "Manning's camp held preliminary conversations earlier this season with other programs about a potential transfer for 2027, adding intrigue to his looming decision",
-      "pubDate": "2026-12-20T03:00:37+00:00",
-      "source": "CBS Sports · Chris Hummer",
-      "thumbnail": ""
-    },
-    {
-      "title": "Texas' caption jabs at Boise State after College Football Playoff win",
-      "link": "https://www.espn.com/college-football/story/_/id/50833337/texas-boise-state-caption-college-football-playoff-troll",
-      "description": "The Longhorns deployed some alliteration to the visiting Broncos after a 44-18 win.",
-      "pubDate": "2026-12-20T02:16:28Z",
-      "source": "ESPN College Football · ESPN staff",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762202_608x342_16-9.jpg"
-    },
-    {
-      "title": "Manning and Wingo power No. 5 Texas over No. 12 Boise State 44-18 in CFP first round",
-      "link": "http://www.espn.com/ncf/recap?gameId=401874297",
-      "description": "— Two weeks ago, Arch Manning wore a sling on his throwing arm after taking a beating in a loss in the Southeastern Conference title game.",
-      "pubDate": "2026-12-20T02:10:32Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/college-football/events/401874297.png?templateId=espn.applewatch.awayhome.1"
     }
   ],
   "insider": [
     {
-      "title": "Brock Bowers 51-yard catch sets up Fernando Mendoza TD, Raiders-Broncos tied 10-10",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/brock-bowers-51-yard-catch-sets-up-fernando-mendoza-td-raiders-broncos-tied-10-10",
-      "description": "After going down 10-3, the Raiders put together a nice response drive — thanks in large part to a big play from tight end Brock Bowers....",
-      "pubDate": "2026-12-20T22:13:34+00:00",
+      "title": "Jahmyr Gibbs gives Lions 10-7 lead with 14-yard touchdown",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jahmyr-gibbs-gives-lions-10-7-lead-with-14-yard-touchdown",
+      "description": "Jahmyr Gibbs didn't play last week with an ankle injury....",
+      "pubDate": "2026-12-21T02:01:12+00:00",
       "source": "ProFootballTalk",
       "thumbnail": ""
     },
     {
-      "title": "Cowboys take 6-0 lead on Rams",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/cowboys-take-6-0-lead-on-rams",
-      "description": "The Rams' first drive went 96 yards in 17 plays and used 10:09 off the clock....",
-      "pubDate": "2026-12-20T22:13:30+00:00",
+      "title": "Packers LB Ty'Ron Hopper lost his front teeth on a hit in the third quarter",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/packers-lb-tyron-hopper-lost-his-front-teeth-on-a-hit-in-the-third-quarter",
+      "description": "Packers linebacker Ty'Ron Hopper lost his front teeth when he tackled Dolphins running back Jaylen Wright for a 2-yard loss early in the third quarter....",
+      "pubDate": "2026-12-21T01:57:43+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Geno Smith throws 2 TDs and Jets top Cardinals 35-14 in their highest-scoring game of the season",
+      "link": "http://www.espn.com/nfl/recap?gameId=401873135",
+      "description": "— Part of the deal when playing for the Jets is the noise of the New York media market, and the decibel-level was deafening this week after a last-second...",
+      "pubDate": "2026-12-21T01:53:32Z",
+      "source": "ESPN NFL",
+      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/nfl/events/401873135.png?templateId=espn.applewatch.awayhome.1"
+    },
+    {
+      "title": "Kirk Cousins hits Jordan Addison for TD off flea flicker, Vikings lead 7-3",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kirk-cousins-hits-jordan-addison-for-td-off-flea-flicker-vikings-lead-7-3",
+      "description": "The Vikings used a little trickery to get on the board and take an early lead over the Lions....",
+      "pubDate": "2026-12-21T01:47:16+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Cowboys bench George Pickens for first series, but he still leads team in receiving",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/cowboys-bench-george-pickens-for-first-series-but-he-still-leads-team-in-receiving",
+      "description": "Cowboys wide receiver George Pickens didn't play the first series, which was a three-and-out....",
+      "pubDate": "2026-12-21T01:42:13+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "NFL Playoff Picture 2026: Updated AFC and NFC standings, bracket, tiebreakers for Week 15",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-playoff-picture-2026-updated-afc-and-nfc-standings-bracket-tiebreakers-for-week-15",
+      "description": "The Bills, Jaguars and Panthers all clinched playoff berths this week....",
+      "pubDate": "2026-12-21T01:31:00+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "NFL Week 15 winners and losers: Panthers, Jaguars clinch divisions while hot-seat coaches reach new lows",
+      "link": "https://www.cbssports.com/nfl/news/nfl-week-15-winners-losers-panthers-jaguars-hot-seat-coaches-reach-new-lows/",
+      "description": "By clinching postseason berths, the Panthers and Jaguars dealt devastating blows to a couple of coaches fighting for their jobs",
+      "pubDate": "2026-12-21T01:01:54+00:00",
+      "source": "CBS Sports · Carter Bahns",
+      "thumbnail": ""
+    },
+    {
+      "title": "Bo Nix delivers again late in fourth quarter, Broncos beat Raiders 31-30",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bo-nix-delivers-again-late-in-fourth-quarter-broncos-beat-raiders-31-30",
+      "description": "Nix threw a go-ahead touchdown pass with 40 seconds left on the clock to give Denver its 11th win of the season....",
+      "pubDate": "2026-12-21T00:38:42+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Rams move to 8-6 and eliminate Cowboys with 30-23 win",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/rams-move-to-8-6-and-eliminate-cowboys-with-30-23-win",
+      "description": "The Cowboys will miss the playoffs for a third consecutive season....",
+      "pubDate": "2026-12-21T00:31:33+00:00",
       "source": "ProFootballTalk",
       "thumbnail": ""
     },
@@ -825,39 +881,103 @@
       "title": "Source: Cowboys' George Pickens benched for 1st series for disciplinary reasons",
       "link": "https://www.espn.com/nfl/story/_/id/50841379/pickens-benched-1st-series-disciplinary-reasons",
       "description": "Cowboys wide receiver George Pickens was disciplined for off-field issues as he was kept off the field for the first series Sunday against the Rams.",
-      "pubDate": "2026-12-20T22:07:55Z",
+      "pubDate": "2026-12-21T00:26:00Z",
       "source": "ESPN NFL · Todd Archer",
       "thumbnail": "https://a.espncdn.com/photo/2026/1207/r1756690_1296x729_16-9.jpg"
     },
     {
-      "title": "Carson Wentz ruled out for Sunday night due to back spasms",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/carson-wentz-ruled-out-for-sunday-night-due-to-back-spasms",
-      "description": "The Vikings have used Carson Wentz as their emergency third quarterback recently, but he won't be in that role on Sunday night....",
-      "pubDate": "2026-12-20T22:04:05+00:00",
+      "title": "Cowboys now have been eliminated from playoff contention, marking the third straight year they will miss the postseason.",
+      "link": "https://www.espn.com/contributor/adam-schefter",
+      "description": "",
+      "pubDate": "2026-12-21T00:23:44.868000+00:00",
+      "source": "ESPN · Adam Schefters flöde",
+      "thumbnail": ""
+    },
+    {
+      "title": "Joe Milton injury update: Eagles QB has high ankle sprain, potentially ending his season",
+      "link": "https://www.cbssports.com/nfl/news/joe-milton-injury-update-eagles-qb-high-ankle-sprain/",
+      "description": "Milton, who didn't even start the season with the Eagles, made plenty of impressive plays amid trying circumstances",
+      "pubDate": "2026-12-21T00:16:51+00:00",
+      "source": "CBS Sports · Zachary Pereles",
+      "thumbnail": ""
+    },
+    {
+      "title": "Jets stomp Cardinals 35-14 for third straight road win",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jets-stomp-cardinals-35-14-for-third-straight-road-win",
+      "description": "Geno Smith threw a pair of touchdowns as the Jets improved to 5-9....",
+      "pubDate": "2026-12-21T00:12:25+00:00",
       "source": "ProFootballTalk",
       "thumbnail": ""
     },
     {
-      "title": "Jonah Coleman touchdown gives Broncos 10-3 lead early in second quarter",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jonah-coleman-touchdown-gives-broncos-10-3-lead-early-in-second-quarter",
-      "description": "The Broncos have scored the first touchdown of Sunday’s matchup with the Raiders....",
-      "pubDate": "2026-12-20T22:01:55+00:00",
+      "title": "Mason Rudolph's status for Week 16 is undetermined",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mason-rudolphs-status-for-week-15-is-undetermined",
+      "description": "Steelers quarterback Mason Rudolph pulled a hamstring during Sunday's overtime tie with the Ravens....",
+      "pubDate": "2026-12-21T00:06:35+00:00",
       "source": "ProFootballTalk",
       "thumbnail": ""
     },
     {
-      "title": "Ravens-Steelers ends in a 13-13 tie",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/ravens-steelers-ends-in-a-13-13-tie",
-      "description": "For the second time in the 2026 season, we have a game ending in a tie....",
-      "pubDate": "2026-12-20T21:50:35+00:00",
+      "title": "Sunday Night Football: T.J. Hockenson is active for Vikings-Lions",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sunday-night-football-t-j-hockenson-is-active-for-vikings-lions",
+      "description": "The Vikings will have one of their key pass-catchers for Sunday night's game against the Lions....",
+      "pubDate": "2026-12-21T00:00:55+00:00",
       "source": "ProFootballTalk",
       "thumbnail": ""
     },
     {
-      "title": "Jets take 7-0 lead in Arizona",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jets-take-7-0-lead-in-arizona",
-      "description": "The Jets made the first turnover of Sunday's game in Arizona, but it didn't wind up costing them on the scoreboard....",
-      "pubDate": "2026-12-20T21:35:28+00:00",
+      "title": "Dak Prescott scores third rushing TD to pull Cowboys within 23-20",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/dak-prescott-scores-third-rushing-td-to-pull-cowboys-within-23-20",
+      "description": "Dak Prescott has tied a career best with his third rushing touchdown against the Rams....",
+      "pubDate": "2026-12-20T23:53:23+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Maxx Crosby questionable to return with shoulder injury",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/maxx-crosby-questionable-to-return-with-shoulder-injury",
+      "description": "The Raiders are locked in a close battle with a division rival, but may be missing one of their key defensive players the rest of the way....",
+      "pubDate": "2026-12-20T23:44:36+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Rams extend lead to 23-13",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/rams-extend-lead-to-23-13",
+      "description": "The Cowboys are a fourth quarter away from elimination from postseason contention....",
+      "pubDate": "2026-12-20T23:44:24+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "C.J. Gardner-Johnson set to rejoin Bears",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/c-j-gardner-johnson-set-to-rejoin-bears",
+      "description": "Veteran safety C.J....",
+      "pubDate": "2026-12-20T23:39:23+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Sources: Eagles' Joe Milton III has high ankle sprain, rest of season in jeopardy",
+      "link": "https://www.espn.com/nfl/story/_/id/50842348/sources-eagles-joe-milton-iii-high-ankle-sprain",
+      "description": "Joe Milton III suffered a high left ankle sprain in Saturday's loss to the Seahawks, sources told ESPN's Adam Schefter.",
+      "pubDate": "2026-12-20T23:33:33Z",
+      "source": "ESPN NFL",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1220/r1762572_600x600_1-1.jpg"
+    },
+    {
+      "title": "An MRI today on Eagles QB Joe Milton revealed he sustained a high ankle sprain that will put the remainder of his season in jeopardy, per sources.",
+      "link": "https://www.espn.com/contributor/adam-schefter",
+      "description": "",
+      "pubDate": "2026-12-20T23:01:35.859000+00:00",
+      "source": "ESPN · Adam Schefters flöde",
+      "thumbnail": ""
+    },
+    {
+      "title": "Kevin Stefanski: Bijan Robinson could have returned after hurting knee, didn't want to risk it",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kevin-stefanski-bijan-robinson-could-have-returned-after-hurting-knee-didnt-want-to-risk-it",
+      "description": "The Falcons pulled off a comeback win over the Commanders without the help of two of their top offensive players on Sunday....",
+      "pubDate": "2026-12-20T22:55:04+00:00",
       "source": "ProFootballTalk",
       "thumbnail": ""
     },
@@ -870,14 +990,6 @@
       "thumbnail": ""
     },
     {
-      "title": "NFL Playoff Picture 2026: Updated AFC and NFC standings, bracket, tiebreakers for Week 15",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-playoff-picture-2026-updated-afc-and-nfc-standings-bracket-tiebreakers-for-week-15",
-      "description": "The Bills, Jaguars and Panthers all clinched playoff berths this week....",
-      "pubDate": "2026-12-20T21:31:00+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
       "title": "Carnell Tate believed to have low-ankle sprain, will have MRI Monday",
       "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/carnell-tate-believed-to-have-low-ankle-sprain-will-have-mri-monday",
       "description": "The Titans lost wide receiver Carnell Tate to an ankle injury early in Sunday's 20-14 win over the Colts and they'll have a better idea about how much time he'll miss on Monday....",
@@ -886,42 +998,10 @@
       "thumbnail": ""
     },
     {
-      "title": "Panthers rout Bengals 45-20, clinch NFC South",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/panthers-rout-bengals-45-20-clinch-nfc-south",
-      "description": "The Panthers wrapped up the NFC South with the Buccaneers' loss to the Saints....",
-      "pubDate": "2026-12-20T21:21:39+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Buccaneers eliminated from playoff contention with 32-20 loss to Saints",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/buccaneers-eliminated-from-playoff-contention-with-32-20-loss-to-saints",
-      "description": "The Bucs are mathematically eliminated from the playoffs....",
-      "pubDate": "2026-12-20T21:21:30+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
       "title": "Titans hold on for 20-14 win over Colts",
       "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/titans-hold-on-for-20-14-win-over-colts",
       "description": "When the Titans went up 20-0 in the first half of Sunday's game against the Colts, it looked like they were on their way to an easy win at home....",
       "pubDate": "2026-12-20T21:19:17+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Falcons come back to beat Commanders 22-21",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/falcons-come-back-to-beat-commanders-22-21",
-      "description": "A two-point conversion with 25 seconds left put the Commanders' playoff hopes on life support....",
-      "pubDate": "2026-12-20T21:06:04+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Giants come back to beat Browns, 21-13",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/giants-come-back-to-beat-browns-21-13",
-      "description": "Malik Nabers had 94 yards with a touchdown to help New York overcome a 10-0 halftime deficit to defeat Cleveland....",
-      "pubDate": "2026-12-20T21:05:27+00:00",
       "source": "ProFootballTalk",
       "thumbnail": ""
     },
@@ -942,22 +1022,6 @@
       "thumbnail": ""
     },
     {
-      "title": "Saints take lead after long TDs by Audric Estime, Chris Olave",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/saints-take-lead-after-long-tds-by-audric-estime-chris-olave",
-      "description": "The Saints' offense has come to life in the third quarter against the Buccaneers....",
-      "pubDate": "2026-12-20T20:25:43+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Tyrone Tracy 13-yard touchdown gives Giants 14-10 lead over Browns",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/tyrone-tracy-13-yard-touchdown-gives-giants-14-10-lead-over-browns",
-      "description": "The first half at MetLife Stadium was all Browns....",
-      "pubDate": "2026-12-20T20:24:27+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
       "title": "Jay Glazer Reveals Which Coordinators Will Be Top Head Coach Candidates",
       "link": "https://www.foxsports.com/stories/nfl/jay-glazer-which-coordinators-top-head-coaching-candidates",
       "description": "Which coordinators are best-positioned to be NFL head coaches next season? FOX Insider Jay Glazer broke it all down on \"FOX NFL Kickoff.\"",
@@ -966,42 +1030,10 @@
       "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/glayyyyzer.jpg"
     },
     {
-      "title": "Rams OLB Myles Garrett, Cowboys WR KaVontae Turpin are active",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/rams-olb-myles-garrett-cowboys-wr-kavontae-turpin-are-active",
-      "description": "The Rams will have outside linebacker Myles Garrett as expected Sunday....",
-      "pubDate": "2026-12-20T20:13:52+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Fantasy football Week 15 inactives: Who's in and who's out?",
-      "link": "https://www.espn.com/fantasy/football/story/_/page/FFSundayInactives-50809116/fantasy-football-injuries-nfl-week-15-inactive-active",
-      "description": "Updated inactives and analysis based on the latest reports and official announcements leading up to kickoff.",
-      "pubDate": "2026-12-20T20:06:36Z",
-      "source": "ESPN NFL · Michael F. Florio",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1218/r1761742_1296x729_16-9.jpg"
-    },
-    {
       "title": "Sonny Styles puts Commanders up 14-7 with fumble return TD",
       "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sonny-styles-puts-commanders-up-14-7-with-fumble-return-td",
       "description": "It looked like Sunday's game was starting to get away from the Commanders, but their defense came up with a play to swing the momentum back in their favor....",
       "pubDate": "2026-12-20T20:01:59+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Cam Skattebo touchdown gets Giants back in it, Browns lead 10-7",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/cam-skattebo-touchdown-gets-giants-back-in-it-browns-lead-10-7",
-      "description": "Giants head coach John Harbaugh told the CBS broadcast coming out of halftime that his team needed to run the ball in the second half....",
-      "pubDate": "2026-12-20T20:01:53+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Tetairoa McMillan, Panthers lead Bengals 31-13 at halftime",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/tetairoa-mcmillan-panthers-lead-bengals-24-13-at-halftime",
-      "description": "Tetairoa McMillan is having a day....",
-      "pubDate": "2026-12-20T19:54:55+00:00",
       "source": "ProFootballTalk",
       "thumbnail": ""
     },
@@ -1022,30 +1054,6 @@
       "thumbnail": ""
     },
     {
-      "title": "Carson Beck is active as the Cardinals' backup QB",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/carson-beck-is-active-as-the-cardinals-backup-qb",
-      "description": "Carson Beck will be available for the Cardinals on Sunday afternoon....",
-      "pubDate": "2026-12-20T19:47:18+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Patriots downgrade RB TreVeyon Henderson to out for Monday night",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/patriots-downgrade-rb-treveyon-henderson-to-out-for-monday-night",
-      "description": "Patriots running back TreVeyon Henderson was on track to return on Monday night, nearly two months after his most recent game....",
-      "pubDate": "2026-12-20T19:43:09+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Mason Rudolph 6-yard TD run gives Steelers 10-7 halftime lead over Ravens",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mason-rudolph-6-yard-td-run-gives-steelers-10-7-halftime-lead-over-ravens",
-      "description": "It's been an old-fashioned AFC North rock fight in the first half between the Steelers and Ravens, with a late touchdown run by Mason Rudolph giving Pittsburgh a 10-7 lead at the b...",
-      "pubDate": "2026-12-20T19:42:08+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
       "title": "Titans up 20-7 over Colts at halftime, Carnell Tate ruled out",
       "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/titans-up-20-7-over-colts-at-halftime",
       "description": "Tate suffered an ankle injury....",
@@ -1054,10 +1062,50 @@
       "thumbnail": ""
     },
     {
-      "title": "Browns lead Giants 10-0 at halftime",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/browns-lead-giants-10-0-at-halftime",
-      "description": "The Browns have dominated the Giants through two quarters, holding strong through two late giveaways in the second quarter to keep a 10-0 lead at halftime....",
-      "pubDate": "2026-12-20T19:36:15+00:00",
+      "title": "Commanders lead Falcons 7-0 at halftime",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/commanders-lead-falcons-7-0-at-halftime",
+      "description": "The Commanders can move into first place in the NFC East with a win and a Giants loss on Sunday and they're off to a good start on their side of that equation....",
+      "pubDate": "2026-12-20T19:17:50+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Commanders lead Falcons 7-0, Drake London to locker room for concussion evaluation",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/commanders-lead-falcons-7-0-drake-london-to-locker-room-for-concussion-evaluation",
+      "description": "The Commanders have the first points of Sunday's home game against the Falcons....",
+      "pubDate": "2026-12-20T18:56:59+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Jordan Love rush TD gives Packers 7-0 lead over Dolphins",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jordan-love-rush-td-gives-packers-7-0-lead-over-dolphins",
+      "description": "The Packers' running game stinks, so Jordan Love is taking matters into his own hands....",
+      "pubDate": "2026-12-20T18:49:36+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Carnell Tate heads to locker room with ankle injury",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/carnell-tate-heads-to-locker-room-with-ankle-injury",
+      "description": "Tate was injured while making his third catch of the game....",
+      "pubDate": "2026-12-20T18:38:39+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Titans force fumble, increase lead to 14-0",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/titans-force-fumble-increase-lead-to-14-0",
+      "description": "The Colts have run one offensive play in Nashville and find themselves down 14-0....",
+      "pubDate": "2026-12-20T18:22:16+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Titans out to quick 7-0 lead over Colts",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/titans-out-to-quick-7-0-lead-over-colts",
+      "description": "The Titans got off to a fast start at home against the Colts....",
+      "pubDate": "2026-12-20T18:13:31+00:00",
       "source": "ProFootballTalk",
       "thumbnail": ""
     },
@@ -1068,30 +1116,6 @@
       "pubDate": "2026-12-20T18:03:42+00:00",
       "source": "FOX Sports",
       "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/davante-adams-16x9-1.jpg"
-    },
-    {
-      "title": "Sources: Buccaneers focused on supporting Bucky Irving, not RB's football future",
-      "link": "https://www.espn.com/nfl/story/_/id/50834001/sources-buccaneers-focused-supporting-bucky-irving",
-      "description": "The Buccaneers are focused on supporting Bucky Irving and making sure the RB receives the care he needs, according to sources.",
-      "pubDate": "2026-12-20T16:22:05Z",
-      "source": "ESPN NFL · Adam Schefter and Ian Rapoport",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1218/r1761639_1296x729_16-9.jpg"
-    },
-    {
-      "title": "Sources: Lions expected to start Chris Hubbard at LT in SNF showdown vs. Vikings",
-      "link": "https://www.espn.com/nfl/story/_/id/50834837/sources-lions-expected-start-chris-hubbard-lt",
-      "description": "Chris Hubbard, who wasn't on an NFL roster less than a month ago, will start at left tackle for the Lions against the Vikings, sources told ESPN.",
-      "pubDate": "2026-12-20T15:02:30Z",
-      "source": "ESPN NFL · Adam Schefter",
-      "thumbnail": "https://a.espncdn.com/photo/2023/0929/r1231151_1296x729_16-9.jpg"
-    },
-    {
-      "title": "The Protect College Sports Act makes it through Congress",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/the-protect-college-sports-act-makes-it-through-congress",
-      "description": "The fat cats in college sports have finally got their long-coveted meal — an antitrust exemption that allows them to restrict player pay and mobility....",
-      "pubDate": "2026-12-20T13:52:30+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
     },
     {
       "title": "Buffalo now has clinched the AFC East. A Christmas Day matchup at Denver with homefield advantage at stake looms.",
@@ -1166,30 +1190,6 @@
       "thumbnail": ""
     },
     {
-      "title": "Roundup: Browns RB out again; PIT signs practice squad K with Boswell questionable , December 18, 2026",
-      "link": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-friday-dec-18",
-      "description": "Roundup: Browns RB out again; PIT signs practice squad K with Boswell questionable",
-      "pubDate": "2026-12-18T17:28:51.236000+00:00",
-      "source": "NFL.com",
-      "thumbnail": ""
-    },
-    {
-      "title": "The Bucs say Bucky Irving will not play this week, but all resources are available to him.",
-      "link": "https://www.espn.com/contributor/ian-rapoport",
-      "description": "",
-      "pubDate": "2026-12-18T16:34:35.049000+00:00",
-      "source": "ESPN · Ian Rapoports flöde",
-      "thumbnail": ""
-    },
-    {
-      "title": "Buccaneers ruled out RB Bucky Irving for Sunday’s game vs. the Saints.",
-      "link": "https://www.espn.com/contributor/adam-schefter",
-      "description": "",
-      "pubDate": "2026-12-18T16:32:53.158000+00:00",
-      "source": "ESPN · Adam Schefters flöde",
-      "thumbnail": ""
-    },
-    {
       "title": "The Insiders Podcast: Bucky Irving excused from team activities + Mahomes & DeVito expected to play",
       "link": "https://omny.fm/shows/nfl-the-insiders/the-insiders-podcast-bucky-irving-excused-from-team-activities-mahomes-devito-expected-to-play",
       "description": "",
@@ -1209,15 +1209,15 @@
   "sectionStatus": {
     "nfl": {
       "status": "fresh",
-      "updatedAt": "2026-12-20T22:23:24.323520+00:00"
+      "updatedAt": "2026-12-21T02:03:44.501746+00:00"
     },
     "ncaa": {
       "status": "fresh",
-      "updatedAt": "2026-12-20T22:23:24.323520+00:00"
+      "updatedAt": "2026-12-21T02:03:44.501746+00:00"
     },
     "insider": {
       "status": "fresh",
-      "updatedAt": "2026-12-20T22:23:24.323520+00:00"
+      "updatedAt": "2026-12-21T02:03:44.501746+00:00"
     }
   }
 }
