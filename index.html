@@ -1871,6 +1871,13 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             })[ch]);
         }
+        function decodeNews(value) {
+            const decoder = document.createElement('textarea');
+            return String(value ?? '').replace(/&(?:#[0-9]{1,7}|#x[0-9a-f]{1,6}|[a-z][a-z0-9]{1,30});/gi, entity => {
+                decoder.innerHTML = entity;
+                return decoder.value;
+            });
+        }
         function renderArticles(articles) {
             const newsContainer = document.getElementById('news');
             newsContainer.innerHTML = '';
@@ -1879,6 +1886,9 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                 return;
             }
             articles.forEach(article => {
+                const profile = /^https:\/\/(?:www\.)?espn\.com\/contributor\//i.test(article.link);
+                const title = decodeNews(article.title);
+                const intro = decodeNews(article.description).trim();
                 const timeString = article.pubDate.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
                 const dateString = article.pubDate.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' });
                 // Hellre ingen bild alls än en stor generisk platshållar-logga: om
@@ -1889,14 +1899,15 @@ tbody tr:hover{background:rgba(1,51,105,.22) !important}
                     ? `<div class="article-image-box"><img src="${article.thumbnail}" alt="" onerror="this.closest('.article-image-box').remove();"></div>`
                     : '';
                 const html = `
-                    <article data-title="${newsText(article.title.toLowerCase())}" data-desc="${newsText((article.description || '').toLowerCase())}" data-source="${newsText((article.source || '').toLowerCase())}">
+                    <article data-title="${newsText(title.toLowerCase())}" data-desc="${newsText((article.description || '').toLowerCase())}" data-source="${newsText((article.source || '').toLowerCase())}">
                         <div class="article-content">
                             <div class="meta">
                                 <span>🏈 ${newsText(article.source)}</span>
                                 <span>📅 ${dateString} ${timeString}</span>
                             </div>
-                            <h2><a href="${article.link}" target="_blank" rel="noopener noreferrer">${newsText(article.title)}</a></h2>
-                            <p>${newsText(article.description)}</p>
+                            <h2><a href="${newsText(article.link)}" target="_blank" rel="noopener noreferrer">${newsText(title)}</a></h2>
+                            ${profile ? "<small>Länken går till reporterns profilsida på ESPN.</small>" : ""}
+                            ${intro && intro.toLowerCase() !== title.trim().toLowerCase() ? '<p>'+newsText(intro)+'</p>' : ''}
                         </div>
                         ${imageBoxHtml}
                     </article>
