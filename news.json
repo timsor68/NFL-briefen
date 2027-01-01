@@ -1,408 +1,568 @@
 {
-  "generatedAt": "2027-01-01T00:34:55.653424+00:00",
+  "generatedAt": "2027-01-01T08:18:46.959384+00:00",
   "nfl": [
     {
-      "title": "Week 17 TNF Ravens at Bengals: See the highlights, key plays",
-      "link": "https://www.espn.com/nfl/story/_/id/50931762/nfl-thursday-night-football-ravens-bengals-week-17",
-      "description": "Follow the biggest plays from Thursday night's game between Baltimore and Cincinnati at Paycor Stadium.",
-      "pubDate": "2027-01-01T00:31:51Z",
-      "source": "ESPN NFL · Jamison Hensley and Ben Baby",
-      "thumbnail": "https://a.espncdn.com/photo/2027/0101/r1766113_608x342_16-9.jpg"
+      "title": "Ravens fumble away shot at upset, fall in OT to Bengals in latest collapse",
+      "link": "https://www.espn.com/nfl/story/_/id/50936139/ravens-drop-another-heartbreaker-fall-bengals-over",
+      "description": "Jacoby Brissett's late fumble set the stage for another Ravens heartbreaker, who fell to the Bengals for their fifth defeat of the season after leading by at least seven in the fourth quarter.",
+      "pubDate": "2027-01-01T07:59:40Z",
+      "source": "ESPN NFL · Jamison Hensley",
+      "thumbnail": "https://a.espncdn.com/photo/2027/0101/r1766158_1296x1296_1-1.jpg"
     },
     {
-      "title": "Cowboys' George Pickens says punctuality questions to be kept in-house",
-      "link": "https://www.espn.com/nfl/story/_/id/50932344/george-pickens-talks-punctuality-status-cowboys",
-      "description": "George Pickens appreciates the support from Dak Prescott and Jerry Jones. But when asked about his relationship with Brian Schottenheimer, he said, \"Next question.\"",
-      "pubDate": "2027-01-01T00:26:23Z",
-      "source": "ESPN NFL · Todd Archer",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1108/r1742981_600x600_1-1.jpg"
+      "title": "Joe Burrow rallies Bengals to AFC North title, calls it just 'a stepping stone'",
+      "link": "https://www.espn.com/nfl/story/_/id/50936077/joe-burrow-rallies-bengals-afc-north-title-see-stepping-stone",
+      "description": "Joe Burrow threw for 410 yards and four touchdowns to rally the Bengals past the Ravens in overtime to clinch the franchise's first AFC North title since 2022.",
+      "pubDate": "2027-01-01T07:46:48Z",
+      "source": "ESPN NFL · Ben Baby",
+      "thumbnail": "https://a.espncdn.com/photo/2027/0101/r1766174_600x400_3-2.jpg"
+    },
+    {
+      "title": "Bengals win AFC North title with 37-30 victory over Ravens",
+      "link": "http://www.espn.com/nfl/recap?gameId=401873156",
+      "description": "— Joe Burrow and Dexter Lawrence made sure Cincinnati Bengals fans were able to ring in the new year on a celebratory note.",
+      "pubDate": "2027-01-01T07:01:32Z",
+      "source": "ESPN NFL",
+      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/nfl/events/401873156.png?templateId=espn.applewatch.awayhome.1"
+    },
+    {
+      "title": "Bengals pull off OT stunner against Ravens to clinch AFC North",
+      "link": "https://www.espn.com/nfl/story/_/id/50931670/2026-nfl-baltimore-ravens-cincinnati-bengals-week-17",
+      "description": "Cincinnati beats Baltimore and clinches the team's first playoff berth since 2022. Here's what we learned.﻿",
+      "pubDate": "2027-01-01T06:26:49Z",
+      "source": "ESPN NFL · Jamison Hensley and Ben Baby",
+      "thumbnail": "https://a.espncdn.com/photo/2027/0101/r1766165_608x342_16-9.jpg"
+    },
+    {
+      "title": "Derrick Henry's electric 'TNF' performance helps Ravens RB rewrite franchise, NFL record books",
+      "link": "https://www.cbssports.com/nfl/news/derrick-henry-ravens-tnf-performance-franchise-nfl-record-books/",
+      "description": "The numbers say that Henry stands among the greatest running backs of all time.",
+      "pubDate": "2027-01-01T05:31:21+00:00",
+      "source": "CBS Sports · Carter Bahns",
+      "thumbnail": ""
+    },
+    {
+      "title": "2027 NFL Draft Order: Which Team Is On Track To Hold No. 1 Overall Pick?",
+      "link": "https://www.foxsports.com/stories/nfl/2027-nfl-draft-order-week-17",
+      "description": "Here's how the 2027 NFL Draft order looks after Week 15.",
+      "pubDate": "2027-01-01T05:11:44+00:00",
+      "source": "FOX Sports",
+      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/nfl-draft-order.jpg"
+    },
+    {
+      "title": "Joe Burrow, Bengals keep battling, claim AFC North title: TNF winners, losers",
+      "link": "https://sports.yahoo.com/nfl/articles/joe-burrow-bengals-keep-battling-050805880.html",
+      "description": "The Cincinnati Bengals defeated the Baltimore Ravens to win the AFC North. But winners and losers of the &quot;TNF&quot; contest go beyond that....",
+      "pubDate": "2027-01-01T05:08:05+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "It Wasn't Pretty, But Bengals Are Division Champs: 3 Takeaways From Cincy's Win vs. Ravens",
+      "link": "https://www.foxsports.com/stories/nfl/ravens-bengals-takeaways-afc-north-champions-playoffs",
+      "description": "Here's what we learned from the Bengals' win over the Ravens.",
+      "pubDate": "2027-01-01T05:07:21+00:00",
+      "source": "FOX Sports",
+      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/bengals-beat-ravens-takeaways-horiz.jpg"
+    },
+    {
+      "title": "Updating the AFC playoff picture after the Bengals game Thursday",
+      "link": "https://sports.yahoo.com/nfl/articles/updating-afc-playoff-picture-bengals-050000408.html",
+      "description": "The Bengals are the most likely Chiefs’ Wild Card opponent, so how did their game on Thursday impact the standings?...",
+      "pubDate": "2027-01-01T05:00:00+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Bengals beat Ravens in OT to clinch AFC North title",
+      "link": "https://www.espn.com/video/clip/_/id/50935551/bengals-beat-ravens-ot-clinch-afc-north-title",
+      "description": "Bengals beat Ravens in OT to clinch AFC North title ",
+      "pubDate": "2027-01-01T04:56:20Z",
+      "source": "ESPN NFL",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2027/0101/43aab8e7-994a-4366-bfac-b8842e258cc3/43aab8e7-994a-4366-bfac-b8842e258cc3.jpg"
+    },
+    {
+      "title": "Live tracking 2026 NFL playoff picture in Week 17: Bracket, seeds, draft order",
+      "link": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
+      "description": "We're following the NFL playoff picture and tight races, plus the projected draft order. Which teams will make the postseason field?",
+      "pubDate": "2027-01-01T04:53:18Z",
+      "source": "ESPN NFL",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
+    },
+    {
+      "title": "Week 17 TNF highlights: Bengals pull out OT win over Ravens",
+      "link": "https://www.espn.com/nfl/story/_/id/50931762/nfl-thursday-night-football-ravens-bengals-week-17",
+      "description": "Take a look back at the biggest plays and touchdowns from Thursday night's Cincinnati win against Baltimore.",
+      "pubDate": "2027-01-01T04:51:54Z",
+      "source": "ESPN NFL · Jamison Hensley and Ben Baby",
+      "thumbnail": "https://a.espncdn.com/photo/2027/0101/r1766147_576x324_16-9.jpg"
+    },
+    {
+      "title": "Thursday Night Football: Bengals clinch AFC North with 37-30 overtime win",
+      "link": "https://sports.yahoo.com/nfl/articles/thursday-night-football-bengals-clinch-045143028.html",
+      "description": "Ja&#39;Marr Chase caught 12 passes for 185 yards and three TDs, and Joe Burrow threw for 410 yards and four TDs....",
+      "pubDate": "2027-01-01T04:51:43+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "NFL Playoff Picture, Bracket As Week 17 Begins",
+      "link": "https://www.foxsports.com/stories/nfl/nfl-playoff-picture-bracket-following-week-17",
+      "description": "Here's what the NFL playoff picture looks like after Thursday's Ravens-Bengals game.",
+      "pubDate": "2027-01-01T04:45:40+00:00",
+      "source": "FOX Sports",
+      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/11/playoff-picture-16x9-nfl.jpg"
+    },
+    {
+      "title": "Were the Steelers eliminated from the AFC North race on Thursday night?",
+      "link": "https://sports.yahoo.com/nfl/articles/were-steelers-eliminated-afc-north-044406928.html",
+      "description": "How did the Thursday night Bengals game impact the AFC North standings?...",
+      "pubDate": "2027-01-01T04:44:06+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Did the Browns get eliminated from the AFC North race on Thursday night?",
+      "link": "https://sports.yahoo.com/nfl/articles/did-browns-eliminated-afc-north-044316658.html",
+      "description": "Was the AFC North race finalized on Thursday night with a Bengals victory or do the Browns have a 2nd playoff route open?...",
+      "pubDate": "2027-01-01T04:43:16+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Bills playoff standings: Bengals clinch the AFC North Thursday",
+      "link": "https://sports.yahoo.com/nfl/articles/bills-playoff-standings-bengals-clinch-044244643.html",
+      "description": "Here is what is happening behind the Bills in the AFC playoff picture on Thursday night....",
+      "pubDate": "2027-01-01T04:42:44+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "NFL playoff picture: What the Bengals’ win over the Ravens means in Week 17",
+      "link": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-bengals-win-044125445.html",
+      "description": "Here’s what the Bengals’ win over the Ravens means for the AFC playoff picture...",
+      "pubDate": "2027-01-01T04:41:25+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "What We Learned: 5 takeaways from Bengals' OT win over Ravens , January 1, 2027",
+      "link": "https://www.nfl.com/news/ravens-bengals-on-thursday-night-football-what-we-learned-from-cincinnati-s-37-30-overtime-win",
+      "description": "What We Learned: 5 takeaways from Bengals' OT win over Ravens",
+      "pubDate": "2027-01-01T04:40:21.579000+00:00",
+      "source": "NFL.com",
+      "thumbnail": ""
+    },
+    {
+      "title": "How the Bengals can clinch the AFC North in Week 17",
+      "link": "https://sports.yahoo.com/nfl/articles/bengals-clinch-afc-north-week-140000704.html",
+      "description": "The Bengals can clinch the AFC North in Week 17. Here is how....",
+      "pubDate": "2027-01-01T04:39:13+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Bengals back on top: Cincy clinches AFC North title with win over Baltimore , January 1, 2027",
+      "link": "https://www.nfl.com/news/bengals-clinch-afc-north-title-win-ravens",
+      "description": "Bengals back on top: Cincy clinches AFC North title with win over Baltimore",
+      "pubDate": "2027-01-01T04:39:05.865000+00:00",
+      "source": "NFL.com",
+      "thumbnail": ""
+    },
+    {
+      "title": "Seahawks' Byron Murphy II 'mad as hell' over Pro Bowl snub, vows to make foes pay",
+      "link": "https://www.espn.com/nfl/story/_/id/50934281/seahawks-dt-byron-murphy-mad-hell-pro-bowl-snub",
+      "description": "Seahawks defensive tackle Byron Murphy II said he was \"mad as hell\" after being passed over for the Pro Bowl despite a career-high nine sacks.",
+      "pubDate": "2027-01-01T04:00:27Z",
+      "source": "ESPN NFL · Brady Henderson",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1010/r1728494_600x400_3-2.jpg"
+    },
+    {
+      "title": "23.2 million watched Giants-Lions on Monday night",
+      "link": "https://sports.yahoo.com/nfl/articles/23-2-million-watched-giants-033936784.html",
+      "description": "Too much is never enough....",
+      "pubDate": "2027-01-01T03:39:36+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Giants using Pro Bowl shutout as extra motivation: ‘Go take the respect’",
+      "link": "https://sports.yahoo.com/nfl/articles/giants-using-pro-bowl-shutout-032721908.html",
+      "description": "“Respect is earned,” receiver Malik Nabers said, “but sometimes you have to take it.”...",
+      "pubDate": "2027-01-01T03:27:21+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Ravens take 24-20 lead on Bengals",
+      "link": "https://sports.yahoo.com/nfl/articles/ravens-24-20-lead-bengals-032052149.html",
+      "description": "The Bengals opened the second half with a field goal after Andrei Iosivas&#39; 27-yard touchdown was overturned by replay....",
+      "pubDate": "2027-01-01T03:20:52+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Bengals safety exits early after a scary collision with Derrick Henry",
+      "link": "https://sports.yahoo.com/nfl/articles/bengals-safety-leaves-game-early-031921985.html",
+      "description": "Cook’s head collided with Henry’s left thigh as the 6-foot-3, 252-pound back rumbled into a end zone for a 9-yard touchdown in the first quarter to cap a six-play, 89-yard drive....",
+      "pubDate": "2027-01-01T03:19:21+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Position Grades: Kentucky",
+      "link": "https://sports.yahoo.com/college-football/articles/position-grades-kentucky-031217645.html",
+      "description": "I don’t know about you, but that Music City Bowl felt like it encapsulated Matt Campbell’s first year as Penn State head coach through four quarters: A roller coaster-ride of a gam...",
+      "pubDate": "2027-01-01T03:12:17+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
+    },
+    {
+      "title": "Full practice for Matthew Stafford Thursday",
+      "link": "https://sports.yahoo.com/nfl/articles/full-practice-matthew-stafford-thursday-030923827.html",
+      "description": "Los Angeles Rams QB Matthew Stafford fully practices Thursday...",
+      "pubDate": "2027-01-01T03:09:23+00:00",
+      "source": "Yahoo NFL",
+      "thumbnail": ""
     },
     {
       "title": "Sources: 49ers expected to be without Christian McCaffrey (kidney) vs. Eagles",
       "link": "https://www.espn.com/nfl/story/_/id/50933338/sources-49ers-christian-mccaffrey-likely-vs-eagles",
       "description": "Sources told NFL Network's Ian Rapoport that Christian McCaffrey is expected to sit out Sunday's game against the Eagles.",
-      "pubDate": "2027-01-01T00:18:09Z",
+      "pubDate": "2027-01-01T03:01:28Z",
       "source": "ESPN NFL · Nick Wagoner",
       "thumbnail": "https://a.espncdn.com/photo/2026/1116/r1746434_600x600_1-1.jpg"
     },
     {
-      "title": "Why Tom Brady Thinks Eagles Fans Should Give Nick Sirianni A Break Over Zach Ertz Dilemma",
-      "link": "https://www.foxsports.com/stories/nfl/tom-brady-gave-nick-sirianni-a-break-failing-get-zach-ertz-his-record",
-      "description": "Tom Brady doesn't fault Philadelphia Eagles coach Nick Sirianni for failing to get Zach Ertz a record-setting catch in last Thursday's game.",
-      "pubDate": "2027-01-01T00:16:45+00:00",
-      "source": "FOX Sports",
-      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/26brady-ask-tom-week-16-c.png"
-    },
-    {
-      "title": "Thursday Night Football: Baltimore Ravens Vs Cincinnati Bengals Discussion & Game Information",
-      "link": "https://sports.yahoo.com/nfl/articles/thursday-night-football-baltimore-ravens-001500857.html",
-      "description": "Join us live this evening to follow and discuss the TNF game between the Balitmore Ravens and the Cincinnati Bengals....",
-      "pubDate": "2027-01-01T00:15:00+00:00",
+      "title": "Jaxon Smith-Njigba back at practice Thursday",
+      "link": "https://sports.yahoo.com/nfl/articles/jaxon-smith-njigba-back-practice-025535248.html",
+      "description": "Seattle Seahawks WR Jaxon Smith-Njigba fully practices Thursday...",
+      "pubDate": "2027-01-01T02:55:35+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Bill Belichick blew up at daughter-in-law after she had Jordon Hudson ‘scared’ before split",
-      "link": "https://sports.yahoo.com/nfl/articles/bill-belichick-blew-daughter-law-001312750.html",
-      "description": "Bill Belichick defended his then-girlfriend, Jordon Hudson, during a huge blowup argument with his daughter-in-law, Jen, in December 2025....",
-      "pubDate": "2027-01-01T00:13:12+00:00",
+      "title": "Falcons vs. Saints injury report: Bijan Robinson, Drake London log full practices",
+      "link": "https://sports.yahoo.com/nfl/articles/falcons-vs-saints-injury-report-025452131.html",
+      "description": "Happy New Year, Falcoholics! As we enter a new year, we hope that the Falcons will also turn a corner, as on Thursday they were involved in some very embarrassing news on former fi...",
+      "pubDate": "2027-01-01T02:54:52+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Mason Rudolph unable to practice Thursday",
-      "link": "https://sports.yahoo.com/nfl/articles/mason-rudolph-unable-practice-thursday-000940740.html",
-      "description": "Steelers QB Mason Rudolph on track to miss another game after his second consecutive missed practice...",
-      "pubDate": "2027-01-01T00:09:40+00:00",
+      "title": "George Pickens gives two-word answer when asked about relationship with Cowboys coach",
+      "link": "https://sports.yahoo.com/nfl/articles/george-pickens-gives-two-word-024929488.html",
+      "description": "George Pickens gave a two-word answer when asked about his relationship with Dallas Cowboys head coach Brian Schottenheimer....",
+      "pubDate": "2027-01-01T02:49:29+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Ravens vs. Bengals live updates, inactives, where to watch: Cincinnati eyes AFC North title with win or tie over Baltimore in Week 17",
-      "link": "https://sports.yahoo.com/nfl/live/bengals-ravens-score-live-updates-highlights-stats-week-17-thursday-night-football-000803746.html",
-      "description": "The Bengals will clinch the AFC North division title with a win or tie over the Ravens Thursday night....",
-      "pubDate": "2027-01-01T00:08:03+00:00",
+      "title": "Bengals fans bring black-and-white tiger stripes to the stands against Ravens",
+      "link": "https://www.espn.com/nfl/story/_/id/50933758/bengals-black-white-paycor-stadium-stripe",
+      "description": "The Bengals brought their signature tiger stripes to the stands, debuting a black-and-white stadium look for their New Year's Eve showdown.",
+      "pubDate": "2027-01-01T02:43:48Z",
+      "source": "ESPN NFL · Ben Baby",
+      "thumbnail": "https://a.espncdn.com/photo/2027/0101/r1766131_608x342_16-9.png"
+    },
+    {
+      "title": "NFL Week 17 uniforms: Bengals go all-white, Ravens counter with 'Darkness Falls'",
+      "link": "https://www.espn.com/nfl/story/_/id/50914016/nfl-week-17-uniforms",
+      "description": "Here's a look at what each NFL team is wearing in Week 17, led by an alternate look from the Cincinnati Bengals.",
+      "pubDate": "2027-01-01T02:33:15Z",
+      "source": "ESPN NFL · Anthony Gharib",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1230/16x9.jpg"
+    },
+    {
+      "title": "Giants could get three key defenders back for cricual Cowboys showdown",
+      "link": "https://sports.yahoo.com/nfl/articles/giants-could-three-key-defenders-022958429.html",
+      "description": "The Giants secondary might go from ravaged to whole in one week’s time....",
+      "pubDate": "2027-01-01T02:29:58+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Ravens-Bengals inactives: CB Keyon Martin out, Nate Wiggins returns",
-      "link": "https://sports.yahoo.com/nfl/articles/ravens-bengals-inactives-cb-keyon-000644083.html",
-      "description": "The Ravens deactivated defensive linemen Aeneas Peebles and Rayshaun Benny for their Week 17 matchup with the Bengals....",
-      "pubDate": "2027-01-01T00:06:44+00:00",
+      "title": "Fantasy playbook: Week 17's lineup locks and projected scores for each game",
+      "link": "https://www.espn.com/fantasy/football/story/_/id/50902429/fantasy-playbook-projections-lineup-locks-week-17-shadow",
+      "description": "An all-encompassing look at the matchups to exploit or avoid and lineup locks in fantasy, as well as projected scores for all NFL games.",
+      "pubDate": "2027-01-01T02:15:28Z",
+      "source": "ESPN NFL · Mike Clay",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1765996_576x324_16-9.jpg"
+    },
+    {
+      "title": "Derrick Henry passes Jamal Lewis for most rushing TDs in team history",
+      "link": "https://sports.yahoo.com/nfl/articles/derrick-henry-passes-jamal-lewis-020637503.html",
+      "description": "Derrick Henry was stopped on fourth down on the Ravens&#39; first drive....",
+      "pubDate": "2027-01-01T02:06:37+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
-    },
-    {
-      "title": "Thursday Night Football: Bud Dupree officially active, will make his Bengals debut",
-      "link": "https://sports.yahoo.com/nfl/articles/thursday-night-football-bud-dupree-000309480.html",
-      "description": "The Bengals elevated defensive lineman Bud Dupree for Thursday Night Football....",
-      "pubDate": "2027-01-01T00:03:09+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Week 16 Thursday night inactives: Baltimore Ravens at Cincinnati Bengals , December 31, 2026",
-      "link": "https://www.nfl.com/news/week-17-thursday-night-inactives-baltimore-ravens-at-cincinnati-bengals",
-      "description": "Week 16 Thursday night inactives: Baltimore Ravens at Cincinnati Bengals",
-      "pubDate": "2026-12-31T23:51:45.613000+00:00",
-      "source": "NFL.com",
-      "thumbnail": ""
-    },
-    {
-      "title": "49ers' Christian McCaffrey Not Expected To Play vs. Eagles With Kidney Injury",
-      "link": "https://www.foxsports.com/stories/nfl/49ers-rb-christian-mccaffrey-kidney-injury-update",
-      "description": "After missing Thursday's practice with a kidney issue, San Francisco 49ers star running back Christian McCaffrey is expected to miss Week 17 against the Philadelphia Eagles.",
-      "pubDate": "2026-12-31T23:51:36+00:00",
-      "source": "FOX Sports",
-      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/cmc1.jpg"
     },
     {
       "title": "Falcons release James Pearce after 2 fights with teammate Za'Darius Smith",
       "link": "https://www.espn.com/nfl/story/_/id/50930690/sources-falcons-release-pearce-fights-teammate",
       "description": "The Falcons have released defensive end James Pearce Jr. after he got into two fights with Za'Darius Smith at the team's facility.",
-      "pubDate": "2026-12-31T23:48:34Z",
+      "pubDate": "2027-01-01T02:00:27Z",
       "source": "ESPN NFL · Marc Raimondi",
       "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1766043_600x400_3-2.jpg"
     },
     {
-      "title": "Jahmyr Gibbs’ injury status revealed as Lions try to lock up NFC North",
-      "link": "https://sports.yahoo.com/nfl/articles/jahmyr-gibbs-injury-status-revealed-234136773.html",
-      "description": "Jahmyr Gibbs missed Thursday&#39;s practice with an ankle injury....",
-      "pubDate": "2026-12-31T23:41:36+00:00",
+      "title": "Week 17 Yahoo Fantasy x Arena Club Slab Packs: Chase Joe Burrow, Jaxon Smith-Njigba and Ashton Jeanty grails",
+      "link": "https://sports.yahoo.com/fantasy/article/week-17-yahoo-fantasy-x-arena-club-slab-packs-chase-joe-burrow-jaxon-smith-njigba-and-ashton-jeanty-grails-015023790.html",
+      "description": "This week, the Yahoo Fantasy x Arena Club Slab packs will feature grails ofcurrent stars....",
+      "pubDate": "2027-01-01T01:50:23+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "49ers' Christian McCaffrey expected to miss Week 17 game against Eagles with kidney issue, per report",
-      "link": "https://www.cbssports.com/nfl/news/49ers-christian-mccaffrey-to-miss-week-17-game-kidney-issue/",
-      "description": "McCaffrey did not practice on Thursday because of the kidney problem",
-      "pubDate": "2026-12-31T23:38:32+00:00",
-      "source": "CBS Sports · Carter Bahns",
-      "thumbnail": ""
-    },
-    {
-      "title": "Niners' McCaffrey expected to miss Wk 17 vs. Eagles due to kidney issue; tests ongoing , December 31, 2026",
-      "link": "https://www.nfl.com/news/niners-rb-christian-mccaffrey-kidney-expected-to-miss-week-17-vs-eagles",
-      "description": "Niners' McCaffrey expected to miss Wk 17 vs. Eagles due to kidney issue; tests ongoing",
-      "pubDate": "2026-12-31T23:32:03.800000+00:00",
-      "source": "NFL.com",
-      "thumbnail": ""
-    },
-    {
-      "title": "Dressed for the occasion: Joe Burrow leads best NFL arrivals of Week 17",
-      "link": "https://www.espn.com/nfl/story/_/id/50932950/nfl-fashion-arrivals-week-17",
-      "description": "NFL players set the tone in Week 17 by arriving in style.",
-      "pubDate": "2026-12-31T23:30:55Z",
-      "source": "ESPN NFL · ESPN Staff",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1766105_608x342_16-9.png"
-    },
-    {
-      "title": "Minnesota Vikings at New York Jets: Second Injury Report",
-      "link": "https://sports.yahoo.com/nfl/articles/minnesota-vikings-york-jets-second-232442856.html",
-      "description": "A lot of names for the Vikings...",
-      "pubDate": "2026-12-31T23:24:42+00:00",
+      "title": "Vikings Waive QB Carson Wentz",
+      "link": "https://sports.yahoo.com/nfl/articles/vikings-waive-qb-carson-wentz-014901828.html",
+      "description": "The Vikings aren’t rostering four quarterbacks anymore...",
+      "pubDate": "2027-01-01T01:49:01+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Falcons' Za'Darius Smith on scraps with James Pearce Jr.: In his words",
-      "link": "https://www.espn.com/nfl/story/_/id/50932048/falcons-james-pearce-zadarius-smith-fights",
-      "description": "The Falcons released Pearce, a former first-round pick, after incidents with Smith. Here is how Smith described what happened.",
-      "pubDate": "2026-12-31T23:24:17Z",
-      "source": "ESPN NFL · Marc Raimondi",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1766087_2_1296x729_16-9.jpg"
+      "title": "Fantasy football flex and superflex rankings for Week 17",
+      "link": "https://www.espn.com/fantasy/football/story/_/id/50910582/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
+      "description": "Deciding between a couple of closely-ranked players at different positions this week? Eric Karabell's ranks are here to help.",
+      "pubDate": "2027-01-01T01:47:14Z",
+      "source": "ESPN NFL · Eric Karabell",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1229/r1765279_1296x729_16-9.jpg"
     },
     {
-      "title": "Packers' Franklin hasn't heard from Monangai since reaching out",
-      "link": "https://www.espn.com/nfl/story/_/id/50932518/packers-franklin-monangai-wellness-check",
-      "description": "Zaire Franklin said he reached out to Kyle Monangai shortly after last Friday's game to offer his best wishes and to explain his point of view on the highly scrutinized play where he grabbed the running back's leg.",
-      "pubDate": "2026-12-31T23:22:03Z",
-      "source": "ESPN NFL · Rob Demovsky",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1766097_1296x729_16-9.jpg"
-    },
-    {
-      "title": "Christian McCaffrey misses practice with ‘kidney issue’; a defensive starter pops up on the injury report",
-      "link": "https://sports.yahoo.com/nfl/articles/christian-mccaffrey-misses-practice-injury-225054946.html",
-      "description": "Renardo Green has a knee injury and was officially limited....",
-      "pubDate": "2026-12-31T23:20:56+00:00",
+      "title": "Patriots rooting guide for Week 17",
+      "link": "https://sports.yahoo.com/nfl/articles/patriots-rooting-guide-week-17-014543424.html",
+      "description": "Rooting information, kickoff times, TV schedule and more for NFL Week 17....",
+      "pubDate": "2027-01-01T01:45:43+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Bengals' Dalton Risner hospitalized after emergency knee surgery, ruled out vs. Ravens",
-      "link": "https://www.cbssports.com/nfl/news/bengals-dalton-risner-hospitalized-knee-surgery-ravens/",
-      "description": "The Bengals starter is reportedly on the road to recovery after undergoing emergency surgery",
-      "pubDate": "2026-12-31T23:18:58+00:00",
-      "source": "CBS Sports · Carter Bahns",
-      "thumbnail": ""
-    },
-    {
-      "title": "George Pickens' Cowboys future remains murky after contentious interview about benchings, behavior",
-      "link": "https://www.cbssports.com/nfl/news/george-pickens-cowboys-future-2026-interview/",
-      "description": "After weeks of avoiding reporters, Pickens returned to the microphone with sharp responses, evasive answers and little interest in addressing the controversies surrounding him",
-      "pubDate": "2026-12-31T23:15:04+00:00",
-      "source": "CBS Sports · Garrett Podell",
-      "thumbnail": ""
-    },
-    {
-      "title": "Vindicated Madden Iamaleava leads UCLA to Sun Bowl rout of SMU for school-record 11th win",
-      "link": "https://sports.yahoo.com/college-football/articles/vindicated-madden-iamaleava-leads-ucla-231407782.html",
-      "description": "Madden Iamaleava passed for 177 yards and the Bruins tallied 152 yards on the ground as No. 15 UCLA dominated on defense to beat SMU 30-0 in the Sun Bowl....",
-      "pubDate": "2026-12-31T23:14:07+00:00",
+      "title": "Joe Burrow&#39;s TD pass to Ja&#39;Marr Chase gives Bengals 7-0 lead",
+      "link": "https://sports.yahoo.com/nfl/articles/joe-burrows-td-pass-jamarr-014041838.html",
+      "description": "Bengals quarterback Joe Burrow threw for 292 yards and four touchdowns in the first game against the Ravens, with one of those going to Ja&#39;Marr Chase....",
+      "pubDate": "2027-01-01T01:40:41+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Panthers' Chuba Hubbard unfazed by Pro Bowl snub, happy to use it as motivation",
-      "link": "https://www.espn.com/nfl/story/_/id/50932646/panthers-chuba-hubbard-unfazed-pro-bowl-snub",
-      "description": "Pro Bowl snub Chuba Hubbard said Thursday he wasn't fazed by the voting results.",
-      "pubDate": "2026-12-31T23:12:11Z",
-      "source": "ESPN NFL · Mike Kaye",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1221/r1762929_2_600x600_1-1.jpg"
-    },
-    {
-      "title": "Rams make 2 player moves amid last ditch playoff push",
-      "link": "https://sports.yahoo.com/nfl/articles/rams-2-player-moves-amid-231006575.html",
-      "description": "Rams add Jon Rhattigan to active roster, sign former Bengals linebacker Sample...",
-      "pubDate": "2026-12-31T23:10:06+00:00",
+      "title": "Falcons teammate opens up on fights that led to James Pearce’s dismissal: ‘Socked him in the face’",
+      "link": "https://sports.yahoo.com/nfl/articles/falcons-teammate-opens-fights-led-013338081.html",
+      "description": "Za’Darius Smith’s issues with James Pearce Jr. began long before the latter’s release this week....",
+      "pubDate": "2027-01-01T01:33:38+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Lions RB Jahmyr Gibbs is reportedly &#39;day-to-day&#39; with ankle injury ahead of clash with Bears for NFC North title",
-      "link": "https://sports.yahoo.com/nfl/breaking-news/article/lions-rb-jahmyr-gibbs-is-reportedly-day-to-day-with-ankle-injury-ahead-of-clash-with-bears-for-nfc-north-title-230416098.html",
-      "description": "Gibbs suffered a hip contusion in Detroit&#39;s Week 16 win over the Giants....",
-      "pubDate": "2026-12-31T23:04:16+00:00",
+      "title": "NFL Week 17 schedule: Odds, winner picks for Bills vs. Dolphins, with picks, odds for every game",
+      "link": "https://sports.yahoo.com/betting/articles/nfl-week-17-schedule-odds-013241799.html",
+      "description": "Our Week 17 predictions are here. Join our season-long picks pool....",
+      "pubDate": "2027-01-01T01:32:41+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Every Broncos’ player practice today except for Alex Singleton",
-      "link": "https://sports.yahoo.com/nfl/articles/every-broncos-player-practice-today-230307324.html",
-      "description": "The good news for the Denver Broncos today is that all but one player practiced today. The bad news is that the one who didn’t was their defensive captain in inside linebacker Alex...",
-      "pubDate": "2026-12-31T23:03:07+00:00",
+      "title": "George Pickens breaks media silence after $100K fine, declines to talk about his relationship with Brian Schottenheimer: &#39;Next question&#39;",
+      "link": "https://sports.yahoo.com/nfl/breaking-news/article/george-pickens-breaks-media-silence-after-100k-fine-declines-to-talk-about-his-relationship-with-brian-schottenheimer-next-question-013209623.html",
+      "description": "Pickens showed up for a post-practice media scrum and was asked about his future with the Cowboys, his relationship with team leadership and whether or not he shows up on time to w...",
+      "pubDate": "2027-01-01T01:28:17+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Eagles Injury Report: DeVonta Smith among key players who missed practice again [UPDATE]",
-      "link": "https://sports.yahoo.com/nfl/articles/eagles-injury-report-devonta-smith-230220115.html",
-      "description": "Thursday news and updates....",
-      "pubDate": "2026-12-31T23:02:20+00:00",
+      "title": "TreVeyon Henderson unable to practice Thursday",
+      "link": "https://sports.yahoo.com/nfl/articles/treveyon-henderson-unable-practice-thursday-011652633.html",
+      "description": "New England Patriots RB TreVeyon Henderson remains sidelined Thursday...",
+      "pubDate": "2027-01-01T01:16:52+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Steelers' playoff hopes rest on rookie QB Drew Allar starting with trip to Tennessee",
-      "link": "http://www.espn.com/nfl/preview?gameId=401873166",
-      "description": "— Pittsburgh coach Mike McCarthy is putting the Steelers' playoff hopes in the hands of a ",
-      "pubDate": "2026-12-31T23:01:34Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/nfl/events/401873166.png?templateId=espn.applewatch.awayhome.1"
+      "title": "Are The Chiefs The Worst Matchup For The 49ers? Tom Brady Buys That Argument",
+      "link": "https://www.foxsports.com/stories/nfl/chiefs-49ers-tom-brady",
+      "description": "Tom Brady's concerned for the San Francisco 49ers if they face the Kansas City in the Super Bowl.",
+      "pubDate": "2027-01-01T01:16:49+00:00",
+      "source": "FOX Sports",
+      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/fear-the-chiefs.jpg"
     },
     {
-      "title": "NFL predictions: 4 game picks for Seahawks vs. Panthers in Week 17",
-      "link": "https://sports.yahoo.com/betting/articles/nfl-predictions-4-game-picks-230000481.html",
-      "description": "Seattle has a chance at clinching a playoff berth against the NFC South champions. Let’s make some game picks!...",
-      "pubDate": "2026-12-31T23:00:00+00:00",
+      "title": "49ers to ‘talk about’ potential James Pearce addition despite checkered past",
+      "link": "https://sports.yahoo.com/nfl/articles/49ers-talk-potential-james-pearce-011144961.html",
+      "description": "The San Francisco 49ers recently placed pass rushing defensive end Romello Height on injured reserve which could lead them to looking into a controversial replacement. 49ers defens...",
+      "pubDate": "2027-01-01T01:11:44+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     },
     {
-      "title": "Fantasy Football 2026: Week 17 preview — Start/Sit and more",
-      "link": "https://sports.yahoo.com/fantasy/articles/fantasy-football-2026-week-17-230000497.html",
-      "description": "Rides, Fades, and Sleepers to help you set your weekly lineup...",
-      "pubDate": "2026-12-31T23:00:00+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Mrs. Claus, gophers, and the pain of loving the Cowboys",
-      "link": "https://sports.yahoo.com/fantasy/articles/mrs-claus-gophers-pain-loving-230000479.html",
-      "description": "It’s hard being a Cowboys fan right now...",
-      "pubDate": "2026-12-31T23:00:00+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Patriots vs. Broncos Thursday injury report: Rhamondre Stevenson becomes sixth non-participant",
-      "link": "https://sports.yahoo.com/nfl/articles/patriots-vs-broncos-thursday-injury-225934453.html",
-      "description": "The second injury report heading into Week 17 at Gillette Stadium....",
-      "pubDate": "2026-12-31T22:59:34+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Christian McCaffrey injury news takes serious turn, 49ers star likely to miss time",
-      "link": "https://sports.yahoo.com/nfl/articles/49ers-unveil-unsettling-injury-christian-225539031.html",
-      "description": "Christian McCaffrey missed 49ers practice Thursday with a kidney issue....",
-      "pubDate": "2026-12-31T22:55:39+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Christian McCaffrey misses practice with kidney issue, reportedly expected to miss Sunday&#39;s 49ers game vs. Eagles",
-      "link": "https://sports.yahoo.com/nfl/breaking-news/article/christian-mccaffrey-misses-practice-with-kidney-issue-reportedly-expected-to-miss-sundays-49ers-game-vs-eagles-233218463.html",
-      "description": "Per NFL Network&#39;s Ian Rapoport, &quot;tests are ongoing&quot; and McCaffrey is expected to miss Sunday&#39;s game against the Philadelphia Eagles....",
-      "pubDate": "2026-12-31T22:51:49+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "VIDEO: How Jets rookie QB Cade Klubnik torched the New England Patriots in Week 16",
-      "link": "https://sports.yahoo.com/nfl/articles/video-jets-rookie-qb-cade-224951247.html",
-      "description": "The Jets blew out the rival Patriots in Week 16 action. The outcome of the game itself was a surprise. The way it happened was an even bigger one. Rookie quarterback Cade Klubnik w...",
-      "pubDate": "2026-12-31T22:49:51+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "UCLA notches historic victory with Sun Bowl shutout of SMU",
-      "link": "https://sports.yahoo.com/college-football/articles/ucla-notches-historic-victory-sun-224620468.html",
-      "description": "EL PASO, Texas – UCLA turned its season up to 11. In a fitting end to a special 2026, the No. 15 Bruins dominated defection-depleted SMU, 30-0, on Thursday in......",
-      "pubDate": "2026-12-31T22:46:20+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Cowboys place Shavon Revel, Luke Schoonmaker, Jonathan Mingo on IR",
-      "link": "https://sports.yahoo.com/nfl/articles/cowboys-place-shavon-revel-luke-224618958.html",
-      "description": "The Cowboys placed three players on season-ending injured reserve Wednesday....",
-      "pubDate": "2026-12-31T22:46:18+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Christian McCaffrey misses practice with a kidney issue",
-      "link": "https://sports.yahoo.com/nfl/articles/christian-mccaffrey-misses-practice-kidney-224437821.html",
-      "description": "49ers running back Christian McCaffrey took a rest day on Wednesday, but he remained out of practice on Thursday for a different reason....",
-      "pubDate": "2026-12-31T22:44:37+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Colts vs. Browns Week 17 picks: Cleveland can’t blow it this week",
-      "link": "https://sports.yahoo.com/nfl/articles/colts-vs-browns-week-17-224419269.html",
-      "description": "The Browns and Colts square off, and everyone is taking Cleveland....",
-      "pubDate": "2026-12-31T22:44:19+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Rhamondre Stevenson downgraded to out of practice Thursday",
-      "link": "https://sports.yahoo.com/nfl/articles/rhamondre-stevenson-downgraded-practice-thursday-223418139.html",
-      "description": "Patriots running back Rhamondre Stevenson&#39;s practice participation took a step in the wrong direction on Thursday....",
-      "pubDate": "2026-12-31T22:34:18+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Nakobe has long been the Dean of the Raiders defense at middle linebacker",
-      "link": "https://sports.yahoo.com/nfl/articles/nakobe-long-dean-raiders-defense-223400822.html",
-      "description": "His production and leadership justifying the free-agency coin Las Vegas paid the former Philadelphia Eagle...",
-      "pubDate": "2026-12-31T22:34:00+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Bengals vs. Ravens prediction: Can Baltimore play spoiler as Cincy hopes to clinch AFC North?",
-      "link": "https://www.cbssports.com/nfl/news/bengals-vs-ravens-prediction-spread-preview-how-to-watch/",
-      "description": "The Bengals can clinch the AFC North division title on \"Thursday Night Football,\" but the Ravens are coming off a surprise win against the Steelers",
-      "pubDate": "2026-12-31T22:33:36+00:00",
-      "source": "CBS Sports · Jared Dubin",
-      "thumbnail": ""
-    },
-    {
-      "title": "Josh Jacobs not on practice field Thursday",
-      "link": "https://sports.yahoo.com/nfl/articles/josh-jacobs-not-practice-field-223032422.html",
-      "description": "Packers RB Josh Jacobs misses the first practice of the week due to injury but it was only a walkthrough...",
-      "pubDate": "2026-12-31T22:30:32+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Packers don't know whether they'll remain in playoff hunt when they host Texans on Monday night",
-      "link": "http://www.espn.com/nfl/preview?gameId=401873171",
-      "description": "— As they prepare for their Monday night matchup with the Houston Texans, the Green Bay Packers still have a remote chance of reaching the playoffs.",
-      "pubDate": "2026-12-31T22:29:33Z",
-      "source": "ESPN NFL",
-      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/nfl/events/401873171.png?templateId=espn.applewatch.awayhome.1"
-    },
-    {
-      "title": "3 things to watch for in 49ers-Eagles: The scoreless streak comes to an end",
-      "link": "https://sports.yahoo.com/nfl/articles/3-things-watch-49ers-eagles-222738603.html",
-      "description": "Put the ball in the box on Sunday...",
-      "pubDate": "2026-12-31T22:27:38+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "The time is now for the Cincinnati Bengals to make a run",
-      "link": "https://sports.yahoo.com/nfl/articles/time-now-cincinnati-bengals-run-222600745.html",
-      "description": "Time to heat up....",
-      "pubDate": "2026-12-31T22:26:00+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Maxx Crosby’s 3-word reaction  to playing status for Cardinals game turns heads",
-      "link": "https://sports.yahoo.com/nfl/articles/maxx-crosby-3-word-reaction-222557558.html",
-      "description": "Maxx Crosby returned to practice with an encouraging assessment of his injured shoulder and his outlook for Sunday’s game against the Cardinals. “I’ll be great,” the Raiders defens...",
-      "pubDate": "2026-12-31T22:25:57+00:00",
-      "source": "Yahoo NFL",
-      "thumbnail": ""
-    },
-    {
-      "title": "Jaguars-Commanders Injury News: OL Injuries Continue For Jax",
-      "link": "https://sports.yahoo.com/nfl/articles/jaguars-commanders-injury-news-six-222539697.html",
-      "description": "Thursday&#39;s Jaguars-Commanders injury news is in, and Saturday&#39;s high-stakes matchup just got much more interesting....",
-      "pubDate": "2026-12-31T22:25:39+00:00",
+      "title": "10 moments that defined the Patriots’ 2026",
+      "link": "https://sports.yahoo.com/nfl/articles/10-moments-defined-patriots-2026-010417021.html",
+      "description": "The year 2026 is coming to an end, so now’s the perfect time to take a look back....",
+      "pubDate": "2027-01-01T01:04:17+00:00",
       "source": "Yahoo NFL",
       "thumbnail": ""
     }
   ],
   "ncaa": [
+    {
+      "title": "Seven ejected in ugly Mizzou-Baylor brawl after late onside kick in Texas Bowl",
+      "link": "https://www.espn.com/college-football/story/_/id/50935462/seven-ejected-missouri-baylor-brawl-texas-bowl",
+      "description": "Missouri and Baylor apologized after a Texas Bowl brawl in which Baylor's Micah Gifford appeared to kick a Missouri player in the head.",
+      "pubDate": "2027-01-01T07:18:59Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://a.espncdn.com/photo/2027/0101/r1766171_600x400_3-2.jpg"
+    },
+    {
+      "title": "Matt Zollers throws 3 TD passes as Missouri beats Baylor 31-28 in fight-filled Texas Bowl",
+      "link": "http://www.espn.com/ncf/recap?gameId=401874431",
+      "description": "— Matt Zollers threw for 286 yards and three touchdowns, leading Missouri to a 31-28 victory over Baylor in a fight-filled Texas Bowl on...",
+      "pubDate": "2027-01-01T07:05:32Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/college-football/events/401874431.png?templateId=espn.applewatch.awayhome.1"
+    },
+    {
+      "title": "Biles, Manning detail what makes Texas dangerous to play against",
+      "link": "https://www.espn.com/video/clip/_/id/50935881/biles-manning-detail-makes-texas-dangerous-play-against",
+      "description": "As the Longhorns will face Wake Forest in the Rose Bowl, Rasheem Biles and Arch Manning explain why Texas is tough to face and how everyone has their mind on the national championship.",
+      "pubDate": "2027-01-01T06:10:55Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2027/0101/dm_270101_SEC_NCF_Interview_Biles_ARCH_Texas_270101/dm_270101_SEC_NCF_Interview_Biles_ARCH_Texas_270101.jpg"
+    },
+    {
+      "title": "Smart, Stockton emphasize Georgia's need to be intentional against BYU",
+      "link": "https://www.espn.com/video/clip/_/id/50935772/smart-stockton-emphasize-georgia-need-intentional-byu",
+      "description": "Kirby Smart and Gunner Stockton discuss the Bulldogs' focus points in practice as they explain why they must be intentional with every play against the Cougars.",
+      "pubDate": "2027-01-01T05:44:05Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2027/0101/dm_270101_SEC_NCF_Interview_Gunner_Kirby_interview_261231/dm_270101_SEC_NCF_Interview_Gunner_Kirby_interview_261231.jpg"
+    },
+    {
+      "title": "Steve Sarkisian emphasizes Texas' focus points ahead of Rose Bowl",
+      "link": "https://www.espn.com/video/clip/_/id/50935752/steve-sarkisian-emphasizes-texas-focus-points-ahead-rose-bowl",
+      "description": "Sarkisian emphasizes the importance of forcing their opponent to become one-dimensional as he explains why the game will ultimately be won at the line of scrimmage.",
+      "pubDate": "2027-01-01T05:31:40Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2027/0101/dm_270101_SEC_NCF_Interview_Texas_Sark_interview_261231/dm_270101_SEC_NCF_Interview_Texas_Sark_interview_261231.jpg"
+    },
+    {
+      "title": "Pure Dominance: No. 15 UCLA Cruises Past SMU In 30-0 Sun Bowl Shutout",
+      "link": "https://www.foxsports.com/stories/college-football/no-15-ucla-rolls-to-300-sun-bowl-victory-over-smu-to-set-school-record-with-11-wins",
+      "description": "Ty Dieffenbach ran for a touchdown, Madden Iamaleava threw for a score and No. 15 UCLA rolled to a 30-0 victory over SMU in the Sun Bowl",
+      "pubDate": "2027-01-01T05:00:31+00:00",
+      "source": "FOX Sports",
+      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/ucla.jpg"
+    },
+    {
+      "title": "Benjamin Watson details Georgia's mindset ahead of CFP quarterfinal",
+      "link": "https://www.espn.com/video/clip/_/id/50935473/benjamin-watson-details-georgia-mindset-ahead-cfp-quarterfinal",
+      "description": "As the No. 1 Bulldogs look to get their first quarterfinal win, SEC Network's Watson joins The Paul Finebaum Show to explains how Georgia is preparing for a different outcome.",
+      "pubDate": "2027-01-01T04:48:03Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1231/dm_261231_SEC_NCF_Analysis_Watson_PFS_261231/dm_261231_SEC_NCF_Analysis_Watson_PFS_261231.jpg"
+    },
+    {
+      "title": "Who are the top players from every bowl game?",
+      "link": "https://www.espn.com/college-football/story/_/id/50755816/2026-bowls-mvps-every-game",
+      "description": "Our college football experts will pick MVPs from all 37 non-playoff bowl games.",
+      "pubDate": "2027-01-01T04:43:44Z",
+      "source": "ESPN College Football · ESPN",
+      "thumbnail": "https://a.espncdn.com/photo/2027/0101/r1766141_1296x729_16-9.jpg"
+    },
+    {
+      "title": "Baylor Bears vs. Missouri Tigers: Full Highlights",
+      "link": "https://www.espn.com/video/clip/_/id/50935379/full-highlights",
+      "description": "Baylor Bears vs. Missouri Tigers: Full Highlights",
+      "pubDate": "2027-01-01T04:30:37Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2027/0101/3fdc027d-e134-4e11-9899-8ec55ec17321/3fdc027d-e134-4e11-9899-8ec55ec17321.jpg"
+    },
+    {
+      "title": "2026 CFP, bowl game picks: We predicted the score of every game",
+      "link": "https://www.espn.com/college-football/story/_/id/50667330/2026-cfp-bowl-game-predictions",
+      "description": "With the bowl schedule set, we tell you how every game will turn out, including the entire playoff.",
+      "pubDate": "2027-01-01T04:07:59Z",
+      "source": "ESPN College Football · Adam Rittenberg",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1206/r1756598_2_608x342_16-9.jpg"
+    },
+    {
+      "title": "2026 College Football Playoff and bowl game schedule: When and where to watch",
+      "link": "https://www.espn.com/college-football/story/_/page/CFPBowls26/2026-college-football-playoff-bowl-schedule-48-games",
+      "description": "The official bowl schedule is here! Over the course of six weeks, 37 bowl games and 11 CFP games will be played.",
+      "pubDate": "2027-01-01T04:06:45Z",
+      "source": "ESPN College Football · ESPN",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1206/r1756454_608x342_16-9.jpg"
+    },
+    {
+      "title": "2026-27 college football bowl scores, schedule, games, dates, locations, kickoff times, TV channels",
+      "link": "https://www.cbssports.com/college-football/news/college-football-bowl-schedule-scores-games-dates-location-kickoff-times-tv-channels-2026/",
+      "description": "The full schedule for the 2026-27 college football bowl season",
+      "pubDate": "2027-01-01T04:06:39+00:00",
+      "source": "CBS Sports · Austin Nivison",
+      "thumbnail": ""
+    },
+    {
+      "title": "2026 NFL, CFP Odds: Best Bets For CFP Quarterfinals, Broncos-Patriots",
+      "link": "https://www.foxsports.com/stories/college-football/2026-nfl-cfp-odds-best-bets-cfp-quarterfinals-broncos-patriots",
+      "description": "Sammy P has his eyes on two CFP quarterfinal games and he's picking two NFL Week 17 upsets.",
+      "pubDate": "2027-01-01T03:26:45+00:00",
+      "source": "FOX Sports",
+      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/freeman-1223.jpg"
+    },
+    {
+      "title": "Highlighting Georgia's motivating factors ahead of matchup vs. BYU",
+      "link": "https://www.espn.com/video/clip/_/id/50934930/highlighting-georgia-motivating-factors-ahead-matchup-vs-byu",
+      "description": "ESPN's Holly Rowe joins The Paul Finebaum Show to elaborate on how Kirby Smart is motivating and preparing the Bulldogs for the Chick-fil-A Peach Bowl.",
+      "pubDate": "2027-01-01T03:16:22Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1231/dm_261231_SEC_NCF_Analysis_Holly_Rowe_on_peach_bowl_analysis_261231/dm_261231_SEC_NCF_Analysis_Holly_Rowe_on_peach_bowl_analysis_261231.jpg"
+    },
+    {
+      "title": "No. 24 Ole Miss beats No. 12 USC 35-24 in Las Vegas Bowl behind Chambliss' 345 yards and 3 TDs",
+      "link": "http://www.espn.com/ncf/recap?gameId=401874430",
+      "description": "— Mississippi quarterback Trinidad Chambliss ended his college career Thursday by passing for 345 yards and three touchdowns to lead the 24th-ranked Rebels to a 35-24 victory over No. 12 Southern California in the Las Vegas Bowl.",
+      "pubDate": "2027-01-01T02:24:32Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/college-football/events/401874430.png?templateId=espn.applewatch.awayhome.1"
+    },
+    {
+      "title": "How can Texas maintain its edge on the ground vs. Wake Forest?",
+      "link": "https://www.espn.com/video/clip/_/id/50934361/how-texas-maintain-edge-ground-vs-wake-forest",
+      "description": "Matt Barrie and Chase Daniel join The Paul Finebaum Show to preview the Rose Bowl and emphasize the importance of the Longhorns' run game strategy to beat the Demon Deacons.",
+      "pubDate": "2027-01-01T02:12:54Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1231/dm_261231_SEC_NCF_Analysis_Matt_and_chase_pfs_analysis_261231/dm_261231_SEC_NCF_Analysis_Matt_and_chase_pfs_analysis_261231.jpg"
+    },
+    {
+      "title": "Texas' Justin Cryer recruits his Avengers squad at Rose Bowl Media Day",
+      "link": "https://www.espn.com/video/clip/_/id/50934188/texas-justin-cryer-recruits-avengers-squad-rose-bowl-media-day",
+      "description": "Cryer puts his Marvel fandom hat on as he describes which Avenger best suits each of his Longhorns teammates and coaches and why they would be a part of his squad.",
+      "pubDate": "2027-01-01T02:01:31Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1231/dm_261231_SEC_NCF_Interview_Texas_Cryer_interview_261231/dm_261231_SEC_NCF_Interview_Texas_Cryer_interview_261231.jpg"
+    },
+    {
+      "title": "Trinidad Chambliss Leads Ole Miss Over USC In Las Vegas Bowl Shootout",
+      "link": "https://www.foxsports.com/stories/college-football/no-24-ole-miss-beats-no-12-usc-3524-in-las-vegas-bowl-behind-chambliss-345-yards-and-3-tds",
+      "description": "Ole Miss and USC combined to gain more than 1,000 yards as the Rebels outlasted the Trojans in the Las Vegas Bowl.",
+      "pubDate": "2027-01-01T01:16:25+00:00",
+      "source": "FOX Sports",
+      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/gettyimages-2311790138.jpg"
+    },
+    {
+      "title": "SMU Mustangs vs. UCLA Bruins: Full Highlights",
+      "link": "https://www.espn.com/video/clip/_/id/50933093/full-highlights",
+      "description": "SMU Mustangs vs. UCLA Bruins: Full Highlights",
+      "pubDate": "2027-01-01T01:07:23Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1231/d07e7cc8773c42ff849f7524f9b7fafd1113/d07e7cc8773c42ff849f7524f9b7fafd1113.jpg"
+    },
+    {
+      "title": "USC Trojans vs. Ole Miss Rebels: Full Highlights",
+      "link": "https://www.espn.com/video/clip/_/id/50933686/full-highlights",
+      "description": "USC Trojans vs. Ole Miss Rebels: Full Highlights",
+      "pubDate": "2027-01-01T00:51:02Z",
+      "source": "ESPN College Football",
+      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2027/0101/612669fd-ca20-4378-997b-93a6e7230040/612669fd-ca20-4378-997b-93a6e7230040.jpg"
+    },
     {
       "title": "No. 15 UCLA rolls to 30-0 Sun Bowl victory over SMU to set school record with 11 wins",
       "link": "http://www.espn.com/ncf/recap?gameId=401874396",
@@ -410,14 +570,6 @@
       "pubDate": "2027-01-01T00:28:34Z",
       "source": "ESPN College Football",
       "thumbnail": "https://s.espncdn.com/stitcher/sports/football/college-football/events/401874396.png?templateId=espn.applewatch.awayhome.1"
-    },
-    {
-      "title": "2026-27 college football bowl scores, schedule, games, dates, locations, kickoff times, TV channels",
-      "link": "https://www.cbssports.com/college-football/news/college-football-bowl-schedule-scores-games-dates-location-kickoff-times-tv-channels-2026/",
-      "description": "The full schedule for the 2026-27 college football bowl season",
-      "pubDate": "2027-01-01T00:27:34+00:00",
-      "source": "CBS Sports · Austin Nivison",
-      "thumbnail": ""
     },
     {
       "title": "Cornhuskers rally late, top Gators in ReliaQuest Bowl",
@@ -444,14 +596,6 @@
       "thumbnail": "https://a.espncdn.com/photo/2026/1226/r1764308_600x600_1-1.jpg"
     },
     {
-      "title": "SMU Mustangs vs. UCLA Bruins: Full Highlights",
-      "link": "https://www.espn.com/video/clip/_/id/50933093/full-highlights",
-      "description": "SMU Mustangs vs. UCLA Bruins: Full Highlights",
-      "pubDate": "2026-12-31T23:33:40Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1231/d07e7cc8773c42ff849f7524f9b7fafd1113/d07e7cc8773c42ff849f7524f9b7fafd1113.jpg"
-    },
-    {
       "title": "Anthony Colandrea rallies Nebraska to a 22-18 victory over No. 18 Florida in the ReliaQuest Bowl",
       "link": "http://www.espn.com/ncf/recap?gameId=401874429",
       "description": "— Anthony Colandrea threw a 35-yard touchdown pass to Quinn Clark with 1:16 remaining as Nebraska rallied for a 22-18 victory over No. 18 Florida on Thursday in the ReliaQuest Bowl.",
@@ -468,14 +612,6 @@
       "thumbnail": "https://s.espncdn.com/stitcher/sports/football/college-football/events/401874431.png?templateId=espn.applewatch.awayhome.1"
     },
     {
-      "title": "Who are the top players from every bowl game?",
-      "link": "https://www.espn.com/college-football/story/_/id/50755816/2026-bowls-mvps-every-game",
-      "description": "Our college football experts will pick MVPs from all 37 non-playoff bowl games.",
-      "pubDate": "2026-12-31T22:43:59Z",
-      "source": "ESPN College Football · ESPN",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1230/r1765762_608x342_16-9.jpg"
-    },
-    {
       "title": "Hank Brown latest starter to announce return for Iowa in '27",
       "link": "https://www.espn.com/college-football/story/_/id/50932454/hank-brown-latest-starter-announce-return-iowa-27",
       "description": "Quarterback Hank Brown became the latest Iowa starter to announce his return for next season.",
@@ -484,28 +620,28 @@
       "thumbnail": "https://a.espncdn.com/photo/2026/1219/r1762081_600x600_1-1.jpg"
     },
     {
-      "title": "2026 CFP, bowl game picks: We predicted the score of every game",
-      "link": "https://www.espn.com/college-football/story/_/id/50667330/2026-cfp-bowl-game-predictions",
-      "description": "With the bowl schedule set, we tell you how every game will turn out, including the entire playoff.",
-      "pubDate": "2026-12-31T22:33:41Z",
-      "source": "ESPN College Football · Adam Rittenberg",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1206/r1756598_2_608x342_16-9.jpg"
-    },
-    {
-      "title": "2026 College Football Playoff and bowl game schedule: When and where to watch",
-      "link": "https://www.espn.com/college-football/story/_/page/CFPBowls26/2026-college-football-playoff-bowl-schedule-48-games",
-      "description": "The official bowl schedule is here! Over the course of six weeks, 37 bowl games and 11 CFP games will be played.",
-      "pubDate": "2026-12-31T22:32:45Z",
-      "source": "ESPN College Football · ESPN",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1206/r1756454_608x342_16-9.jpg"
-    },
-    {
       "title": "Gio Lopez, Wake Forest focused on CFP goals, not Jake Dickert's exit",
       "link": "https://www.espn.com/college-football/story/_/id/50932326/gio-lopez-wake-forest-focused-cfp-not-dickert-exit",
       "description": "Wake Forest QB Gio Lopez said the team has rallied around each other after the departure of coach Jake Dickert prior to the CFP quarterfinal vs. Texas.",
       "pubDate": "2026-12-31T22:09:47Z",
       "source": "ESPN College Football · Paolo Uggetti",
       "thumbnail": "https://a.espncdn.com/photo/2026/1123/r1750225_1296x729_16-9.jpg"
+    },
+    {
+      "title": "Anthony Colandrea's Late Heroics Lift Nebraska Over Florida In ReliaQuest Bowl",
+      "link": "https://www.foxsports.com/stories/college-football/anthony-colandrea-rallies-nebraska-to-a-2218-victory-over-no-18-florida-in-the-reliaquest-bowl",
+      "description": "Anthony Colandrea threw a 35-yard touchdown pass to Quinn Clark with 1:16 remaining as Nebraska rallied for a 22-18 victory over No. 18 Florida on Thursday in the ReliaQuest Bowl.",
+      "pubDate": "2026-12-31T21:32:27+00:00",
+      "source": "FOX Sports",
+      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/neb.jpg"
+    },
+    {
+      "title": "Look Past The Distractions: College Football Is In 'A Golden Era'",
+      "link": "https://www.foxsports.com/stories/college-football/look-past-politics-college-football-golden-era-joel-klatt",
+      "description": "Appearing on Thursday's edition of \"The Herd,\" Joel Klatt got romantic about this era of college football.",
+      "pubDate": "2026-12-31T21:30:33+00:00",
+      "source": "FOX Sports",
+      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/goldenera_16x9.jpg"
     },
     {
       "title": "Florida Gators vs. Nebraska Cornhuskers: Full Highlights",
@@ -612,6 +748,14 @@
       "thumbnail": "https://a.espncdn.com/photo/2015/1103/r22737_600x400_3-2.jpg"
     },
     {
+      "title": "College Football Transfer Portal, Bowl Opt-Outs Tracker: Clemson Star To Portal",
+      "link": "https://www.foxsports.com/stories/college-football/college-football-transfer-portal-tracker-bowl-skip-2026",
+      "description": "The college football regular season has come to a close, and players have already found their way to the transfer portal.",
+      "pubDate": "2026-12-31T16:54:47+00:00",
+      "source": "FOX Sports",
+      "thumbnail": "https://statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/c3f27ed0-nfl-16x9-1.jpg"
+    },
+    {
       "title": "Desmond Howard: Utah would prevail over Georgia in CFP title game",
       "link": "https://www.espn.com/video/clip/_/id/50929743/utah-prevail-georgia-cfp-title-game",
       "description": "Desmond Howard: Utah would prevail over Georgia in CFP title game",
@@ -658,153 +802,105 @@
       "pubDate": "2026-12-31T14:23:33Z",
       "source": "ESPN College Football",
       "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1231/ss_20261231_085039126_3812149543/ss_20261231_085039126_3812149543.jpg"
-    },
-    {
-      "title": "The biggest sports moments of 2026",
-      "link": "https://www.espn.com/video/clip/_/id/50923168/the-biggest-sports-moments-2026",
-      "description": "The biggest sports moments of 2026 ",
-      "pubDate": "2026-12-31T14:14:18Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1230/ss_20261230_164542096_3811120/ss_20261230_164542096_3811120.jpg"
-    },
-    {
-      "title": "College football betting: One bet to make for every bowl game",
-      "link": "https://www.espn.com/espn/betting/story/_/id/50723578/college-football-bowl-game-odds-one-bet-make",
-      "description": "Mark Zinno provides one bet to make for every college football bowl game, spanning from Dec. 15 through Jan. 2.",
-      "pubDate": "2026-12-31T13:53:40Z",
-      "source": "ESPN College Football · Mark Zinno",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1208/r1757392_1296x729_16-9.jpg"
-    },
-    {
-      "title": "CFP quarters' big spreads, stylistic showdowns and more. Here's how they play out",
-      "link": "https://www.espn.com/college-football/story/_/id/50902331/playoff-quarterfinal-megapreview",
-      "description": "Two huge underdogs, two Heisman finalists, a soggy Rose Bowl. There's a lot to see with the final eight teams.",
-      "pubDate": "2026-12-31T13:51:35Z",
-      "source": "ESPN College Football · Bill Connelly",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1766010_608x342_16-9.jpg"
-    },
-    {
-      "title": "Texas' iconic win tops best moments for teams at their CFP bowl sites",
-      "link": "https://www.espn.com/college-football/story/_/id/50924352/college-football-quarterfinals-site-notable-games",
-      "description": "For some teams, their College Football Playoff quarterfinal site brings memories their fans will never forget.",
-      "pubDate": "2026-12-31T13:48:32Z",
-      "source": "ESPN College Football · Anthony Gharib",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1765889_608x342_16-9.jpg"
-    },
-    {
-      "title": "Why this year's Rose Bowl will be unusually wet, and what fans can expect",
-      "link": "https://www.espn.com/college-football/story/_/id/50925872/rose-bowl-game-2026-meteorologist-breakdown",
-      "description": "Longtime Los Angeles meteorologist Dallas Raines explains the conditions behind Pasadena's rare forecast and what fans can expect for the CFP quarterfinal.",
-      "pubDate": "2026-12-31T13:46:46Z",
-      "source": "ESPN College Football · Anthony Gharib",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1765934_608x342_16-9.jpg"
-    },
-    {
-      "title": "Utah rallies past Miami in Fiesta Bowl to reach CFP semifinals; NFL Week 17 expert picks",
-      "link": "https://www.cbssports.com/college-football/news/utah-rallies-past-miami-in-fiesta-bowl-to-reach-cfp-semifinals-nfl-week-17-expert-picks/",
-      "description": "Plus, we have CFP quarterfinal previews for New Year's Day",
-      "pubDate": "2026-12-31T13:42:17+00:00",
-      "source": "CBS Sports · Austin Nivison",
-      "thumbnail": ""
-    },
-    {
-      "title": "How every CFP quarterfinal was won and what comes next",
-      "link": "https://www.espn.com/college-football/story/_/id/50926158/cfp-quarterfinals-connelly-analysis",
-      "description": "The quarterfinals present underdogs, stylistic battles and star QBs. Here's how they're playing out.",
-      "pubDate": "2026-12-31T13:33:48Z",
-      "source": "ESPN College Football · Bill Connelly",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1765959_608x342_16-9.jpg"
-    },
-    {
-      "title": "Why Notre Dame's Boubacar Traore doesn't take days off",
-      "link": "https://www.espn.com/college-football/story/_/id/50913032/boubacar-traore-notre-dame-fighting-irish-cfp",
-      "description": "Notre Dame's star defender is one to watch ahead of the Irish's CFP quarterfinal and the NFL draft.",
-      "pubDate": "2026-12-31T13:31:25Z",
-      "source": "ESPN College Football · Pete Thamel",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1229/r1765386_1296x729_16-9.jpg"
-    },
-    {
-      "title": "$60 million rosters? Get ready for a wild college football transfer portal",
-      "link": "https://www.espn.com/college-football/story/_/id/50922318/transfer-portal-preview-60-million-rosters",
-      "description": "The college football transfer portal opens Jan. 4. Expect costs to soar.",
-      "pubDate": "2026-12-31T13:25:31Z",
-      "source": "ESPN College Football · Max Olson",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1023/r1735097_1296x729_16-9.jpg"
-    },
-    {
-      "title": "A head coach gone, a CFP game to play: What comes next for Wake Forest?",
-      "link": "https://www.espn.com/college-football/story/_/id/50873591/playoff-wake-forest-whats-next-dickert",
-      "description": "Jake Dickert's departure still looms large over Wake Forest as the Deacons get ready for the CFP.",
-      "pubDate": "2026-12-31T13:22:32Z",
-      "source": "ESPN College Football · David Hale",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1224/r1763943_608x342_16-9.jpg"
-    },
-    {
-      "title": "Rose Parade postponed, but game remains on as scheduled",
-      "link": "https://www.espn.com/college-football/story/_/id/50924550/rose-parade-postponed-game-remains-scheduled",
-      "description": "The Rose Parade in Pasadena, scheduled for New Year's Day, has been postponed by organizers, who say the Rose Bowl game between Wake Forest and Texas will be played as scheduled.",
-      "pubDate": "2026-12-31T13:15:28Z",
-      "source": "ESPN College Football · Paolo Uggetti",
-      "thumbnail": "https://a.espncdn.com/photo/2025/1230/r1595109_600x400_3-2.jpg"
-    },
-    {
-      "title": "Morgan Scalley leads Utah into CFP semis 22 years after busting BCS as player",
-      "link": "https://www.espn.com/college-football/story/_/id/50927494/morgan-scalley-leads-utah-miami-cfp-semifinals",
-      "description": "A BCS buster as a Utah player in 2004, Morgan Scalley became the first first-year FBS coach to win 14 games as the Utes beat Miami in the CFP quarterfinals.",
-      "pubDate": "2026-12-31T07:30:20Z",
-      "source": "ESPN College Football · Kyle Bonagura",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1765965_2_600x400_3-2.jpg"
-    },
-    {
-      "title": "Mario Cristobal says CFP exit painful for Miami but 'plenty of great days' to come",
-      "link": "https://www.espn.com/college-football/story/_/id/50927376/mario-cristobal-cfp-exit-hurts-miami-future-bright",
-      "description": "Miami coach Mario Cristobal grew emotional after a 35-18 CFP loss to Utah, saying there was pain now but \"plenty of great days in the future to come.\"",
-      "pubDate": "2026-12-31T06:50:30Z",
-      "source": "ESPN College Football · Andrea Adelson",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1765969_600x600_1-1.jpg"
-    },
-    {
-      "title": "Utah advances to CFP Semifinals + What went wrong for Miami? | SportsCenter",
-      "link": "https://www.espn.com/video/clip/_/id/50927394/utah-advances-cfp-semifinals-went-wrong-miami-sportscenter",
-      "description": "Roddy Jones joins SportsCenter to discuss Utah's 35-18 win over Miami in the College Football Playoff Quarterfinal, how the Utes dominated the game and what went wrong for the Hurricanes.",
-      "pubDate": "2026-12-31T06:03:30Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1231/ss_20261231_005347634_3812082/ss_20261231_005347634_3812082.jpg"
-    },
-    {
-      "title": "Dampier accounts for 3 TDs, No. 2 Utah beats No. 6 Miami 35-18 to reach CFP semifinals",
-      "link": "http://www.espn.com/ncf/recap?gameId=401874299",
-      "description": "— Devon Dampier spent the first half of the Fiesta Bowl caught in the eye of a Hurricane, unable to see or run his way out.",
-      "pubDate": "2026-12-31T05:47:47Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://s.espncdn.com/stitcher/sports/football/college-football/events/401874299.png?templateId=espn.applewatch.awayhome.1"
-    },
-    {
-      "title": "Sources: After splitting role, Freddie Banks to be Wake Forest's new DC",
-      "link": "https://www.espn.com/college-football/story/_/id/50926987/sources-wake-forest-promote-freddie-banks-dc",
-      "description": "Wake Forest is set to promote Freddie Banks to defensive coordinator, sources told ESPN's Pete Thamel on Wednesday night.",
-      "pubDate": "2026-12-31T05:19:57Z",
-      "source": "ESPN College Football",
-      "thumbnail": "https://a.espncdn.com/photo/2016/0502/r79406_600x600_1-1.jpg"
-    },
-    {
-      "title": "Tim Banks set to join Maryland as its next defensive coordinator, sources say",
-      "link": "https://www.espn.com/college-football/story/_/id/50926711/sources-maryland-set-hire-auburn-banks-next-dc",
-      "description": "Maryland is set to hire Auburn co-defensive coordinator Tim Banks as defensive coordinator under new coach Lance Taylor, sources told ESPN.",
-      "pubDate": "2026-12-31T05:13:53Z",
-      "source": "ESPN College Football · Adam Rittenberg",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1765953_600x400_3-2.jpg"
-    },
-    {
-      "title": "What's next for Miami? Hurricanes enter pivotal offseason facing QB questions after CFP collapse",
-      "link": "https://www.cbssports.com/college-football/news/miami-whats-next-college-football-playoff-loss-utah/",
-      "description": "Resolving Darian Mensah's future, shoring up a vulnerable secondary and fixing second-half execution will determine whether Mario Cristobal's squad can bounce back in 2027",
-      "pubDate": "2026-12-31T04:52:17+00:00",
-      "source": "CBS Sports · Shehan Jeyarajah",
-      "thumbnail": ""
     }
   ],
   "insider": [
+    {
+      "title": "Thursday Night Football: Bengals clinch AFC North with 37-30 overtime win",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/thursday-night-football-bengals-clinch-afc-north-with-37-30-overtime-win",
+      "description": "Ja'Marr Chase caught 12 passes for 185 yards and three TDs, and Joe Burrow threw for 410 yards and four TDs....",
+      "pubDate": "2027-01-01T04:51:43+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "A happy new year in Cincinnati: With tonight’s win over the Ravens, the Bengals now have clinched the AFC North title.",
+      "link": "https://www.espn.com/contributor/adam-schefter",
+      "description": "",
+      "pubDate": "2027-01-01T04:39:03.872000+00:00",
+      "source": "ESPN · Adam Schefters flöde",
+      "thumbnail": ""
+    },
+    {
+      "title": "23.2 million watched Giants-Lions on Monday night",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/23-2-million-watched-giants-lions-on-monday-night",
+      "description": "Too much is never enough....",
+      "pubDate": "2027-01-01T03:39:36+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Ravens take 24-20 lead on Bengals",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/ravens-take-24-20-lead-on-bengals",
+      "description": "The Bengals opened the second half with a field goal after Andrei Iosivas' 27-yard touchdown was overturned by replay....",
+      "pubDate": "2027-01-01T03:20:52+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Sources: 49ers expected to be without Christian McCaffrey (kidney) vs. Eagles",
+      "link": "https://www.espn.com/nfl/story/_/id/50933338/sources-49ers-christian-mccaffrey-likely-vs-eagles",
+      "description": "Sources told NFL Network's Ian Rapoport that Christian McCaffrey is expected to sit out Sunday's game against the Eagles.",
+      "pubDate": "2027-01-01T03:01:28Z",
+      "source": "ESPN NFL · Nick Wagoner",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1116/r1746434_600x600_1-1.jpg"
+    },
+    {
+      "title": "Thursday Night Football: Ravens, Bengals tied 17-17 at halftime",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/thursday-night-football-ravens-bengals-tied-17-17-at-halftime",
+      "description": "Derrick Henry and Ja'Marr Chase each have two touchdowns....",
+      "pubDate": "2027-01-01T02:47:45+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Report: Christian McCaffrey is not expected to play this week",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/report-christian-mccaffrey-is-not-expected-to-play-this-week",
+      "description": "The 49ers running back is undergoing further testing on his kidney issue....",
+      "pubDate": "2027-01-01T02:20:22+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Derrick Henry passes Jamal Lewis for most rushing TDs in team history",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/derrick-henry-passes-jamal-lewis-for-most-rushing-tds-in-team-history",
+      "description": "Derrick Henry was stopped on fourth down on the Ravens' first drive....",
+      "pubDate": "2027-01-01T02:06:37+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Falcons release James Pearce after 2 fights with teammate Za'Darius Smith",
+      "link": "https://www.espn.com/nfl/story/_/id/50930690/sources-falcons-release-pearce-fights-teammate",
+      "description": "The Falcons have released defensive end James Pearce Jr. after he got into two fights with Za'Darius Smith at the team's facility.",
+      "pubDate": "2027-01-01T02:00:27Z",
+      "source": "ESPN NFL · Marc Raimondi",
+      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1766043_600x400_3-2.jpg"
+    },
+    {
+      "title": "Amon-Ra St. Brown reveals he is playing through two broken ribs",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/amon-ra-st-brown-reveals-he-is-playing-through-two-broken-ribs",
+      "description": "Lions wide receiver Amon-Ra St....",
+      "pubDate": "2027-01-01T01:46:26+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Joe Burrow's TD pass to Ja'Marr Chase gives Bengals 7-0 lead",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/joe-burrows-td-pass-to-jamarr-chase-gives-bengals-7-0-lead",
+      "description": "Bengals quarterback Joe Burrow threw for 292 yards and four touchdowns in the first game against the Ravens, with one of those going to Ja'Marr Chase....",
+      "pubDate": "2027-01-01T01:40:41+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
+    {
+      "title": "Myles Garrett remains a non-participant in practice",
+      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/myles-garrett-remains-a-non-participant-in-practice",
+      "description": "Rams outside linebacker Myles Garrett (knee) missed practice again Thursday....",
+      "pubDate": "2027-01-01T00:40:15+00:00",
+      "source": "ProFootballTalk",
+      "thumbnail": ""
+    },
     {
       "title": "Chase McLaughlin \"frustrated\" and \"disappointed\" Bucs haven't offered contract extension",
       "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/chase-mclaughlin-frustrated-and-disappointed-bucs-havent-offered-contract-extension",
@@ -814,28 +910,12 @@
       "thumbnail": ""
     },
     {
-      "title": "Sources: 49ers expected to be without Christian McCaffrey (kidney) vs. Eagles",
-      "link": "https://www.espn.com/nfl/story/_/id/50933338/sources-49ers-christian-mccaffrey-likely-vs-eagles",
-      "description": "Sources told NFL Network's Ian Rapoport that Christian McCaffrey is expected to sit out Sunday's game against the Eagles.",
-      "pubDate": "2027-01-01T00:18:09Z",
-      "source": "ESPN NFL · Nick Wagoner",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1116/r1746434_600x600_1-1.jpg"
-    },
-    {
       "title": "Thursday Night Football: Bud Dupree officially active, will make his Bengals debut",
       "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/thursday-night-football-bud-dupree-officially-active-will-make-his-bengals-debut",
       "description": "The Bengals elevated defensive lineman Bud Dupree for Thursday Night Football....",
       "pubDate": "2027-01-01T00:03:09+00:00",
       "source": "ProFootballTalk",
       "thumbnail": ""
-    },
-    {
-      "title": "Falcons release James Pearce after 2 fights with teammate Za'Darius Smith",
-      "link": "https://www.espn.com/nfl/story/_/id/50930690/sources-falcons-release-pearce-fights-teammate",
-      "description": "The Falcons have released defensive end James Pearce Jr. after he got into two fights with Za'Darius Smith at the team's facility.",
-      "pubDate": "2026-12-31T23:48:34Z",
-      "source": "ESPN NFL · Marc Raimondi",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1231/r1766043_600x400_3-2.jpg"
     },
     {
       "title": "Falcons' Za'Darius Smith on scraps with James Pearce Jr.: In his words",
@@ -1030,62 +1110,6 @@
       "thumbnail": ""
     },
     {
-      "title": "Arch Manning says he'll think about next year after the season",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/arch-manning-says-hell-think-about-next-year-after-the-season",
-      "description": "Arch Manning's 2026 season isn't over yet, so the Texas quarterback isn't ready to talk about what 2027 will bring....",
-      "pubDate": "2026-12-31T20:21:06+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Jahmyr Gibbs not spotted at Lions practice on Thursday",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jahmyr-gibbs-not-spotted-at-lions-practice-on-thursday",
-      "description": "The Lions may have an injury concern involving a key offensive player....",
-      "pubDate": "2026-12-31T20:02:54+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Za'Darius Smith confirms fight with James Pearce, but \"I did not get beat up\"",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/zadarius-smith-confirms-fight-with-james-pearce-but-i-did-not-get-beat-up",
-      "description": "The Falcons released defensive end James Pearce on Thursday and reports said that a fight with Za'Darius Smith was the impetus for the move....",
-      "pubDate": "2026-12-31T19:55:48+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Eagles place S Marcus Epps on IR, sign WR Emmanuel Henderson to 53-man roster",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/eagles-place-s-marcus-epps-on-ir-sign-wr-emmanuel-henderson-to-53-man-roster",
-      "description": "The Eagles have announced some roster moves on Thursday....",
-      "pubDate": "2026-12-31T19:45:27+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "NFL Playoff Picture 2026: Updated AFC and NFC standings, bracket, tiebreakers for Week 17",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-playoff-picture-2026-updated-afc-and-nfc-standings-bracket-tiebreakers-for-week-17",
-      "description": "Week 17 starts in Cincinnati, where the Bengals can clinch the AFC North with a win....",
-      "pubDate": "2026-12-31T19:32:17+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Jerry Jones: Brian Schottenheimer has \"done an outstanding job\"",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jerry-jones-brian-schottenheimer-has-done-an-outstanding-job",
-      "description": "Cowboys owner and General Manager Jones has said that changes will be coming after the 2026 season ends....",
-      "pubDate": "2026-12-31T19:01:37+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
-      "title": "Vikings release Carson Wentz",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/vikings-release-carson-wentz",
-      "description": "Wentz is subject to waivers, but could join Minnesota's practice squad if he clears....",
-      "pubDate": "2026-12-31T18:51:06+00:00",
-      "source": "ProFootballTalk",
-      "thumbnail": ""
-    },
-    {
       "title": "Why Falcons Released Former 1st Rounder James Pearce Jr.",
       "link": "https://www.foxsports.com/stories/nfl/faclons-release-james-pearce-jr-news",
       "description": "Here's what to know about the Atlanta Falcons releasing defensive end and 2025 first-round pick James Pearce Jr.",
@@ -1099,14 +1123,6 @@
       "description": "",
       "pubDate": "2026-12-31T18:41:48.256000+00:00",
       "source": "ESPN · Ian Rapoports flöde",
-      "thumbnail": ""
-    },
-    {
-      "title": "Dan Quinn: Jauan Jennings has \"a chance\" to make his Commanders debut on Saturday",
-      "link": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/dan-quinn-jauan-jennings-has-a-chance-to-make-his-commanders-debut-on-saturday",
-      "description": "While he just signed with Washington's practice squad a few days ago, Jauan Jennings may make his Commanders debut this weekend....",
-      "pubDate": "2026-12-31T18:40:06+00:00",
-      "source": "ProFootballTalk",
       "thumbnail": ""
     },
     {
@@ -1166,14 +1182,6 @@
       "thumbnail": ""
     },
     {
-      "title": "2027 Pro Bowl contract incentives: Who will cash in?",
-      "link": "https://www.espn.com/nfl/story/_/id/50922319/2027-nfl-pro-bowl-contract-incentives-cash-in",
-      "description": "ESPN examined the contracts of every Pro Bowl player this season to determine the players who will benefit from being named to the initial roster.",
-      "pubDate": "2026-12-31T03:42:50Z",
-      "source": "ESPN NFL · Katherine Terrell",
-      "thumbnail": "https://a.espncdn.com/photo/2026/1230/r1765837_608x342_16-9.jpg"
-    },
-    {
       "title": "The Insiders Podcast: NFC North Battle + Giants QB options",
       "link": "https://omny.fm/shows/nfl-the-insiders/the-insiders-podcast-nfc-north-battle-giants-qb-options",
       "description": "",
@@ -1190,14 +1198,6 @@
       "thumbnail": ""
     },
     {
-      "title": "Lions RB Jahmyr Gibbs, who had a hip contusion on Monday night, was not listed on today’s injury report, signaling he’ll be good to go for Sunday’s game against the Bears.",
-      "link": "https://www.espn.com/contributor/adam-schefter",
-      "description": "",
-      "pubDate": "2026-12-30T22:01:24.748000+00:00",
-      "source": "ESPN · Adam Schefters flöde",
-      "thumbnail": ""
-    },
-    {
       "title": "The Insiders Podcast: Lions defeat Giants MNF + Cardinals fire GM Ossenfort",
       "link": "https://omny.fm/shows/nfl-the-insiders/the-insiders-podcast-lions-defeat-giants-mnf-cardinals-fire-gm-ossenfort",
       "description": "",
@@ -1209,15 +1209,15 @@
   "sectionStatus": {
     "nfl": {
       "status": "fresh",
-      "updatedAt": "2027-01-01T00:34:55.653424+00:00"
+      "updatedAt": "2027-01-01T08:18:46.959384+00:00"
     },
     "ncaa": {
       "status": "fresh",
-      "updatedAt": "2027-01-01T00:34:55.653424+00:00"
+      "updatedAt": "2027-01-01T08:18:46.959384+00:00"
     },
     "insider": {
       "status": "fresh",
-      "updatedAt": "2027-01-01T00:34:55.653424+00:00"
+      "updatedAt": "2027-01-01T08:18:46.959384+00:00"
     }
   }
 }
